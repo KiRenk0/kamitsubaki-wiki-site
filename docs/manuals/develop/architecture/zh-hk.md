@@ -5,7 +5,7 @@ locale: "zh-hk"
 order: 1
 title: "前台倉庫與集成邊界"
 summary: "瞭解公開前台、百科源稿和三類投稿在界面上的邊界。"
-generatedFromHash: "4eee5151754dee568d1b"
+generatedFromHash: "8bca0142cc794b9dfa63"
 generated: true
 generatedFrom: "zh"
 ---

@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  astro@6.4.8: bf61ea7bb0f5fc41e397cc961d98407a05a006ac75da1a257a91953b9220a1d5
+
 importers:
 
   .:
@@ -90,8 +93,8 @@ importers:
         specifier: ^9.2.1
         version: 9.2.1
       astro:
-        specifier: latest
-        version: 6.4.8(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.61.0)(yaml@2.9.0)
+        specifier: 6.4.8
+        version: 6.4.8(patch_hash=bf61ea7bb0f5fc41e397cc961d98407a05a006ac75da1a257a91953b9220a1d5)(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.61.0)(yaml@2.9.0)
       dexie:
         specifier: 4.4.6
         version: 4.4.6
@@ -4231,7 +4234,7 @@ snapshots:
 
   array-iterate@2.0.1: {}
 
-  astro@6.4.8(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.61.0)(yaml@2.9.0):
+  astro@6.4.8(patch_hash=bf61ea7bb0f5fc41e397cc961d98407a05a006ac75da1a257a91953b9220a1d5)(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.61.0)(yaml@2.9.0):
     dependencies:
       '@astrojs/compiler': 4.0.0
       '@astrojs/internal-helpers': 0.10.0

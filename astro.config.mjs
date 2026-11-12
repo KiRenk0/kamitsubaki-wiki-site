@@ -35,7 +35,15 @@ export default defineConfig({
   vite: {
     // Separate caches when running an isolated preview beside the main dev server.
     cacheDir: process.env.VITE_CACHE_DIR,
-    server: { strictPort: process.env.ONLINE_INTEGRATION === 'true', proxy: visualExplorerProxy() },
+    server: {
+      strictPort: process.env.ONLINE_INTEGRATION === 'true',
+      proxy: visualExplorerProxy(),
+      watch: {
+        // Local snapshots and dependency caches can contain whole copies of the
+        // site. Watching them on Windows can starve Vite's module-loading RPCs.
+        ignored: ['**/.local/**', '**/.pnpm-store/**', '**/.cache/**', '**/.wrangler/**', '**/.workspace-runtime/**'],
+      },
+    },
     plugins: [workspaceBoundary(),localPagefind(),stableFontDisplay(),tailwindcss()],
   },
   markdown: {
