@@ -822,34 +822,40 @@
     {
       "path": "src/content/songs/kafu/kafu-marshall-maximizer/en.md",
       "originalHash": "597aa7b031d0dabe96b5ab7de1d63faf7b14ff608bbe9c2f3e2df4de8c9c74cd",
-      "revisedHash": "5563c009069e4481c2b89044f929e8b95cc639974e1c9a317081487d6cbd7bc7",
-      "reason": "Add producer-sourced tempo and original recording credits.",
+      "revisedHash": "3eac9d2b92d023af7ff30c40187a7e670041e56c0c5bbc287763642b64e1cce6",
+      "reason": "Add the original upload date and running time, producer-sourced tempo, media, and recording credits.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
         "https://www.youtube.com/watch?v=jMKPYg0uhCI",
-        "https://drive.google.com/drive/folders/1pV4HlR7OeTotUBctcn3kcPXem7t3Dbd8"
+        "https://drive.google.com/drive/folders/1pV4HlR7OeTotUBctcn3kcPXem7t3Dbd8",
+        "https://www.nicovideo.jp/watch/sm39217773",
+        "https://www.nicochart.jp/watch/sm39217773"
       ]
     },
     {
       "path": "src/content/songs/kafu/kafu-marshall-maximizer/ja.md",
       "originalHash": "a7ae273e205bf609e8a11139bb38d2b97072c725b2429a4d45cf7df7bfb6328a",
-      "revisedHash": "924677f350655a03a41048a63cd49e3b834603fa09500893238e22f6a04bf7dd",
-      "reason": "Add producer-sourced tempo and original recording credits.",
+      "revisedHash": "23af4f9f9ffc25835bdb59fb45f27282b06fd7d70dd3e159965dade6281502c8",
+      "reason": "Add the original upload date and running time, producer-sourced tempo, media, and recording credits.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
         "https://www.youtube.com/watch?v=jMKPYg0uhCI",
-        "https://drive.google.com/drive/folders/1pV4HlR7OeTotUBctcn3kcPXem7t3Dbd8"
+        "https://drive.google.com/drive/folders/1pV4HlR7OeTotUBctcn3kcPXem7t3Dbd8",
+        "https://www.nicovideo.jp/watch/sm39217773",
+        "https://www.nicochart.jp/watch/sm39217773"
       ]
     },
     {
       "path": "src/content/songs/kafu/kafu-marshall-maximizer/zh.md",
       "originalHash": "6082d1725a092d03cf9b3eb9b9c61c563cee28879cfdec88ca1773b9f0e84371",
-      "revisedHash": "f7452ae6c941d5514e6130b5794a6764c44d1e2f425b1794941df06ac604afca",
-      "reason": "Add producer-sourced tempo and original recording credits.",
+      "revisedHash": "4b12ec9914f238e7af7c9918d3de9351baabe2cd5cd1d3883100315a58863da7",
+      "reason": "Add the original upload date and running time, producer-sourced tempo, media, and recording credits.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
         "https://www.youtube.com/watch?v=jMKPYg0uhCI",
-        "https://drive.google.com/drive/folders/1pV4HlR7OeTotUBctcn3kcPXem7t3Dbd8"
+        "https://drive.google.com/drive/folders/1pV4HlR7OeTotUBctcn3kcPXem7t3Dbd8",
+        "https://www.nicovideo.jp/watch/sm39217773",
+        "https://www.nicochart.jp/watch/sm39217773"
       ]
     },
     {
