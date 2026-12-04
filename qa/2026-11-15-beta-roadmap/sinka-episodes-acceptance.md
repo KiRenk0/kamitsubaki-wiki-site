@@ -13,4 +13,4 @@ Beta 新增 EP.0 至 EP.Ⅵ 七条公演，系列索引保留原 `sinka-live` ID
 | `node scripts/archive-snapshot.mjs --check` | 8 个不可变快照通过校验 |
 | `node scripts/run-tests.mjs` | 1,091 项通过，相邻后端仓库缺失，跨仓库用例由运行器跳过 |
 
-本批快照为 `9160125f9b35f3e7b80d602fee4e1b035225f995d04294eb0d83dcad103efed3`，共 6,044,397 字节。[本批机器审计](sinka-episodes-audit.json)
+本轮中间快照为 `9160125f9b35f3e7b80d602fee4e1b035225f995d04294eb0d83dcad103efed3`，共 6,044,397 字节，已由 12 月 5 日含全部档案增补的快照取代。[当时的机器审计](sinka-episodes-audit.json) · [最新验收](december-05-acceptance.md)

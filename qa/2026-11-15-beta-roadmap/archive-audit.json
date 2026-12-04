@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "snapshot": "fb2e6d8fe4db5d3214810aada1b8381d18f96adcad1c6119cfdde49c44fc357b",
+  "snapshot": "5376a02b3bd65021575ec58414a16406b7f1a35bbe6704cfd8765e866df32c80",
   "modules": [
     "music",
     "atlas",
@@ -22,34 +22,34 @@
     "open-data"
   ],
   "coverage": {
-    "entities": 1841,
-    "relations": 3867,
+    "entities": 1853,
+    "relations": 3920,
     "events": 518,
     "songs": {
       "total": 1559,
-      "withCredits": 154,
-      "withRecordedMedia": 806,
-      "withBpm": 0,
-      "withSourcedTags": 0
+      "withCredits": 155,
+      "withRecordedMedia": 807,
+      "withBpm": 1,
+      "withSourcedTags": 1
     },
     "lives": {
-      "total": 14,
-      "withSetlists": 3,
+      "total": 26,
+      "withSetlists": 10,
       "withCompleteSetlists": 2,
-      "withCoordinates": 1,
-      "withTickets": 1
+      "withCoordinates": 3,
+      "withTickets": 7
     },
     "physical": {
-      "items": 2,
+      "items": 6,
       "editions": 4,
-      "withBarcode": 1
+      "withBarcode": 2
     },
     "sources": {
-      "entities": 40,
-      "fieldClaims": 61
+      "entities": 58,
+      "fieldClaims": 92
     },
     "visuals": {
-      "withDates": 2
+      "withDates": 3
     }
   },
   "unresolved": {
@@ -95,9 +95,10 @@
         "status": "unreviewed",
         "sourceIds": [
           "palow-rime-reference-sheets",
-          "palow-official-profile"
+          "palow-official-profile",
+          "rime-contest-palow"
         ],
-        "note": "PALOW.’s official account publishes three RIME design reference images. PHASE links the same account. This supports the existing translated attribution, but the post does not explicitly say character-design credit; keep this inference separately unreviewed rather than inventing a credit sentence."
+        "note": "The official contest names PALOW. as a judge, and earlier reference material corroborates visual work. The reviewed sources do not give a direct credit for design of the original voicebank character."
       }
     ]
   },
