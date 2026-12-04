@@ -2,17 +2,48 @@
 schemaVersion: 2
 id: witch-assembly
 entityType: live-event
-name: 魔女集会シリーズ
+name: "魔女集会（2022年）"
+romanizedName: "Witch Assembly (2022)"
 eventType: joint-live
+venue:
+  name: "豊洲 PIT"
+  city: "Tokyo"
+  country: "JP"
+  isVirtual: false
+  sourceIds: [joint-announcement, talk-announcement]
 headliners:
   - vwp
+organizer: kamitsubaki-studio
 contentStatus: published
 locale: ja
-summary: V.W.Pの5人が集結し、神椿の世界観と歌声を共鳴させる合同ライブシリーズ。
+summary: "東京・豊洲PITで行われた神椿の5人による合同ライブとトークイベント。"
 dateRange:
-  start: "2021-03-13"
+  start: "2022-04-15"
+  end: "2022-04-16"
+sources:
+  - id: joint-announcement
+    title: "KAMITSUBAKI STUDIO：「現象」と「魔女集会」の開催告知"
+    url: https://kamitsubaki.jp/news/2022/01/22/1113/
+    publisher: KAMITSUBAKI STUDIO
+    type: official
+    publishedAt: "2022-01-22"
+  - id: talk-announcement
+    title: "KAMITSUBAKI STUDIO：「魔女集会」追加トークイベントの告知"
+    url: https://kamitsubaki.jp/news/2022/02/17/1288/
+    publisher: KAMITSUBAKI STUDIO
+    type: official
+    publishedAt: "2022-02-17"
+evidence:
+  - id: witch-assembly-2022-dates
+    field: dateRange
+    sourceIds: [joint-announcement, talk-announcement]
+    checkedAt: "2026-12-04"
+    status: reviewed
+    note: "4月15日は合同ライブ、4月16日は追加のトークイベント。"
 ---
 
-## 概要
+## 開催日程
 
-V.W.Pのメンバーが揃い、神椿市に眠る魔力を歌声で呼び覚ます象徴的な合同公演ブランドです。
+2022年4月15日、東京・豊洲PITで花譜、理芽、春猿火、ヰ世界情緒、幸祜がそれぞれのソロパフォーマンスを中心とする「魔女集会」JOINT LIVEに出演しました。4月16日には同会場で「魔女集会」TALK EVENTが行われました。
+
+V.W.P初のワンマンライブ「現象」も4月16日に開催され、別の公演としてチケットが販売されました。

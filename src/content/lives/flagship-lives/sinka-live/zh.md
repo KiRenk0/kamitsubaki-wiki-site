@@ -6,10 +6,31 @@ name: "SINKA LIVE 系列"
 romanizedName: "SINKA LIVE Series"
 eventType: "xr-sinka-live"
 dateRange:
-  start: "2023-01-14"
-venue:
-  name: "KAMITSUBAKI XR STAGE"
-  isVirtual: true
+  start: "2023-03-04"
+sources:
+  - id: sinka-rebroadcast
+    title: "Z-aN: SINKA LIVE SERIES EP.0–IV rebroadcast"
+    url: https://www.zan-live.com/zh-TW/news/369
+    publisher: Z-aN
+    type: official
+    publishedAt: "2023-12-29"
+  - id: kaf-episode-zero
+    title: "KAMITSUBAKI STUDIO: KAF 3rd ONE-MAN LIVE"
+    url: https://kamitsubaki.jp/event/2023/03/04/1829/
+    publisher: KAMITSUBAKI STUDIO
+    type: official
+  - id: anima-episode-one
+    title: "KAMITSUBAKI STUDIO: SINKA LIVE SERIES EP.Ⅰ"
+    url: https://kamitsubaki.jp/event/2023/06/18/2015/
+    publisher: KAMITSUBAKI STUDIO
+    type: official
+evidence:
+  - id: sinka-first-documented-performance
+    field: dateRange
+    sourceIds: [sinka-rebroadcast, kaf-episode-zero, anima-episode-one]
+    checkedAt: "2026-12-04"
+    status: reviewed
+    note: "系列日期从 EP.0 的 3 月 4 日起算，EP.Ⅰ 于 6 月 18 日举行。"
 headliners:
   - "kaf"
   - "rim"
@@ -19,14 +40,11 @@ headliners:
 organizer: "kamitsubaki-studio"
 contentStatus: published
 locale: "zh"
-summary: "神椿自主研发的次世代超沉浸 XR 虚拟现场品牌，打破物理剧场限制，开创重力倒错、水面潜行与多维空间解构的全新视听范式。"
+summary: "神椿的演出系列，从花譜的《不可解参（想）》延伸至数位艺人的独立专场。"
 ---
 
-## 概述与技术革新
+## 系列开端
 
-**SINKA LIVE**（深化现场）是 [KAMITSUBAKI STUDIO](/zh/projects/labels/kamitsubaki-studio) 联合 [PHASE STUDIO](/zh/database/studios/phase-studio) 与 2BRANCH 技术中台自主研发的**次世代沉浸式 XR 虚拟演艺旗舰系列**。
+Z-aN 在重播公告里将 2023 年 3 月 4 日的花譜《不可解参（想）》列为 EP.0。神椿的活动页确认这场是线上虚拟演出，也是《不可解》系列的完结篇。
 
-SINKA LIVE 彻底颠覆了传统线上演出“摄像机对着固定 3D 模型舞台平移”的陈旧范式：
-1. **多维空间解构**：舞台随着歌者的声波律动实时解构重组，时而在高耸的悬崖断壁，时而沉入静谧深海或倒错的都市夜空；
-2. **实时物理粒子与光影渲染**：依托虚幻引擎管线与空间跟踪系统，将魔女的歌声能量具象化为肉眼可见的光斑、流体粒子与重力引力场；
-3. **世界观深度共鸣**：每一场 SINKA LIVE 都是《[神椿市建设中。](/zh/database/projects/kamitsubaki-city)》特异点世界线的实时展开，观测者通过网络端弹幕与交互指令直接介入因果律。
+2023 年 6 月 18 日，ヰ世界情绪的第二次专场《Anima Ⅱ -神椿市参番街-》作为 EP.Ⅰ 举行，由 Z-aN 提供直播。两场各有独立日程。

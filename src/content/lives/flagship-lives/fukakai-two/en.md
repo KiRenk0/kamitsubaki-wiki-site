@@ -13,8 +13,21 @@ summary: Three-part concert series (Q1, Q2, REBUILDING) heralding the birth of
 dateRange:
   start: "2020-10-10"
   end: "2021-06-12"
+sources:
+  - id: kaf-official-history
+    title: "KAF's career timeline on her official third anniversary site"
+    url: https://kaf3rdanniversary.kamitsubaki.jp/history/
+    publisher: KAMITSUBAKI STUDIO
+    type: official
+evidence:
+  - id: fukakai-two-series-span
+    field: dateRange
+    sourceIds: [kaf-official-history]
+    checkedAt: "2026-12-04"
+    status: reviewed
+    note: "The range spans Q1 through REBUILDING. Q1 and Q2 streamed from PANDORA, and REBUILDING took place at Toyosu PIT."
 ---
 
 ## Overview
 
-A transformative concert trilogy across 2020 and 2021 witnessing the reveal of voice software KAFU and the debut of group V.W.P.
+Q1 (10 October 2020) and Q2 (13 March 2021) streamed from the virtual venue PANDORA. Q1 introduced the Musical Isotope KAFU, and Q2 featured the formation of V.W.P. The finale, REBUILDING, took place at Toyosu PIT on 11–12 June 2021, with three shows titled Q1:RE, Q2:RE and Q3.

@@ -11,8 +11,11 @@
 
 - 三个活动类别 `official-fan-salons`、`radio-recordings`、`release-presentations` 在 `03478a818` 原为分类占位，后续未经来源便写入固定日期、参加者与活动权益。本批恢复 stub／noindex，保留稳定 ID，不把类别当作某一具体场次。后续须先有可确认该活动身份的主办公告。
 - 花譜 2025 ACEN 与 AFA Indonesia 两场演出已按 THINKR 自己的报告写入 22 首与 6 首完整曲目，完整仅限对应花譜场次；两首 English ver. 独立建档，不复用日语录音 ID。武道馆记录补到官方 BD 本篇 30 个音乐章节，继续标 partial，不把剪辑版目录视为当日完整现场。
-- 下一批演出资料：现有 `witch-assembly` 日期 `2021-03-13` 与[官方 JOINT LIVE 记录](https://kamitsubaki.jp/event/2022/04/15/1104/)的 `2022-04-15` 不同，需确认该 ID 原意是具体首场还是系列后再修正；不能把 V.W.P 结成日当作演出日。`fukakai-two` 为横跨 PANDORA 与豊洲 PIT 的系列，不应由一个 `isVirtual: false` 描述全部场次；SINKA LIVE 也需按官方历史区分系列与 episode.0。此处仍是待处理线索，未混入本批已验收快照。
+- 2026-12-04 续作保留三个稳定 ID。`witch-assembly` 现记录 2022 年 4 月在豊洲 PIT 举行的 JOINT LIVE 与追加 TALK EVENT，两场各有日程，V.W.P 的同日专场《現象》另有节目及票务。[联合演出公告](https://kamitsubaki.jp/news/2022/01/22/1113/) · [谈话活动公告](https://kamitsubaki.jp/news/2022/02/17/1288/)
+- `fukakai-two` 保留系列日期范围，正文逐场区分 PANDORA 的 Q1、Q2 和豊洲 PIT 的 REBUILDING。独立场次的曲目、坐标和资料关联仍待补齐。[花譜官方年表](https://kaf3rdanniversary.kamitsubaki.jp/history/)
+- `sinka-live` 从 2023 年 3 月 4 日的花譜《不可解参（想）》EP.0 起算，并单列 6 月 18 日ヰ世界情绪的 EP.Ⅰ。后续场次仍待补齐。[Z-aN 重播公告](https://www.zan-live.com/zh-TW/news/369) · [EP.0 当日记录](https://kamitsubaki.jp/event/2023/03/04/1829/) · [EP.Ⅰ 当日记录](https://kamitsubaki.jp/event/2023/06/18/2015/)
 - Genome：目前仍为 0 条 BPM／有来源标签。搜索到的同名翻唱、改编伴奏和自动测拍结果不能套到原曲。已找到花譜官方 piapro 及作曲者原始 YouTube 投稿入口，后续需进一步读到实际原版速度或作者描述，再写入对应字段。
 - BPM 的具体线索：柊サブネタイト的[作者变体视频](https://www.youtube.com/watch?v=dMPIF2cfBQM)说明列出 BPM190 并说明伴奏与原曲相同；这是《マーシャル・マキシマイカ》变体，不能把其歌手身份复制给原版。原作投稿为[柊マグネタイト的可不版本](https://www.youtube.com/watch?v=jMKPYg0uhCI)，ニコニコ ID 为 `sm39217773`。本轮直接打开原作 YouTube 遇到 429，尚未把原曲描述作为直读成功；下一步核对原作说明／作者伴奏目录及作者账号关联，再补原版 BPM 和制作署名。
+- 2026-12-04 补查：已在 `kafu-marshall-maximizer` 定位原版条目。YouTube 说明镜像记录 BPM 190，ニコニコ说明存档指向同一个作者伴奏目录。原版 YouTube、ニコニコ及伴奏目录本轮直连未取得原文，结构化 BPM 与新增署名保留待核实状态。[原版说明镜像](https://vocaloid.amplifyranking.com/api/timelines/v/jMKPYg0uhCI) · [ニコニコ说明存档](https://songrium.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm39217773)
 
 以上仅为内容核对线索；正常账号、服务环境、真实相机、串流和 S01 真实账目仍按主验收清单分别追踪。
