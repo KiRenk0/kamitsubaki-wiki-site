@@ -1,5 +1,5 @@
 import { readdir, stat } from 'node:fs/promises';
-import { relative, resolve } from 'node:path';
+import { relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const CLOUDFLARE_PAGES_FREE_MAX_FILES = 20000;
@@ -24,17 +24,24 @@ export async function auditPagesAssets(outputDirectory, options = {}) {
   if (!Number.isSafeInteger(maxFiles) || maxFiles < 1) throw new Error('PAGES_MAX_FILES must be a positive integer matching the verified Pages plan.');
   const files = await collectFiles(root);
   const bySizeDescending = files.sort((left, right) => right.size - left.size);
+  const relativePath = path => relative(root, path).split(sep).join('/');
   const toAsset = ({ path, size }) => ({
-    path: relative(root, path).replaceAll('\\', '/'),
+    path: relativePath(path),
     size,
   });
+  const directoryCounts = new Map();
+  for (const {path} of files) {
+    const parts = relativePath(path).split('/');
+    const group = parts.length > 1 ? parts[0] : '(root)';
+    directoryCounts.set(group, (directoryCounts.get(group) || 0) + 1);
+  }
 
   return {
     root,
     maxBytes,
     filesScanned: files.length,
     nearFileLimit: files.length >= Math.min(18000, Math.floor(maxFiles * .9)),
-    byDirectory: Object.fromEntries([...files.reduce((counts,{path})=>{const name=relative(root,path).replaceAll('\\','/');const group=name.includes('/')?name.split('/')[0]:'(root)';counts.set(group,(counts.get(group)||0)+1);return counts;},new Map())].sort(([a],[b])=>a.localeCompare(b))),
+    byDirectory: Object.fromEntries([...directoryCounts].sort(([a],[b])=>a.localeCompare(b))),
     maxFiles,
     tooManyFiles: files.length > maxFiles,
     largest: bySizeDescending[0] ? toAsset(bySizeDescending[0]) : null,
