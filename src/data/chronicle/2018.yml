@@ -7,8 +7,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "花谱（KAF）于 YouTube 正式出道，发布首支翻唱视频，神椿物语序幕拉开"
-        summary: "花谱（KAF）于 YouTube 正式出道，发布首支翻唱视频，神椿物语序幕拉开"
+        title: "花譜开始正式活动"
+        summary: "花譜以虚拟世界为据点，于 10 月 18 日开始正式活动。官方年表将翻唱活动的开始另记为 10 月 31 日。"
+      ja:
+        title: "花譜が活動を本格始動"
+        summary: "10月18日に活動を本格化。歌ってみたの開始日は、公式年表で10月31日とされる。"
+      en:
+        title: "KAF begins her public activities"
+        summary: "KAF launched her activities on October 18. Her official timeline separately dates the start of her cover series to October 31."
     tracks:
       - "music-live"
     eventTypes:
@@ -18,6 +24,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "花譜の歩み"
+        type: "official-site"
+        url: "https://kaf.kamitsubaki.jp/history/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"

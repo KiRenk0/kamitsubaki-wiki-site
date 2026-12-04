@@ -48,3 +48,17 @@ summary: "神椿的演出系列，从花譜的《不可解参（想）》延伸�
 Z-aN 在重播公告里将 2023 年 3 月 4 日的花譜《不可解参（想）》列为 EP.0。神椿的活动页确认这场是线上虚拟演出，也是《不可解》系列的完结篇。
 
 2023 年 6 月 18 日，ヰ世界情绪的第二次专场《Anima Ⅱ -神椿市参番街-》作为 EP.Ⅰ 举行，由 Z-aN 提供直播。两场各有独立日程。
+
+## 编号公演
+
+本表记录 EP.0–Ⅵ 的编号公演。衍生场次及重演作为独立活动记录。
+
+| 场次 | 日期 | 公演 |
+| --- | --- | --- |
+| EP.0 | 2023-03-04 | [花譜 3rd ONE-MAN LIVE「不可解参(想)」](/zh/database/lives/kaf-fukakai-san-sou/) |
+| EP.Ⅰ | 2023-06-18 | [ヰ世界情緒 2nd ONE-MAN LIVE「Anima Ⅱ -神椿市参番街-」](/zh/database/lives/isekaijoucho-anima-ii/) |
+| EP.Ⅱ | 2023-09-03 | [幸祜 2nd ONE-MAN LIVE「PLAYER Ⅱ -神椿市肆番街-」](/zh/database/lives/koko-player-ii/) |
+| EP.Ⅲ | 2023-11-04 | [春猿火 2nd ONE-MAN LIVE「シャーマニズムⅡ -神椿市弐番街-」](/zh/database/lives/harusaruhi-shamanism-ii/) |
+| EP.Ⅳ | 2023-12-16 | [理芽 2nd ONE-MAN LIVE「NEUROMANCE Ⅱ -神椿市壱番街-」](/zh/database/lives/rim-neuromance-ii/) |
+| EP.Ⅴ | 2024-01-13 | [V.W.P 2nd ONE-MAN LIVE「現象Ⅱ -魔女拡成-」](/zh/database/lives/vwp-phenomenon-ii/) |
+| EP.Ⅵ | 2025-03-27 | [V.W.P 3rd ONE-MAN LIVE「現象Ⅲ-神椿市探訪中-」](/zh/database/lives/vwp-phenomenon-iii/) |

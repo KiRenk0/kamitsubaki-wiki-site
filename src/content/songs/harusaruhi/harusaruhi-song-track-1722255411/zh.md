@@ -16,7 +16,61 @@ romanizedTitle: "身空歌"
 performers:
   - entity: "harusaruhi"
     role: "lead-vocal"
-credits: []
+credits:
+  - role: "lyricist"
+    name: "AMAMOGU"
+    sourceIds:
+      - "misorauta-release"
+  - role: "composer"
+    name: "松田純一"
+    sourceIds:
+      - "misorauta-release"
+  - role: "composer"
+    name: "MILKEY"
+    sourceIds:
+      - "misorauta-release"
+  - role: "arranger"
+    name: "朝比奈健人"
+    sourceIds:
+      - "misorauta-artist-credits"
+  - role: "sound-producer"
+    name: "朝比奈健人"
+    sourceIds:
+      - "misorauta-release"
+sources:
+  - id: "misorauta-release"
+    title: "KAMITSUBAKI STUDIO: 春猿火「身空歌」digital release"
+    url: "https://kamitsubaki.jp/news/2024/01/15/3018/"
+    type: "official"
+  - id: "misorauta-artist-credits"
+    title: "春猿火: 身空歌 (Shamanism III live video)"
+    url: "https://www.youtube.com/watch?v=-YS_AGy9Mvw"
+    type: "official"
+  - id: "misorauta-real-sound"
+    title: "Real Sound: 身空歌 release coverage tagged RAP・HIPHOP"
+    url: "https://realsound.jp/2024/01/post-1545387.html"
+    type: "editorial"
+genome:
+  tags:
+    - dimension: "style"
+      value: "Rap / Hip-hop"
+      sourceIds:
+        - "misorauta-real-sound"
+evidence:
+  - id: "digital-single-credits"
+    field: "credits"
+    sourceIds:
+      - "misorauta-release"
+      - "misorauta-artist-credits"
+    checkedAt: "2026-12-05"
+    status: "reviewed"
+  - id: "published-editorial-style"
+    field: "genome.tags"
+    sourceIds:
+      - "misorauta-real-sound"
+    checkedAt: "2026-12-05"
+    status: "reviewed"
+    note: "Style label taken from the editorial tag on Real Sound’s coverage of this exact track."
 ---
 
 ## 作品简介

@@ -297,8 +297,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "【ヰ世界情緒】SINKA LIVE SERIES EP.Ⅰ ヰ世界情緒 2nd ONE-MAN LIVE「Anima Ⅱ -神椿市参番街-」開催決定！"
-        summary: "【ヰ世界情緒】SINKA LIVE SERIES EP.Ⅰ ヰ世界情緒 2nd ONE-MAN LIVE「Anima Ⅱ -神椿市参番街-」開催決定！"
+        title: "SINKA EP.Ⅰ《Anima Ⅱ》公布"
+        summary: "ヰ世界情緒第二场个人演唱会《Anima Ⅱ -神椿市参番街-》作为 SINKA EP.Ⅰ 公布，定于 6 月 18 日直播。"
+      ja:
+        title: "SINKA EP.Ⅰ「Anima Ⅱ」の開催を告知"
+        summary: "ヰ世界情緒の2nd ONE-MAN LIVE「Anima Ⅱ -神椿市参番街-」が、6月18日の配信公演として案内された。"
+      en:
+        title: "SINKA EP. I Anima II is announced"
+        summary: "ISEKAIJOUCHO’s second solo concert was announced as SINKA EP. I, with the stream scheduled for June 18."
     tracks:
       - "project-verse"
       - "music-live"
@@ -309,6 +315,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "Z-aN SINKA LIVE SERIES EP.Ⅰ official event"
+        type: "official-site"
+        url: "https://www.zan-live.com/ja/live/detail/10301"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -783,8 +792,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "【春猿火】2ndワンマンライブ「シャーマニズム2」開催決定！"
-        summary: "【春猿火】2ndワンマンライブ「シャーマニズム2」開催決定！"
+        title: "春猿火公布第二场个人演唱会《シャーマニズムⅡ》"
+        summary: "9 月 25 日，官方公布春猿火第二场个人演唱会。演出安排在 11 月 4 日，是 SINKA EP.Ⅲ。"
+      ja:
+        title: "春猿火「シャーマニズムⅡ」の開催を発表"
+        summary: "9月25日、SINKA EP.Ⅲに当たる2nd ONE-MAN LIVEを11月4日に開催すると発表した。"
+      en:
+        title: "HARUSARUHI announces Shamanism II"
+        summary: "On September 25 the studio announced HARUSARUHI’s second solo concert, scheduled for November 4 as SINKA EP. III."
     tracks:
       - "music-live"
     eventTypes:
@@ -794,6 +809,9 @@ events:
       - entity: "harusaruhi"
         role: "subject"
     sources:
+      - title: "神椿《シャーマニズムⅡ》演出公告"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2023/09/25/2640/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"

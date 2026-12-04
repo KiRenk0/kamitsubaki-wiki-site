@@ -151,5 +151,803 @@
         "https://mzh.moegirl.org.cn/萌娘百科:著作权信息"
       ]
     }
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/content/isotopes/rime/en.md",
+      "originalHash": "42bd1640e58b2fed86385159a7c7a89ef26f902b4734b8b0f16ad75a53b72ab8",
+      "revisedHash": "04220b9a432164ea08c4cc38e4902ab414949a20fef9d4bf0bf792d0a9dde6e6",
+      "reason": "Record the official contest evidence for PALOW.’s documented involvement and retain the unresolved original-design credit.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://musical-isotope.kamitsubaki.jp/product/rime/",
+        "https://musical-isotope.kamitsubaki.jp/information/290/",
+        "https://musical-isotope.kamitsubaki.jp/product/rimevoicepeak/",
+        "https://musical-isotope.kamitsubaki.jp/information/956/",
+        "https://x.com/PALOW_/status/1584881922420842496",
+        "https://phasestudio.jp/member/palow/",
+        "https://www.shimamura.co.jp/update/dtm-recording/2024/01/dl-154014/",
+        "https://musical-isotope.kamitsubaki.jp/information/480/"
+      ]
+    },
+    {
+      "path": "src/content/isotopes/rime/ja.md",
+      "originalHash": "8adb53d0cda636cdfcd724607addbffad39158a01aa79dd8eb81c8204e7a3f4a",
+      "revisedHash": "f34aa9c918f9f82460ed130f50aed13bb5acde2be38bb715cb182d63ce332ddc",
+      "reason": "Record the official contest evidence for PALOW.’s documented involvement and retain the unresolved original-design credit.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://musical-isotope.kamitsubaki.jp/product/rime/",
+        "https://musical-isotope.kamitsubaki.jp/information/290/",
+        "https://musical-isotope.kamitsubaki.jp/product/rimevoicepeak/",
+        "https://musical-isotope.kamitsubaki.jp/information/956/",
+        "https://x.com/PALOW_/status/1584881922420842496",
+        "https://phasestudio.jp/member/palow/",
+        "https://www.shimamura.co.jp/update/dtm-recording/2024/01/dl-154014/",
+        "https://musical-isotope.kamitsubaki.jp/information/480/"
+      ]
+    },
+    {
+      "path": "src/content/isotopes/rime/zh.md",
+      "originalHash": "38cf07f329a842762b02a8652fae4ef6d8f31aab9c7d11da480583d2c55b3c19",
+      "revisedHash": "2e80fbec2cb77825a17f9fcf87cca3754562e223519da5e38ab3b5e2b7db94c6",
+      "reason": "Record the official contest evidence for PALOW.’s documented involvement and retain the unresolved original-design credit.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://musical-isotope.kamitsubaki.jp/product/rime/",
+        "https://musical-isotope.kamitsubaki.jp/information/290/",
+        "https://musical-isotope.kamitsubaki.jp/product/rimevoicepeak/",
+        "https://musical-isotope.kamitsubaki.jp/information/956/",
+        "https://x.com/PALOW_/status/1584881922420842496",
+        "https://phasestudio.jp/member/palow/",
+        "https://www.shimamura.co.jp/update/dtm-recording/2024/01/dl-154014/",
+        "https://musical-isotope.kamitsubaki.jp/information/480/"
+      ]
+    },
+    {
+      "path": "src/content/lives/flagship-lives/fukakai-two/en.md",
+      "originalHash": "15143729dc527b7eddfa2db5a26bae7d4fb7e24cf0c1163e24831a896819f216",
+      "revisedHash": "ce65ca6c8fbb54ea99bf1c212c70801cfd950dbd1076bcb2c6e30c8102983a1d",
+      "reason": "Reconcile the series dates and venues against the official chronology and link the three individual concert records.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/"
+      ]
+    },
+    {
+      "path": "src/content/lives/flagship-lives/fukakai-two/ja.md",
+      "originalHash": "f2601d5106c1c3325429480f77fad01e9778eb00942358defffc0e50b1d3a2cc",
+      "revisedHash": "871ccffb5c344bc35d41d9a712b9c0bd66080dff55a9e189756786492509da26",
+      "reason": "Reconcile the series dates and venues against the official chronology and link the three individual concert records.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/"
+      ]
+    },
+    {
+      "path": "src/content/lives/flagship-lives/fukakai-two/zh.md",
+      "originalHash": "d9e1a2243a7b78ad9e7f2abcbc1313c67c5da1f04eccd3440eb5e4e3c404911b",
+      "revisedHash": "654db31bce66d65f85ce415a6baf0cc9c3c8437bc7c685eed58ac61e013d3384",
+      "reason": "Reconcile the series dates and venues against the official chronology and link the three individual concert records.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/"
+      ]
+    },
+    {
+      "path": "src/content/lives/flagship-lives/sinka-live/en.md",
+      "originalHash": "2dda692312c3b88034c87ba92e6bbe92862fae6921b0d20ceffd393cfd081c25",
+      "revisedHash": "4cc572d0c6b8763b479dc85b8ace7baabc9c03cc80deef89e7d302ccf2a5661b",
+      "reason": "Distinguish the series from episode 0 and link the seven recorded episodes.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://www.zan-live.com/zh-TW/news/369",
+        "https://kamitsubaki.jp/event/2023/03/04/1829/",
+        "https://kamitsubaki.jp/event/2023/06/18/2015/"
+      ]
+    },
+    {
+      "path": "src/content/lives/flagship-lives/sinka-live/ja.md",
+      "originalHash": "0d93cd8d9ce4581a0c642e7980c7a816ee6a5f0de9b02126deabf09714783638",
+      "revisedHash": "a6854f74f43644bc2ac13eca69056871b7b1c374e13baa4e1f3729bedd4d6da7",
+      "reason": "Distinguish the series from episode 0 and link the seven recorded episodes.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://www.zan-live.com/zh-TW/news/369",
+        "https://kamitsubaki.jp/event/2023/03/04/1829/",
+        "https://kamitsubaki.jp/event/2023/06/18/2015/"
+      ]
+    },
+    {
+      "path": "src/content/lives/flagship-lives/sinka-live/zh.md",
+      "originalHash": "b6a61d371b62e7b65e79f850ff6ae3dd7dbd589096259d2f8b183e201dec0591",
+      "revisedHash": "2656bd75490949359496014bbc5e54090a89f422ebf67f3b4edf9d398a234c35",
+      "reason": "Distinguish the series from episode 0 and link the seven recorded episodes.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://www.zan-live.com/zh-TW/news/369",
+        "https://kamitsubaki.jp/event/2023/03/04/1829/",
+        "https://kamitsubaki.jp/event/2023/06/18/2015/"
+      ]
+    },
+    {
+      "path": "src/content/lives/flagship-lives/witch-assembly/en.md",
+      "originalHash": "481b5d830d60c42ff6b69574f4a448030192d7946385aca107624ecf70d8d7bc",
+      "revisedHash": "44f7d962aa487afe1a65e55fbd38df8912b0604410c7b2e100c07872c84d7335",
+      "reason": "Distinguish the 2022 joint concert and talk event from the V.W.P solo concert, and attach sourced Toyosu PIT coordinates.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2022/01/22/1113/",
+        "https://kamitsubaki.jp/news/2022/02/17/1288/",
+        "https://toyosu.pia-pit.jp/access/",
+        "https://www.navitime.co.jp/poi?spot=02301-e00012"
+      ]
+    },
+    {
+      "path": "src/content/lives/flagship-lives/witch-assembly/ja.md",
+      "originalHash": "e8ef87b9ff149f517fdf34639cca2a83eee7d5ffd5b9e9d7fa1c8dffd90a04b8",
+      "revisedHash": "6662ebc8a71a4e93a6c6663a881f88fbbde14289c312345645233ad97a946f35",
+      "reason": "Distinguish the 2022 joint concert and talk event from the V.W.P solo concert, and attach sourced Toyosu PIT coordinates.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2022/01/22/1113/",
+        "https://kamitsubaki.jp/news/2022/02/17/1288/",
+        "https://toyosu.pia-pit.jp/access/",
+        "https://www.navitime.co.jp/poi?spot=02301-e00012"
+      ]
+    },
+    {
+      "path": "src/content/lives/flagship-lives/witch-assembly/zh.md",
+      "originalHash": "4c178fbd5a008896e6c7835ad1978fd69e7d1b9819e294f84b5610562f12ca73",
+      "revisedHash": "ce233a4a44ba7d619d97bb48911e06888c6f4f093dd7831bf3d7d9dbd8730379",
+      "reason": "Distinguish the 2022 joint concert and talk event from the V.W.P solo concert, and attach sourced Toyosu PIT coordinates.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2022/01/22/1113/",
+        "https://kamitsubaki.jp/news/2022/02/17/1288/",
+        "https://toyosu.pia-pit.jp/access/",
+        "https://www.navitime.co.jp/poi?spot=02301-e00012"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/harusaruhi-shamanism-ii/en.md",
+      "originalHash": null,
+      "revisedHash": "923e8eda6864fbe055b34f4213d821e3365e3bb232400867a5f2749c23f0f73a",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0165",
+        "https://kamitsubaki.jp/news/2023/09/25/2640/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/harusaruhi-shamanism-ii/ja.md",
+      "originalHash": null,
+      "revisedHash": "ef8bb0ba760c9ea4d2eabf5491158cde6018fcc0cd33bee357403a28d80f66c0",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0165",
+        "https://kamitsubaki.jp/news/2023/09/25/2640/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/harusaruhi-shamanism-ii/zh.md",
+      "originalHash": null,
+      "revisedHash": "124a5bad4c3d7ff7686c12b8e76b2fafdb29464c52113b550db2a3de27c418d3",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0165",
+        "https://kamitsubaki.jp/news/2023/09/25/2640/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/isekaijoucho-anima-ii/en.md",
+      "originalHash": null,
+      "revisedHash": "4b08dccf96fa92f8e8615dbd8f438356fc20b7a51ec549de24d8ee077b611609",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0168",
+        "https://kamitsubaki.jp/event/2023/06/18/2015/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/isekaijoucho-anima-ii/ja.md",
+      "originalHash": null,
+      "revisedHash": "95a647ebedb34b70386fac74c7aef371af8586681763720c2db0452932c5672a",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0168",
+        "https://kamitsubaki.jp/event/2023/06/18/2015/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/isekaijoucho-anima-ii/zh.md",
+      "originalHash": null,
+      "revisedHash": "b2ffff994a0755560dfe298c9327e2cd30c54f1944de89b5323231799c4c5bb2",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0168",
+        "https://kamitsubaki.jp/event/2023/06/18/2015/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/isekaijoucho-genshiroku-release-talk/en.md",
+      "originalHash": null,
+      "revisedHash": "3b5655293427064a9be248f7c5f63734f3a08c06d93347582546187332c6cdc5",
+      "reason": "Add the specifically named Genshiroku release talk documented in the organiser’s notice.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2025/12/09/9297/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/isekaijoucho-genshiroku-release-talk/ja.md",
+      "originalHash": null,
+      "revisedHash": "608bf8f2a765b7a761a32f1a0b6785fa8f49fd0f100e140bc7135010d157a07b",
+      "reason": "Add the specifically named Genshiroku release talk documented in the organiser’s notice.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2025/12/09/9297/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/isekaijoucho-genshiroku-release-talk/zh.md",
+      "originalHash": null,
+      "revisedHash": "8b60b29f6d07cf25c15172790a3aa0b821f58102ab312f7f784af3f5ddd3e07f",
+      "reason": "Add the specifically named Genshiroku release talk documented in the organiser’s notice.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2025/12/09/9297/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-san-sou/en.md",
+      "originalHash": null,
+      "revisedHash": "79eadfa2b3381caf46aba2eb0338d3f44a720abd163b7fbfd19e94780052f0c0",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0162",
+        "https://kamitsubaki.jp/event/2023/03/04/1829/",
+        "https://www.zan-live.com/zh-TW/news/369"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-san-sou/ja.md",
+      "originalHash": null,
+      "revisedHash": "92195f17540df5ed4f4bd6e53850b90585400c0bc02aa6edc794cd78e4160988",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0162",
+        "https://kamitsubaki.jp/event/2023/03/04/1829/",
+        "https://www.zan-live.com/zh-TW/news/369"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-san-sou/zh.md",
+      "originalHash": null,
+      "revisedHash": "8a6a70ed1de60cfbe8e86425ad33dac345ed8d52de64541e01effa66e4eb7450",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0162",
+        "https://kamitsubaki.jp/event/2023/03/04/1829/",
+        "https://www.zan-live.com/zh-TW/news/369"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-two-q1/en.md",
+      "originalHash": null,
+      "revisedHash": "4fcb78fd12feb31857d7b66e50fc088ce47e9e8e57e952d4eecad5a7cce1188c",
+      "reason": "Add the concert as a constituent part of Fukakai II, with its own official date and venue.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-two-q1/ja.md",
+      "originalHash": null,
+      "revisedHash": "ffc6d46109d80f9938b266dad788d9a3f66120c98ae1f3dc51c42a2f9eb71602",
+      "reason": "Add the concert as a constituent part of Fukakai II, with its own official date and venue.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-two-q1/zh.md",
+      "originalHash": null,
+      "revisedHash": "72e1e876537af28c5f3e9c8b70eee495bc4a50b5d457cc36f2513be941628fc7",
+      "reason": "Add the concert as a constituent part of Fukakai II, with its own official date and venue.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-two-q2/en.md",
+      "originalHash": null,
+      "revisedHash": "4418c91f7c2146c7b166047ba307e7eea2fcd949506a883ced87f04a068617a3",
+      "reason": "Add the concert as a constituent part of Fukakai II, with its own official date and venue.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/",
+        "https://kaf.kamitsubaki.jp/news/20210213/473/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-two-q2/ja.md",
+      "originalHash": null,
+      "revisedHash": "dbc02d49e2f36838d924338d543a82f01e9cfe249817f8c0e74fa558c8e1c5fc",
+      "reason": "Add the concert as a constituent part of Fukakai II, with its own official date and venue.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/",
+        "https://kaf.kamitsubaki.jp/news/20210213/473/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-two-q2/zh.md",
+      "originalHash": null,
+      "revisedHash": "0365bcb9433f0053cc035f43cbd6e6503e826199645b18a13ee00894e1713a1c",
+      "reason": "Add the concert as a constituent part of Fukakai II, with its own official date and venue.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/",
+        "https://kaf.kamitsubaki.jp/news/20210213/473/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-two-rebuilding/en.md",
+      "originalHash": null,
+      "revisedHash": "49dd6287ee8e76934383a3cf45c304bff66180c0574f2909443c17b67eca1096",
+      "reason": "Add the concert as a constituent part of Fukakai II, with its own official date and venue.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/",
+        "https://toyosu.pia-pit.jp/access/",
+        "https://www.navitime.co.jp/poi?spot=02301-e00012"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-two-rebuilding/ja.md",
+      "originalHash": null,
+      "revisedHash": "9029f18285bd6c64caf441c6e856b8abf40354f1ea5118c6dd23ddb810ff95ad",
+      "reason": "Add the concert as a constituent part of Fukakai II, with its own official date and venue.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/",
+        "https://toyosu.pia-pit.jp/access/",
+        "https://www.navitime.co.jp/poi?spot=02301-e00012"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kaf-fukakai-two-rebuilding/zh.md",
+      "originalHash": null,
+      "revisedHash": "b07b954a69aecf1626d740fc9176107ee2af543c0f810f157aa45536db56014a",
+      "reason": "Add the concert as a constituent part of Fukakai II, with its own official date and venue.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/",
+        "https://toyosu.pia-pit.jp/access/",
+        "https://www.navitime.co.jp/poi?spot=02301-e00012"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kamitsubaki-tcg-club-asakusabashi-2026/en.md",
+      "originalHash": null,
+      "revisedHash": "7d9cd9ad5ec31545a5842c99b30ecfcd57d163d50b0a2144a85618b3da50fbd3",
+      "reason": "Add the scheduled, specifically named public recording of the KAMITSUBAKI TCG programme.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://tcg.kamitsubaki.jp/news/4416/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kamitsubaki-tcg-club-asakusabashi-2026/ja.md",
+      "originalHash": null,
+      "revisedHash": "7f98f38ac79c8e5a6057d3806f67c9c6e51fd30670d08bbe1883ee04174cd0e1",
+      "reason": "Add the scheduled, specifically named public recording of the KAMITSUBAKI TCG programme.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://tcg.kamitsubaki.jp/news/4416/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/kamitsubaki-tcg-club-asakusabashi-2026/zh.md",
+      "originalHash": null,
+      "revisedHash": "fb68d2f71d97cac8a4befde4aa7ef14ce602eed309e8bb9968296597ef96ce8c",
+      "reason": "Add the scheduled, specifically named public recording of the KAMITSUBAKI TCG programme.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://tcg.kamitsubaki.jp/news/4416/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/koko-player-ii/en.md",
+      "originalHash": null,
+      "revisedHash": "5900dcd0c1b9a3e6b713e8a9df0752a03e2e3eb4888ac2a14c32ae6a941e7f3e",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/kok-100-0063",
+        "https://kamitsubaki.jp/news/2023/08/01/2498/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/koko-player-ii/ja.md",
+      "originalHash": null,
+      "revisedHash": "744a8bca725145d6cde20169d15f52eccae6205c34b37405c5ae86699fdf5f91",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/kok-100-0063",
+        "https://kamitsubaki.jp/news/2023/08/01/2498/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/koko-player-ii/zh.md",
+      "originalHash": null,
+      "revisedHash": "8176fd7fdf6dd64b3ebcf4cd662a07d09df778a2647e97d18f96034402555c3f",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/kok-100-0063",
+        "https://kamitsubaki.jp/news/2023/08/01/2498/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/rim-neuromance-ii/en.md",
+      "originalHash": null,
+      "revisedHash": "3efda486566dae2831d394b72047b5d4466f9551204cb6bcf5d1e3b0803fa5fa",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0167",
+        "https://kamitsubaki.jp/news/2023/10/18/2715/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/rim-neuromance-ii/ja.md",
+      "originalHash": null,
+      "revisedHash": "70632d44310b16044a822de27bf323dca0cf440def1677532a5d35811bd8eaf4",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0167",
+        "https://kamitsubaki.jp/news/2023/10/18/2715/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/rim-neuromance-ii/zh.md",
+      "originalHash": null,
+      "revisedHash": "eaf2204f93b310a62e731266b3f80dece90c97095fe2530a506fdaa5882c4773",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0167",
+        "https://kamitsubaki.jp/news/2023/10/18/2715/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/vwp-phenomenon-ii/en.md",
+      "originalHash": null,
+      "revisedHash": "e02de4d199ee7ab96f7912e7559199a298174fb11021d11d77c2b19aae78b073",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2023/12/17/2919/",
+        "https://findmestore.thinkr.jp/products/ktr-100-0184",
+        "https://kamitsubaki.jp/news/2024/11/02/4965/",
+        "https://yoyogiwars2024.kamitsubaki.jp/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/vwp-phenomenon-ii/ja.md",
+      "originalHash": null,
+      "revisedHash": "94a0aa61fc2fec014d53bd32a91d2a0a7c2ca2c4bfab13ef2768d9995d0bfd64",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2023/12/17/2919/",
+        "https://findmestore.thinkr.jp/products/ktr-100-0184",
+        "https://kamitsubaki.jp/news/2024/11/02/4965/",
+        "https://yoyogiwars2024.kamitsubaki.jp/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/vwp-phenomenon-ii/zh.md",
+      "originalHash": null,
+      "revisedHash": "f271f4fd7e443ee01b2fc94c51fc835c1f1ba6db6db283bfe3ced86d1e80924f",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2023/12/17/2919/",
+        "https://findmestore.thinkr.jp/products/ktr-100-0184",
+        "https://kamitsubaki.jp/news/2024/11/02/4965/",
+        "https://yoyogiwars2024.kamitsubaki.jp/"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/vwp-phenomenon-iii/en.md",
+      "originalHash": null,
+      "revisedHash": "22169481a80ca27ef4d1b1666995bf84f57e456ebf5f384105ab7d790c3d9c72",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/event/2025/03/27/5752/",
+        "https://findmestore.thinkr.jp/products/ktr-100-0222"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/vwp-phenomenon-iii/ja.md",
+      "originalHash": null,
+      "revisedHash": "bf14d07eb3eece3274c5f4df6ad87ce5fefa48118e85ee4436231a8d02117d15",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/event/2025/03/27/5752/",
+        "https://findmestore.thinkr.jp/products/ktr-100-0222"
+      ]
+    },
+    {
+      "path": "src/content/lives/unlisted/vwp-phenomenon-iii/zh.md",
+      "originalHash": null,
+      "revisedHash": "b9d125a5dcc93022c269e9ff0728c87286262c47707d421a32d9d3244262232b",
+      "reason": "Add the individually documented SINKA concert and the music entries in the official release chapter list.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/event/2025/03/27/5752/",
+        "https://findmestore.thinkr.jp/products/ktr-100-0222"
+      ]
+    },
+    {
+      "path": "src/content/people/creators/onuma-parsley/en.md",
+      "originalHash": "d80223f3f2bdedf1512525d881728e2702284d5abb6e067a65f0a87fcdb8195d",
+      "revisedHash": "5997437f509f01e4a85082252200048652575477dc43a3acf6563acbf7c29d17",
+      "reason": "Credit the previously adapted Moegirlpedia chronology, replace unsupported biography details, and record the first surviving evidence and label reorganization.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://newstudio.thinkr.jp/",
+        "https://kamitsubaki.jp/what_we_are/",
+        "https://alltstudio.jp/artist/parsleyonuma/",
+        "https://www.youtube.com/watch?v=qUDwRYbssnU",
+        "https://note.com/futashika/n/n4fdca2f7b788",
+        "https://mzh.moegirl.org.cn/zh-hans/大沼Paseri"
+      ]
+    },
+    {
+      "path": "src/content/people/creators/onuma-parsley/ja.md",
+      "originalHash": "74931620b388a67311b5b31ce2762cb6cd280467b534ec0fd9e451f516c06cdc",
+      "revisedHash": "ea8c133f634bb3a36c9116894856da6f615c25d1cba2ff027a1ab02a59923955",
+      "reason": "Credit the previously adapted Moegirlpedia chronology, replace unsupported biography details, and record the first surviving evidence and label reorganization.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://newstudio.thinkr.jp/",
+        "https://kamitsubaki.jp/what_we_are/",
+        "https://alltstudio.jp/artist/parsleyonuma/",
+        "https://www.youtube.com/watch?v=qUDwRYbssnU",
+        "https://note.com/futashika/n/n4fdca2f7b788",
+        "https://mzh.moegirl.org.cn/zh-hans/大沼Paseri"
+      ]
+    },
+    {
+      "path": "src/content/people/creators/onuma-parsley/zh.md",
+      "originalHash": "388bbdd33328df44a6aab6f2a95fb9bb7bda2e7f1f3d73545ce64d27bb0c0e78",
+      "revisedHash": "946ee2453207525a78725a0611293a606e7e27d13653073696de4542ecdfc92c",
+      "reason": "Credit the previously adapted Moegirlpedia chronology, replace unsupported biography details, and record the first surviving evidence and label reorganization.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://newstudio.thinkr.jp/",
+        "https://kamitsubaki.jp/what_we_are/",
+        "https://alltstudio.jp/artist/parsleyonuma/",
+        "https://www.youtube.com/watch?v=qUDwRYbssnU",
+        "https://note.com/futashika/n/n4fdca2f7b788",
+        "https://mzh.moegirl.org.cn/zh-hans/大沼Paseri"
+      ]
+    },
+    {
+      "path": "src/content/people/solo/isekaijoucho/en.md",
+      "originalHash": "b6881574d763f607014addd67aeb2139ae75bea6fdc9d625f373db128a212303",
+      "revisedHash": "411df24d58a55694290aeb69efff44ffd2df0a87992be127267ea03b91f6374d",
+      "reason": "Add the publication date of the Anima IV key visual from the artist’s announcement.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://isekaijoucho.kamitsubaki.jp/contents/1116349"
+      ]
+    },
+    {
+      "path": "src/content/people/solo/isekaijoucho/ja.md",
+      "originalHash": "bc3ab8673d959f00912f9365df56e55256f4159bda315729d4352a813f1d7efb",
+      "revisedHash": "93c48110f6ac9e45a5f09ce028e30fab75ebecdf38b76338d6d0d436f9bdb668",
+      "reason": "Add the publication date of the Anima IV key visual from the artist’s announcement.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://isekaijoucho.kamitsubaki.jp/contents/1116349"
+      ]
+    },
+    {
+      "path": "src/content/people/solo/isekaijoucho/zh.md",
+      "originalHash": "9baa0c68cb685544dbfe38c08c015c88f37e8de97f90bf2d6180cc8b8c73a33b",
+      "revisedHash": "0f0224e191329501e7aceda5d9fcbcd460cc4aee2eba52baa849fbeab19bb696",
+      "reason": "Add the publication date of the Anima IV key visual from the artist’s announcement.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://isekaijoucho.kamitsubaki.jp/contents/1116349"
+      ]
+    },
+    {
+      "path": "src/content/songs/harusaruhi/harusaruhi-song-track-1722255411/en.md",
+      "originalHash": "3cd8e4ec3325164698533077f6fe7df4676dae5d2076f45a43dbdf394def5f68",
+      "revisedHash": "84379833ec1ae9dd175818e43dc83948f530a67e0abcfd71e86578b9efdb535b",
+      "reason": "Add sourced studio recording credits and Real Sound’s track-level editorial style tag.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2024/01/15/3018/",
+        "https://www.youtube.com/watch?v=-YS_AGy9Mvw",
+        "https://realsound.jp/2024/01/post-1545387.html"
+      ]
+    },
+    {
+      "path": "src/content/songs/harusaruhi/harusaruhi-song-track-1722255411/ja.md",
+      "originalHash": "55e0c46c7741a94e29aae2bd01dd3ac6fbff8bfa648fe1e26d892c0f4088558a",
+      "revisedHash": "352d48db70d699059e66d367567f298e162351727e61e0eae2c373000862511b",
+      "reason": "Add sourced studio recording credits and Real Sound’s track-level editorial style tag.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2024/01/15/3018/",
+        "https://www.youtube.com/watch?v=-YS_AGy9Mvw",
+        "https://realsound.jp/2024/01/post-1545387.html"
+      ]
+    },
+    {
+      "path": "src/content/songs/harusaruhi/harusaruhi-song-track-1722255411/zh.md",
+      "originalHash": "db7e30158c6425cbfc9c5d9a7664e64af1dfd1e2c47e4ba10407ac71803d291a",
+      "revisedHash": "3912572da22f81612419357806bdfccf3ae5fb9f67670cd2760194c0120d42b4",
+      "reason": "Add sourced studio recording credits and Real Sound’s track-level editorial style tag.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2024/01/15/3018/",
+        "https://www.youtube.com/watch?v=-YS_AGy9Mvw",
+        "https://realsound.jp/2024/01/post-1545387.html"
+      ]
+    },
+    {
+      "path": "src/content/songs/kafu/kafu-marshall-maximizer/en.md",
+      "originalHash": "597aa7b031d0dabe96b5ab7de1d63faf7b14ff608bbe9c2f3e2df4de8c9c74cd",
+      "revisedHash": "5563c009069e4481c2b89044f929e8b95cc639974e1c9a317081487d6cbd7bc7",
+      "reason": "Add producer-sourced tempo and original recording credits.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://www.youtube.com/watch?v=jMKPYg0uhCI",
+        "https://drive.google.com/drive/folders/1pV4HlR7OeTotUBctcn3kcPXem7t3Dbd8"
+      ]
+    },
+    {
+      "path": "src/content/songs/kafu/kafu-marshall-maximizer/ja.md",
+      "originalHash": "a7ae273e205bf609e8a11139bb38d2b97072c725b2429a4d45cf7df7bfb6328a",
+      "revisedHash": "924677f350655a03a41048a63cd49e3b834603fa09500893238e22f6a04bf7dd",
+      "reason": "Add producer-sourced tempo and original recording credits.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://www.youtube.com/watch?v=jMKPYg0uhCI",
+        "https://drive.google.com/drive/folders/1pV4HlR7OeTotUBctcn3kcPXem7t3Dbd8"
+      ]
+    },
+    {
+      "path": "src/content/songs/kafu/kafu-marshall-maximizer/zh.md",
+      "originalHash": "6082d1725a092d03cf9b3eb9b9c61c563cee28879cfdec88ca1773b9f0e84371",
+      "revisedHash": "f7452ae6c941d5514e6130b5794a6764c44d1e2f425b1794941df06ac604afca",
+      "reason": "Add producer-sourced tempo and original recording credits.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://www.youtube.com/watch?v=jMKPYg0uhCI",
+        "https://drive.google.com/drive/folders/1pV4HlR7OeTotUBctcn3kcPXem7t3Dbd8"
+      ]
+    },
+    {
+      "path": "src/data/chronicle/2018.yml",
+      "originalHash": "02cbcc1fcc0852164e15fa0a7f712d509e008789088216f52743c7adbeeef1f5",
+      "revisedHash": "4dd9235a88c8d0ab9aa2860e4b0df5a3b43a3d8694ad25ba0e9026f0c36cc4b4",
+      "reason": "Add authored Japanese and English translations of official-date events and correct unsupported details in the existing Chinese text.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf.kamitsubaki.jp/history/"
+      ]
+    },
+    {
+      "path": "src/data/chronicle/2019.yml",
+      "originalHash": "6b8165cd1d35c36fc1bc2f065abf935eb4480e12f93ecf86d7b8db6b1b3afbf3",
+      "revisedHash": "1144e71fa9263e3dab3a5bd215fc2caf8070cedbcf08ff4ec31acc05d51b89c2",
+      "reason": "Add authored Japanese and English translations of official-date events and correct unsupported details in the existing Chinese text.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf.kamitsubaki.jp/history/",
+        "https://kaf.kamitsubaki.jp/discography/20190515/90/",
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/"
+      ]
+    },
+    {
+      "path": "src/data/chronicle/2020.yml",
+      "originalHash": "fe03ee581fa663a2cd113bac0bb0ce107e1b2f2d1843307d6d854570fa7498eb",
+      "revisedHash": "a79b4ce43964492b86e1a23b89e3bd29d0aac26333fcd3da7826a2931986e03b",
+      "reason": "Add authored Japanese and English translations of official-date events and correct unsupported details in the existing Chinese text.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/",
+        "https://kaf.kamitsubaki.jp/news/20201001/504/"
+      ]
+    },
+    {
+      "path": "src/data/chronicle/2021.yml",
+      "originalHash": "bc62e77cf69a9b067d923753a18d27ec703026efd8ec663f014758bfcbf5f9e2",
+      "revisedHash": "a8edb6b874fe8a6c1b43a761828ea82b1edad8baa32f513cc2a50b50f9e58b31",
+      "reason": "Add authored Japanese and English translations of official-date events and correct unsupported details in the existing Chinese text.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kaf.kamitsubaki.jp/news/20210213/473/",
+        "https://kamitsubaki.jp/news/2021/02/19/304/",
+        "https://kaf3rdanniversary.kamitsubaki.jp/history/"
+      ]
+    },
+    {
+      "path": "src/data/chronicle/2022.yml",
+      "originalHash": "28f3a8bc2e97f0a26d9350ec939ccb95cc44ce65e809a79b370dd94381ebe0a8",
+      "revisedHash": "83b3ec990fcfa98e0b2bdc23771998aef43cb9e8dfe5f9b56597322ecba13b09",
+      "reason": "Add authored Japanese and English translations of official-date events and correct unsupported details in the existing Chinese text.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2022/01/22/1113/",
+        "https://kamitsubaki.jp/news/2022/02/17/1288/",
+        "https://kamitsubaki.jp/news/2022/05/14/1416/",
+        "https://kamitsubaki.jp/news/2022/06/30/1465/",
+        "https://kaf.kamitsubaki.jp/discography/20230601/213/"
+      ]
+    },
+    {
+      "path": "src/data/chronicle/2023.yml",
+      "originalHash": "af04ee02018d3b5a39004ce446366296ae01272831b57de7d55bec1f7e7e30e3",
+      "revisedHash": "f770a45addaa421ece7c65a0263d96ff93f80486a1aa2409eab16033fc63cc8c",
+      "reason": "Add authored Japanese and English translations of official-date events and correct unsupported details in the existing Chinese text.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://www.zan-live.com/ja/live/detail/10301",
+        "https://kamitsubaki.jp/news/2023/09/25/2640/"
+      ]
+    },
+    {
+      "path": "src/data/chronicle/2024.yml",
+      "originalHash": "0b6a24d1191c102d17a91689fc8a430e0ebcb9a929079e7ee3cb1b739af08f94",
+      "revisedHash": "3b451b36947090184588719d4d0e2cead8b94bc6a7e6b28280ce948fb74c7968",
+      "reason": "Add authored Japanese and English translations of official-date events and correct unsupported details in the existing Chinese text.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://kamitsubaki.jp/news/2023/12/17/2919/",
+        "https://kamitsubaki.jp/news/2024/10/04/4621/",
+        "https://kamitsubaki.jp/news/2024/12/09/5397/"
+      ]
+    },
+    {
+      "path": "src/data/physical-items.json",
+      "originalHash": "8e75137443786cf6ebad15ede6683a24e71f9824d1bd0e7593b14556027befbc",
+      "revisedHash": "08e192e3a6b3f01143048ceaa39ababeec1d9e0c042f661be0c90a8780a861df",
+      "reason": "Add three official concert disc editions and the publisher-verified Genshiroku standard CD and JAN.",
+      "reviewedAt": "2026-12-05",
+      "sourceUrls": [
+        "https://findmestore.thinkr.jp/products/ktr-100-0168",
+        "https://isekaijoucho.kamitsubaki.jp/discography/page/2",
+        "https://findmestore.thinkr.jp/products/ktr-100-0184",
+        "https://findmestore.thinkr.jp/products/ktr-100-0222",
+        "https://www.ponycanyon.co.jp/music/PCCG000002489",
+        "https://isekaijoucho-genshiroku.com/"
+      ]
+    }
   ]
 }

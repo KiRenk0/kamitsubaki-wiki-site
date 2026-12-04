@@ -52,8 +52,26 @@ roles:
 lifecycle:
   activity: "active"
   startedAt: "2019-12-09"
-sources: []
+sources:
+  - id: "anima-iv-key-visual"
+    title: "ヰ世界情緒 Official Site: Anima IV announcement and key visual"
+    url: "https://isekaijoucho.kamitsubaki.jp/contents/1116349"
+    type: "official"
 summary: "以暗色想象、叙事感与自我创作为轴心展开表达的虚拟暗色系歌手。"
+visualHistory:
+  - id: "anima-iv-key-visual"
+    title: "Anima Ⅳ key visual"
+    date: "2026-10-09"
+    sourceIds:
+      - "anima-iv-key-visual"
+evidence:
+  - id: "anima-iv-key-visual-publication"
+    field: "visualHistory"
+    sourceIds:
+      - "anima-iv-key-visual"
+    checkedAt: "2026-12-05"
+    status: "reviewed"
+    note: "Date of the public artist announcement containing the image. The image is referenced via the official source."
 ---
 ## 概述
 

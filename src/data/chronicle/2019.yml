@@ -3,12 +3,18 @@ year: 2019
 events:
   - id: "event-d3821be7a1d4db9c"
     date:
-      start: "2019-04-27"
+      start: "2019-04-28"
       precision: "day"
     text:
       zh:
-        title: "花谱出演「VTuber Fes Japan 2019」，异质唱腔引发全网热议登顶日推趋势"
-        summary: "花谱出演「VTuber Fes Japan 2019」，异质唱腔引发全网热议登顶日推趋势"
+        title: "花譜出演 VTuber Fes Japan 2019"
+        summary: "花譜于 4 月 28 日登上 niconico 超会议的 VTuber Fes Japan 2019，演出引发讨论并进入 Twitter 热门趋势。"
+      ja:
+        title: "花譜が「VTuber Fes Japan 2019」に出演"
+        summary: "4月28日、ニコニコ超会議の同ステージに出演し、Twitterのトレンドに入った。"
+      en:
+        title: "KAF appears at VTuber Fes Japan 2019"
+        summary: "KAF performed at Niconico Chokaigi on April 28, and the appearance trended on Twitter."
     tracks:
       - "music-live"
     eventTypes:
@@ -18,6 +24,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "花譜の歩み"
+        type: "official-site"
+        url: "https://kaf.kamitsubaki.jp/history/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -28,8 +37,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "花谱 1st 配信 EP《花と心臓》发布，登上 iTunes Top Song Chart J-POP 第3名"
-        summary: "花谱 1st 配信 EP《花と心臓》发布，登上 iTunes Top Song Chart J-POP 第3名"
+        title: "花譜发行首张 EP《花と心臓》"
+        summary: "5 月 15 日，花譜发行首张数字 EP，共收录三首歌。"
+      ja:
+        title: "花譜の初EP「花と心臓」が配信開始"
+        summary: "5月15日、3曲入りの初EPが配信された。"
+      en:
+        title: "KAF releases her debut EP, Hana to Shinzou"
+        summary: "KAF released her first digital EP on May 15. It contains three tracks."
     tracks:
       - "music-live"
     eventTypes:
@@ -39,6 +54,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "花譜「花と心臓」作品页"
+        type: "official-site"
+        url: "https://kaf.kamitsubaki.jp/discography/20190515/90/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -49,8 +67,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "花谱 1st ONE-MAN LIVE「不可解」于 LIQUIDROOM 举行，众筹获 4,000 万日元，推特世界趋势第一"
-        summary: "花谱 1st ONE-MAN LIVE「不可解」于 LIQUIDROOM 举行，众筹获 4,000 万日元，推特世界趋势第一"
+        title: "花譜首场个人演唱会《不可解》在 LIQUIDROOM 举办"
+        summary: "花譜于 8 月 1 日在东京 LIQUIDROOM 举行首场个人演唱会。此前为演出发起的众筹筹得约 4,000 万日元。"
+      ja:
+        title: "花譜の初ワンマン「不可解」がLIQUIDROOMで開催"
+        summary: "8月1日に初の単独公演を開催。開催に向けたクラウドファンディングでは約4,000万円を集めた。"
+      en:
+        title: "KAF plays her first solo concert at LIQUIDROOM"
+        summary: "KAF held Fukakai at LIQUIDROOM in Tokyo on August 1. The earlier crowdfunding campaign for the show raised around ¥40 million."
     tracks:
       - "music-live"
     eventTypes:
@@ -60,6 +84,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "花譜の歩み"
+        type: "official-site"
+        url: "https://kaf.kamitsubaki.jp/history/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -70,8 +97,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "花谱 1st Album《観測》（α / β 双版本）正式发售"
-        summary: "花谱 1st Album《観測》（α / β 双版本）正式发售"
+        title: "花譜首张专辑《観測》发行"
+        summary: "首张专辑于 9 月 11 日发行，提供 α 与 β 两个版本。"
+      ja:
+        title: "花譜の1stアルバム「観測」発売"
+        summary: "9月11日、初のアルバムがαとβの2形態で発売された。"
+      en:
+        title: "KAF releases her debut album Kansoku"
+        summary: "KAF’s first album came out on September 11 in α and β editions."
     tracks:
       - "music-live"
     eventTypes:
@@ -81,6 +114,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "花譜の歩み"
+        type: "official-site"
+        url: "https://kaf3rdanniversary.kamitsubaki.jp/history/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"

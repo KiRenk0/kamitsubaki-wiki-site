@@ -93,8 +93,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "【花譜】花譜2nd ONE-MAN LIVE「不可解弐Q2」開催決定！"
-        summary: "【花譜】花譜2nd ONE-MAN LIVE「不可解弐Q2」開催決定！"
+        title: "花譜公布《不可解弐Q2》"
+        summary: "2 月 13 日公布第二场《不可解弐》演出，并宣布定于 3 月 13 日在 YouTube 免费直播。"
+      ja:
+        title: "花譜「不可解弐Q2」開催発表"
+        summary: "2月13日に発表し、3月13日にYouTubeで無料配信すると告知した。"
+      en:
+        title: "KAF announces Fukakai II Q2"
+        summary: "The announcement on February 13 scheduled a free YouTube stream for March 13."
     tracks:
       - "music-live"
     eventTypes:
@@ -104,6 +110,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "花譜「不可解弐Q2」演出公告"
+        type: "official-site"
+        url: "https://kaf.kamitsubaki.jp/news/20210213/473/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -135,8 +144,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "【花譜】不可解弐Q2ライブグッズ2/20（土）より事前販売スタート！！"
-        summary: "【花譜】不可解弐Q2ライブグッズ2/20（土）より事前販売スタート！！"
+        title: "《不可解弐Q2》公布周边预售"
+        summary: "2 月 19 日公布演出周边，预售于 2 月 20 日开始。"
+      ja:
+        title: "「不可解弐Q2」のライブグッズ事前販売を告知"
+        summary: "2月19日に発表し、翌20日から事前販売を開始すると案内した。"
+      en:
+        title: "Fukakai II Q2 merchandise goes up for preorder"
+        summary: "The February 19 announcement set the opening of advance sales for February 20."
     tracks:
       - "music-live"
     eventTypes:
@@ -146,6 +161,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "神椿「不可解弐Q2」商品公告"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2021/02/19/304/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -198,8 +216,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "花谱「不可解弐Q2」演唱会末尾，五人合体虚拟歌手组合「V.W.P」正式宣告结成"
-        summary: "花谱「不可解弐Q2」演唱会末尾，五人合体虚拟歌手组合「V.W.P」正式宣告结成"
+        title: "V.W.P 于《不可解弐Q2》结成"
+        summary: "花譜于 3 月 13 日直播《不可解弐Q2》。官方年表将演出与 V.W.P 的结成记在同一天。"
+      ja:
+        title: "「不可解弐Q2」でV.W.Pが結成"
+        summary: "3月13日に配信された花譜の公演に合わせ、V.W.Pが結成された。"
+      en:
+        title: "V.W.P forms during Fukakai II Q2"
+        summary: "KAF streamed the show on March 13. Her official timeline dates V.W.P’s formation to that concert."
     tracks:
       - "music-live"
     eventTypes:
@@ -211,6 +235,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "花譜の歩み"
+        type: "official-site"
+        url: "https://kaf3rdanniversary.kamitsubaki.jp/history/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"

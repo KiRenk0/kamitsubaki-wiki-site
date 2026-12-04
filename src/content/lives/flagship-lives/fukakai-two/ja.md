@@ -30,3 +30,9 @@ evidence:
 ## 概要
 
 Q1（2020年10月10日）とQ2（2021年3月13日）は、バーチャルライブハウスPANDORAから配信されました。Q1で音楽的同位体「可不」が発表され、Q2でV.W.Pが結成されました。完結編のREBUILDINGは2021年6月11日・12日に豊洲PITで開催され、Q1:RE、Q2:RE、Q3の3公演が行われました。
+
+## 各公演
+
+- [花譜 2nd ONE-MAN LIVE「不可解弐Q1」](/ja/database/lives/kaf-fukakai-two-q1/)
+- [花譜 2nd ONE-MAN LIVE「不可解弐Q2」](/ja/database/lives/kaf-fukakai-two-q2/)
+- [花譜 2nd ONE-MAN LIVE「不可解弐REBUILDING」](/ja/database/lives/kaf-fukakai-two-rebuilding/)

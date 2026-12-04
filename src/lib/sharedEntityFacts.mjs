@@ -11,8 +11,19 @@ export function sharedEntityFacts(translations) {
  for(const key of sharedFactFields)if(canonical.data[key]!==undefined)facts[key]=canonical.data[key];
  return {facts,locale:canonical.data.locale,filePath:canonical.filePath};
 }
+
+export function licenseIdentity(license) {
+ if(!license)return null;
+ const {code,sourceTitle,sourceUrl}=license;
+ return {code,sourceTitle,sourceUrl};
+}
+
 export function resolveSharedEntityData(translations,narrative) {
  const {facts}=sharedEntityFacts(translations),data={...narrative};
+ const license=narrative.license;
+ if(facts.license&&license&&facts.license.code===license.code&&facts.license.sourceTitle===license.sourceTitle&&facts.license.sourceUrl===license.sourceUrl){
+  facts.license={...facts.license,...license};
+ }
  for(const key of sharedFactFields)delete data[key];
  return {...data,...facts};
 }

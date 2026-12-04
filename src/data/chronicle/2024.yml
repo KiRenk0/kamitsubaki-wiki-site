@@ -7,8 +7,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "V.W.P 2nd ONE-MAN LIVE「現象II -魔女復活-」于国立代代木竞技场第一体育馆震撼举办"
-        summary: "V.W.P 2nd ONE-MAN LIVE「現象II -魔女復活-」于国立代代木竞技场第一体育馆震撼举办"
+        title: "V.W.P 在代代木举行《現象Ⅱ -魔女拡成-》"
+        summary: "1 月 13 日，V.W.P 于国立代代木竞技场第一体育馆举行第二场专场演出，为 SINKA EP.Ⅴ。"
+      ja:
+        title: "V.W.P「現象Ⅱ -魔女拡成-」を代々木で開催"
+        summary: "1月13日、国立代々木競技場第一体育館でV.W.Pの2nd ONE-MAN LIVEを開催。SINKA EP.Ⅴに当たる。"
+      en:
+        title: "V.W.P performs Phenomenon II at Yoyogi"
+        summary: "The group’s second solo concert took place on January 13 at the First Gymnasium of Yoyogi National Stadium as SINKA EP. V."
     tracks:
       - "music-live"
     eventTypes:
@@ -18,6 +24,9 @@ events:
       - entity: "vwp"
         role: "subject"
     sources:
+      - title: "神椿 V.W.P《現象Ⅱ -魔女拡成-》公告"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2023/12/17/2919/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2212,8 +2221,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "「現象Ⅱ （再）-魔女拡成-」幸祜 出演キャンセルのお知らせ"
-        summary: "「現象Ⅱ （再）-魔女拡成-」幸祜 出演キャンセルのお知らせ"
+        title: "幸祜取消出演《現象Ⅱ（再）》"
+        summary: "10 月 4 日，主办方宣布幸祜取消出演 11 月 2 日的幕张场，由音乐同位体狐子出演。"
+      ja:
+        title: "「現象Ⅱ（再）」の出演者変更を告知"
+        summary: "10月4日、11月2日の幕張公演に幸祜が出演せず、音楽的同位体の狐子が出演すると発表された。"
+      en:
+        title: "KOKO withdraws from Phenomenon II Re"
+        summary: "On October 4 the studio announced that musical isotope COKO would appear in KOKO’s place at the November 2 Makuhari performance."
     tracks:
       - "music-live"
     eventTypes:
@@ -2223,6 +2238,9 @@ events:
       - entity: "koko"
         role: "subject"
     sources:
+      - title: "神椿《現象Ⅱ（再）》出演变更"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/10/04/4621/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2564,8 +2582,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "【ヰ世界情緒】「ヰ世界情緒展II」東京・大阪で開催決定&3rd ONE-MAN LIVE「Anima III」BD発売決定"
-        summary: "【ヰ世界情緒】「ヰ世界情緒展II」東京・大阪で開催決定&3rd ONE-MAN LIVE「Anima III」BD発売決定"
+        title: "ヰ世界情緒公布第二次展览与《Anima Ⅲ》蓝光"
+        summary: "12 月 9 日，官方宣布第二次展览将在东京、大阪举行，并将发行第三场个人演唱会的蓝光。"
+      ja:
+        title: "「ヰ世界情緒展Ⅱ」と「Anima Ⅲ」Blu-rayを発表"
+        summary: "12月9日、東京・大阪での第2回展示と、3rd ONE-MAN LIVEの映像商品が発表された。"
+      en:
+        title: "ISEKAIJOUCHO announces a second exhibition and Anima III Blu-ray"
+        summary: "On December 9 the studio announced an exhibition in Tokyo and Osaka, along with a Blu-ray of the third solo concert."
     tracks:
       - "music-live"
     eventTypes:
@@ -2575,6 +2599,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "神椿《ヰ世界情緒展Ⅱ》及《Anima Ⅲ》蓝光公告"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/09/5397/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"

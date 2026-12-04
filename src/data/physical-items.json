@@ -83,5 +83,181 @@
         "checkedAt": "2026-11-15"
       }
     ]
+  },
+  {
+    "id": "isekaijoucho-anima-ii-bluray",
+    "type": "bluray",
+    "names": {
+      "zh": "Anima Ⅱ -神椿市参番街- 蓝光版",
+      "ja": "「Anima Ⅱ -神椿市参番街-」Blu-ray",
+      "en": "Anima II Blu-ray"
+    },
+    "format": "Blu-ray + 2 CDs",
+    "date": "2024-10-23",
+    "relatedEntities": [
+      "isekaijoucho-anima-ii"
+    ],
+    "bonusItems": [
+      "Art book",
+      "Key visual sticker"
+    ],
+    "sources": [
+      {
+        "id": "official-store",
+        "title": "FINDME STORE: Anima Ⅱ -神椿市参番街-",
+        "url": "https://findmestore.thinkr.jp/products/ktr-100-0168",
+        "type": "official"
+      },
+      {
+        "id": "artist-discography",
+        "title": "ヰ世界情緒 official discography",
+        "url": "https://isekaijoucho.kamitsubaki.jp/discography/page/2",
+        "type": "official"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "format",
+        "sourceIds": [
+          "official-store"
+        ],
+        "checkedAt": "2026-12-05",
+        "note": "THINKR store catalogue KTR-100-0168 lists the Blu-ray and two live-audio CDs."
+      },
+      {
+        "field": "bonusItems",
+        "sourceIds": [
+          "official-store"
+        ],
+        "checkedAt": "2026-12-05"
+      },
+      {
+        "field": "date",
+        "sourceIds": [
+          "artist-discography"
+        ],
+        "checkedAt": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vwp-phenomenon-ii-bluray",
+    "type": "bluray",
+    "names": {
+      "zh": "現象Ⅱ -魔女拡成- 蓝光版",
+      "ja": "「現象Ⅱ -魔女拡成-」Blu-ray",
+      "en": "Phenomenon II Blu-ray"
+    },
+    "format": "Blu-ray + 2 CDs",
+    "relatedEntities": [
+      "vwp-phenomenon-ii"
+    ],
+    "bonusItems": [
+      "Documentary on Blu-ray"
+    ],
+    "sources": [
+      {
+        "id": "official-store",
+        "title": "FINDME STORE: 現象Ⅱ -魔女拡成-",
+        "url": "https://findmestore.thinkr.jp/products/ktr-100-0184",
+        "type": "official"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "format",
+        "sourceIds": [
+          "official-store"
+        ],
+        "checkedAt": "2026-12-05",
+        "note": "THINKR store catalogue KTR-100-0184 lists the Blu-ray and two live-audio CDs."
+      },
+      {
+        "field": "bonusItems",
+        "sourceIds": [
+          "official-store"
+        ],
+        "checkedAt": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vwp-phenomenon-iii-bluray",
+    "type": "bluray",
+    "names": {
+      "zh": "現象Ⅲ-神椿市探訪中- 蓝光版",
+      "ja": "「現象Ⅲ-神椿市探訪中-」Blu-ray",
+      "en": "Phenomenon III Blu-ray"
+    },
+    "format": "Blu-ray + 2 CDs",
+    "relatedEntities": [
+      "vwp-phenomenon-iii"
+    ],
+    "sources": [
+      {
+        "id": "official-store",
+        "title": "FINDME STORE: 現象Ⅲ-神椿市探訪中-",
+        "url": "https://findmestore.thinkr.jp/products/ktr-100-0222",
+        "type": "official"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "format",
+        "sourceIds": [
+          "official-store"
+        ],
+        "checkedAt": "2026-12-05",
+        "note": "THINKR store catalogue KTR-100-0222 lists the Blu-ray and two live-audio CDs."
+      }
+    ]
+  },
+  {
+    "id": "isekaijoucho-genshiroku-standard-cd",
+    "type": "cd",
+    "names": {
+      "zh": "《幻視録》普通版 CD",
+      "ja": "「幻視録」通常盤 CD",
+      "en": "Genshiroku standard edition CD"
+    },
+    "format": "CD",
+    "date": "2026-02-25",
+    "barcode": "4524135284006",
+    "relatedEntities": [
+      "isekaijoucho",
+      "isekaijoucho-genshiroku-release-talk"
+    ],
+    "sources": [
+      {
+        "id": "pony-canyon-catalogue",
+        "title": "ポニーキャニオン: 幻視録 通常盤 (PCCG.02489)",
+        "url": "https://www.ponycanyon.co.jp/music/PCCG000002489",
+        "type": "official"
+      },
+      {
+        "id": "official-release-site",
+        "title": "ヰ世界情緒「幻視録」official release site",
+        "url": "https://isekaijoucho-genshiroku.com/",
+        "type": "official"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "barcode",
+        "sourceIds": [
+          "pony-canyon-catalogue"
+        ],
+        "checkedAt": "2026-12-05",
+        "note": "Publisher explicitly identifies the POS (JAN) code for the standard edition."
+      },
+      {
+        "field": "date",
+        "sourceIds": [
+          "pony-canyon-catalogue",
+          "official-release-site"
+        ],
+        "checkedAt": "2026-12-05"
+      }
+    ]
   }
 ]

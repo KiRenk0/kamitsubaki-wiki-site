@@ -7,8 +7,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "花谱 1st ONE-MAN LIVE「不可解(再)」紧急转为无观众线上直播，推特日推第一"
-        summary: "花谱 1st ONE-MAN LIVE「不可解(再)」紧急转为无观众线上直播，推特日推第一"
+        title: "花譜《不可解（再）》改为无观众直播"
+        summary: "《不可解（再）》因疫情改为无观众演出，并于 3 月 23 日在线直播。"
+      ja:
+        title: "花譜「不可解（再）」を無観客配信に変更"
+        summary: "感染症の影響で有観客での開催を取りやめ、3月23日に無観客で配信した。"
+      en:
+        title: "KAF streams Fukakai Re without an audience"
+        summary: "The concert moved to an audience-free format during the pandemic and streamed online on March 23."
     tracks:
       - "music-live"
     eventTypes:
@@ -18,6 +24,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "花譜の歩み"
+        type: "official-site"
+        url: "https://kaf3rdanniversary.kamitsubaki.jp/history/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -387,8 +396,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "【花譜】不可解弐Q1ライブグッズ10/3（土）より販売スタート！！"
-        summary: "【花譜】不可解弐Q1ライブグッズ10/3（土）より販売スタート！！"
+        title: "《不可解弐Q1》公布周边开售时间"
+        summary: "官方于 10 月 1 日宣布，演出周边将从 10 月 3 日起销售。"
+      ja:
+        title: "「不可解弐Q1」のライブグッズ販売を告知"
+        summary: "10月1日に告知され、販売は10月3日からと案内された。"
+      en:
+        title: "Merchandise announced for Fukakai II Q1"
+        summary: "The October 1 announcement set the start of merchandise sales for October 3."
     tracks:
       - "music-live"
     eventTypes:
@@ -398,6 +413,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "花譜「不可解弐Q1」商品公告"
+        type: "official-site"
+        url: "https://kaf.kamitsubaki.jp/news/20201001/504/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"

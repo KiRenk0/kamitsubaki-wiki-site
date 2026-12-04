@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {auditMigratedBodies} from '../scripts/v3/body-audit.mjs';
+import {auditMigratedBodies,auditSourceFiles} from '../scripts/v3/body-audit.mjs';
 import {hash} from '../scripts/v3/io.mjs';
 
 const original='\nLegacy claim.\n',corrected='\nCorrected claim.\n';
@@ -8,6 +8,17 @@ const file={path:'src/content/old/en.md',bodyHash:hash(original)};
 const amendment={path:file.path,originalHash:file.bodyHash,revisedHash:hash(corrected),reviewedAt:'2026-11-15',reason:'Replace a contradicted product claim with documented products.',sourceUrls:['https://example.org/official-product']};
 const document=body=>'---\nid: sample\n---\n'+body;
 const audit=(body,amendments=[])=>auditMigratedBodies({files:[file],amendments,readText:async()=>document(body)});
+
+test('checks new source files and rejects later changes and duplicate registrations',async()=>{
+ const original='Title\nBody\n';
+ const amendment={path:'src/content/lives/test/en.md',originalHash:null,revisedHash:hash(original),reason:'Add a verified record.',reviewedAt:'2026-12-05',sourceUrls:['https://example.com/source']};
+ const audited=await auditSourceFiles({files:[amendment,amendment],readText:async()=>original.replaceAll('\n','\r\n')});
+ assert.equal(audited.registered,1);
+ assert.equal(audited.errors.length,1);
+ const changed=await auditSourceFiles({files:[amendment],readText:async()=>original+'Unexpected text'});
+ assert.equal(changed.registered,0);
+ assert.deepEqual(changed.errors,['Audited source file changed '+amendment.path]);
+});
 
 test('migration hashes accept unchanged prefixes and separately documented exact corrections',async()=>{
  assert.deepEqual(await audit(original+'\n\n<!-- V3 RESEARCH SUPPLEMENT sample -->\nExtra.'),{preserved:1,amended:0,errors:[]});

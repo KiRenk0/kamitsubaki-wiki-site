@@ -1,7 +1,7 @@
 import {buildClassificationTree,flattenClassification} from '../src/lib/classificationTree.mjs';
 import {GALLERY_PUBLIC_ORIGIN} from '../src/lib/galleryConfig.mjs';
 import {readFile,access,writeFile,mkdir} from 'node:fs/promises';import {z} from 'astro/zod';
-import {getEntityRegistry} from '../src/lib/entityRegistry.mjs';import {createEntitySchema} from '../src/lib/entitySchema.mjs';import {entityEdges,stableIdPattern} from '../src/lib/entityModel.mjs';import {loadFeatureData,loadTaxonomy} from '../src/lib/featureData.mjs';import {auditMigratedBodies} from './v3/body-audit.mjs';
+import {getEntityRegistry} from '../src/lib/entityRegistry.mjs';import {createEntitySchema} from '../src/lib/entitySchema.mjs';import {entityEdges,stableIdPattern} from '../src/lib/entityModel.mjs';import {loadFeatureData,loadTaxonomy} from '../src/lib/featureData.mjs';import {auditMigratedBodies,auditSourceFiles} from './v3/body-audit.mjs';
 const r=await getEntityRegistry(),schema=createEntitySchema(z),errors=[],warnings=[];const check=(ok,message)=>{if(!ok)errors.push(message);};
 const nodeIds=new Set(flattenClassification(buildClassificationTree(r)).map(n=>n.id));
 const dictionaries=Object.fromEntries(await Promise.all(['genres','roles','tracks','event-types','gallery-tags','forms'].map(async name=>[name,new Set((await loadTaxonomy(name)).values)])));
@@ -18,9 +18,14 @@ const sourceTypes=new Set(['official-site','official-artbook','official-x','art-
 for(const item of data.gallery){check(stableIdPattern.test(item.id)&&!ids.has(item.id),'Duplicate gallery ID '+item.id);ids.add(item.id);check(r.entities.has(item.subject),'Invalid gallery subject '+item.subject);for(const id of item.characters||[])check(r.entities.has(id),'Invalid gallery character '+id);if(item.characters?.length)check(!!item.form,'Character art requires form '+item.id);if(item.form)check(dictionaries.forms.has(item.form),'Unknown gallery form '+item.form);for(const tag of item.tags)check(dictionaries['gallery-tags'].has(tag),'Unknown gallery tag '+tag);check(!!item.uploader&&validDate(item.uploadedAt),'Missing gallery collector '+item.id);check(sourceTypes.has(item.source?.type)&&!!(item.source.url||item.source.title&&item.source.page),'Missing gallery provenance '+item.id);const src=item.image?.src;check(!!src,'Missing image '+item.id);if(src?.startsWith('/')&&!src.startsWith('//'))try{await access('public'+src);}catch{errors.push('Missing local image '+src);}else if(src&&!/^https:\/\//.test(src)&&(!(process.env.PUBLIC_GALLERY_R2_URL||GALLERY_PUBLIC_ORIGIN)))warnings.push('R2 public base is not configured: '+item.id);}
 // Preserve migration originals; source-backed corrections have exact, separately
 // reviewed hashes. Neither arbitrary edits nor silently rebasing the manifest pass.
-let preserved=0,amended=0;try{
+let preserved=0,amended=0,registered=0;try{
  const [report,relocation,amendments]=await Promise.all(['migration-report','content-layout','content-amendments'].map(async name=>JSON.parse(await readFile(`docs/v3/reports/${name}.json`,'utf8'))));
- const audit=await auditMigratedBodies({files:report.files,moves:relocation.moves,amendments:amendments.files,readText:path=>readFile(path,'utf8')});
- preserved=audit.preserved;amended=audit.amended;errors.push(...audit.errors);
+ const readText=path=>readFile(path,'utf8');
+ const [audit,sourceAudit]=await Promise.all([
+  auditMigratedBodies({files:report.files,moves:relocation.moves,amendments:amendments.files,readText}),
+  auditSourceFiles({files:amendments.sourceFiles,readText}),
+ ]);
+ preserved=audit.preserved;amended=audit.amended;registered=sourceAudit.registered;errors.push(...audit.errors,...sourceAudit.errors);
 }catch(e){errors.push('Migration audit unavailable: '+e.message);}
-await mkdir('docs/v3/reports',{recursive:true});await writeFile('docs/v3/reports/validation.json',JSON.stringify({entities:r.entities.size,events:data.events.length,gallery:data.gallery.length,preserved,amended,errors,warnings},null,2));console.log(JSON.stringify({entities:r.entities.size,events:data.events.length,gallery:data.gallery.length,preserved,amended,errors:errors.length,warnings:warnings.length},null,2));for(const e of errors.slice(0,30))console.error(e);process.exitCode=errors.length?1:0;
+const totals={entities:r.entities.size,events:data.events.length,gallery:data.gallery.length,preserved,amended,registered};
+await mkdir('docs/v3/reports',{recursive:true});await writeFile('docs/v3/reports/validation.json',JSON.stringify({...totals,errors,warnings},null,2));console.log(JSON.stringify({...totals,errors:errors.length,warnings:warnings.length},null,2));for(const e of errors.slice(0,30))console.error(e);process.exitCode=errors.length?1:0;

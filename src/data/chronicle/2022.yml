@@ -7,8 +7,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "V.W.P 1st ONE-MAN LIVE「現象」& イベント「魔女集会」開催決定!!"
-        summary: "V.W.P 1st ONE-MAN LIVE「現象」& イベント「魔女集会」開催決定!!"
+        title: "V.W.P 公布首场专场《現象》与《魔女集会》"
+        summary: "1 月 22 日，官方公布 V.W.P 首场专场《現象》和联合演出活动《魔女集会》。"
+      ja:
+        title: "V.W.P「現象」と「魔女集会」の開催発表"
+        summary: "1月22日、初ワンマン「現象」と関連イベント「魔女集会」が発表された。"
+      en:
+        title: "V.W.P announces its first solo concert and Witch Assembly"
+        summary: "The studio announced Phenomenon, V.W.P’s first solo concert, alongside the joint Witch Assembly event on January 22."
     tracks:
       - "music-live"
     eventTypes:
@@ -18,6 +24,9 @@ events:
       - entity: "vwp"
         role: "subject"
     sources:
+      - title: "神椿 V.W.P 首演公告"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2022/01/22/1113/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -112,8 +121,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "【V.W.P】4/16に追加公演「魔女集会 」TALK EVENTの開催決定！「現象」とJOINT LIVEのチケット先行と合わせて先行予約開始！"
-        summary: "【V.W.P】4/16に追加公演「魔女集会 」TALK EVENTの開催決定！「現象」とJOINT LIVEのチケット先行と合わせて先行予約開始！"
+        title: "《魔女集会》公布追加谈话场"
+        summary: "2 月 17 日公布追加活动，谈话场安排在 4 月 16 日。"
+      ja:
+        title: "「魔女集会」にトークイベントを追加"
+        summary: "2月17日、4月16日にトークイベントを追加開催すると発表した。"
+      en:
+        title: "Witch Assembly adds a talk event"
+        summary: "On February 17 the studio announced an additional talk event for April 16."
     tracks:
       - "music-live"
     eventTypes:
@@ -123,6 +138,9 @@ events:
       - entity: "vwp"
         role: "subject"
     sources:
+      - title: "神椿《魔女集会》谈话场公告"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2022/02/17/1288/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -406,8 +424,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "【ヰ世界情緒】1st ONE-MAN LIVE「Anima」Blu-ray発売決定"
-        summary: "【ヰ世界情緒】1st ONE-MAN LIVE「Anima」Blu-ray発売決定"
+        title: "ヰ世界情緒首场个人演唱会《Anima》宣布发行蓝光"
+        summary: "官方于 5 月 14 日公布首场个人演唱会的蓝光录像商品。"
+      ja:
+        title: "ヰ世界情緒「Anima」のBlu-ray化を発表"
+        summary: "5月14日、初ワンマンライブ「Anima」の映像商品が発表された。"
+      en:
+        title: "ISEKAIJOUCHO’s Anima concert announced for Blu-ray"
+        summary: "On May 14 the studio announced a Blu-ray of ISEKAIJOUCHO’s first solo concert."
     tracks:
       - "music-live"
     eventTypes:
@@ -417,6 +441,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "神椿《Anima》蓝光公告"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2022/05/14/1416/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -605,8 +632,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "【幸祜】1st ONE-MAN LIVE「PLAYER」Blu-ray発売決定"
-        summary: "【幸祜】1st ONE-MAN LIVE「PLAYER」Blu-ray発売決定"
+        title: "幸祜首场个人演唱会《PLAYER》宣布发行蓝光"
+        summary: "6 月 30 日，官方宣布将发行幸祜首场个人演唱会的蓝光录像。"
+      ja:
+        title: "幸祜の初ワンマン「PLAYER」のBlu-ray化を発表"
+        summary: "6月30日、初の単独公演を収録したBlu-rayの発売が発表された。"
+      en:
+        title: "KOKO’s first solo concert announced for Blu-ray"
+        summary: "On June 30 the studio announced a Blu-ray recording of KOKO’s first solo show, PLAYER."
     tracks:
       - "music-live"
     eventTypes:
@@ -616,6 +649,9 @@ events:
       - entity: "koko"
         role: "subject"
     sources:
+      - title: "神椿《PLAYER》蓝光公告"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2022/06/30/1465/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -880,8 +916,14 @@ events:
       precision: "day"
     text:
       zh:
-        title: "花谱 3rd ONE-MAN LIVE「不可解参(狂)」于日本武道馆举办，创下虚拟艺人单人殿堂历史纪录"
-        summary: "花谱 3rd ONE-MAN LIVE「不可解参(狂)」于日本武道馆举办，创下虚拟艺人单人殿堂历史纪录"
+        title: "花譜在日本武道馆举行《不可解参（狂）》"
+        summary: "8 月 24 日，花譜第三场个人演唱会《不可解参（狂）》在日本武道馆举行。"
+      ja:
+        title: "花譜「不可解参（狂）」を日本武道館で開催"
+        summary: "8月24日、花譜の3rd ONE-MAN LIVEが日本武道館で開催された。"
+      en:
+        title: "KAF plays Fukakai III MAD at Nippon Budokan"
+        summary: "KAF held her third solo concert, Fukakai III MAD, at Nippon Budokan on August 24."
     tracks:
       - "music-live"
     eventTypes:
@@ -891,6 +933,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "花譜《不可解参（狂）》蓝光作品页"
+        type: "official-site"
+        url: "https://kaf.kamitsubaki.jp/discography/20230601/213/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"

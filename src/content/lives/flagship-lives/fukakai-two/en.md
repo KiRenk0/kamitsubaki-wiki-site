@@ -31,3 +31,9 @@ evidence:
 ## Overview
 
 Q1 (10 October 2020) and Q2 (13 March 2021) streamed from the virtual venue PANDORA. Q1 introduced the Musical Isotope KAFU, and Q2 featured the formation of V.W.P. The finale, REBUILDING, took place at Toyosu PIT on 11–12 June 2021, with three shows titled Q1:RE, Q2:RE and Q3.
+
+## Individual concerts
+
+- [花譜 2nd ONE-MAN LIVE「不可解弐Q1」](/en/database/lives/kaf-fukakai-two-q1/)
+- [花譜 2nd ONE-MAN LIVE「不可解弐Q2」](/en/database/lives/kaf-fukakai-two-q2/)
+- [花譜 2nd ONE-MAN LIVE「不可解弐REBUILDING」](/en/database/lives/kaf-fukakai-two-rebuilding/)

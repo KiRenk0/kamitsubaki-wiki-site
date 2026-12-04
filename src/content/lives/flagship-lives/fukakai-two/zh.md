@@ -41,3 +41,9 @@ summary: "历时近一年的不可解二代系列演出（Q1/Q2/REBUILDING），
 1. **不可解弐 Q1（2020年10月10日）**：于虚拟演播 Livehouse PANDORA 举办，并在演出结尾正式公布以花譜声音为原型的音乐同位体「[可不（KAFU）](/zh/artists/isotopes/kafu)」；
 2. **不可解弐 Q2（2021年3月13日）**：在虚拟 Livehouse PANDORA 举行，经 YouTube 全程免费直播。花譜、理芽、春猿火、ヰ世界情绪与幸祜在演出中结成 **[V.W.P](/zh/artists/vwp/vwp)**；
 3. **不可解弐・REBUILDING（2021年6月11日～12日 @ 丰洲PIT）**：两日三场集大成重构演（Q1.RE / Q2.RE / Q3-狂-），实现技术与艺术的全面升维。
+
+## 场次条目
+
+- [花譜 2nd ONE-MAN LIVE「不可解弐Q1」](/zh/database/lives/kaf-fukakai-two-q1/)
+- [花譜 2nd ONE-MAN LIVE「不可解弐Q2」](/zh/database/lives/kaf-fukakai-two-q2/)
+- [花譜 2nd ONE-MAN LIVE「不可解弐REBUILDING」](/zh/database/lives/kaf-fukakai-two-rebuilding/)

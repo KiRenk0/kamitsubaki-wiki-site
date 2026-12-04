@@ -13,7 +13,11 @@ venue:
   city: "Tokyo"
   country: "JP"
   isVirtual: false
-  sourceIds: [joint-announcement, talk-announcement]
+  coordinates:
+    lat: 35.649607
+    lng: 139.788274
+    sourceIds: [toyosu-map]
+  sourceIds: [joint-announcement, talk-announcement, toyosu-access, toyosu-map]
 headliners:
   - "vwp"
 organizer: "kamitsubaki-studio"
@@ -33,6 +37,14 @@ sources:
     publisher: KAMITSUBAKI STUDIO
     type: official
     publishedAt: "2022-02-17"
+  - id: toyosu-access
+    title: "Toyosu PIT official access information"
+    url: https://toyosu.pia-pit.jp/access/
+    type: official
+  - id: toyosu-map
+    title: "Toyosu PIT location on NAVITIME"
+    url: "https://www.navitime.co.jp/poi?spot=02301-e00012"
+    type: map
 evidence:
   - id: witch-assembly-2022-dates
     field: dateRange
