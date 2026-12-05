@@ -1,5 +1,5 @@
 {
-  "snapshot": "5376a02b3bd65021575ec58414a16406b7f1a35bbe6704cfd8765e866df32c80",
+  "snapshot": "294bf294356110df70883cfbc05c04f54f4c5299426b85005bf4b1a6ad42aeac",
   "chrome": "158.0.8127.38",
   "scenarios": [
     {
@@ -74,6 +74,22 @@
       ]
     },
     {
+      "locale": "zh-tw",
+      "theme": "dark",
+      "width": 320,
+      "checks": [
+        "series index and seven links",
+        "kaf-fukakai-san-sou",
+        "isekaijoucho-anima-ii",
+        "koko-player-ii",
+        "harusaruhi-shamanism-ii",
+        "rim-neuromance-ii",
+        "vwp-phenomenon-ii",
+        "vwp-phenomenon-iii",
+        "Fukakai II index"
+      ]
+    },
+    {
       "locale": "zh",
       "theme": "light",
       "width": 320,
@@ -97,23 +113,8 @@
         "published: isekaijoucho-genshiroku-release-talk",
         "published: kamitsubaki-tcg-club-asakusabashi-2026",
         "localized attribution twice",
-        "beta source destination"
-      ]
-    },
-    {
-      "locale": "zh-tw",
-      "theme": "dark",
-      "width": 320,
-      "checks": [
-        "series index and seven links",
-        "kaf-fukakai-san-sou",
-        "isekaijoucho-anima-ii",
-        "koko-player-ii",
-        "harusaruhi-shamanism-ii",
-        "rim-neuromance-ii",
-        "vwp-phenomenon-ii",
-        "vwp-phenomenon-iii",
-        "Fukakai II index"
+        "beta source destination",
+        "localized Chronicle event and primary source"
       ]
     },
     {
@@ -204,6 +205,38 @@
       ]
     },
     {
+      "locale": "en",
+      "theme": "dark",
+      "width": 320,
+      "checks": [
+        "series index and seven links",
+        "kaf-fukakai-san-sou",
+        "isekaijoucho-anima-ii",
+        "koko-player-ii",
+        "harusaruhi-shamanism-ii",
+        "rim-neuromance-ii",
+        "vwp-phenomenon-ii",
+        "vwp-phenomenon-iii",
+        "Fukakai II index"
+      ]
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "checks": [
+        "series index and seven links",
+        "kaf-fukakai-san-sou",
+        "isekaijoucho-anima-ii",
+        "koko-player-ii",
+        "harusaruhi-shamanism-ii",
+        "rim-neuromance-ii",
+        "vwp-phenomenon-ii",
+        "vwp-phenomenon-iii",
+        "Fukakai II index"
+      ]
+    },
+    {
       "locale": "zh-tw",
       "theme": "light",
       "width": 320,
@@ -227,12 +260,13 @@
         "published: isekaijoucho-genshiroku-release-talk",
         "published: kamitsubaki-tcg-club-asakusabashi-2026",
         "localized attribution twice",
-        "beta source destination"
+        "beta source destination",
+        "localized Chronicle event and primary source"
       ]
     },
     {
-      "locale": "en",
-      "theme": "light",
+      "locale": "zh-hk",
+      "theme": "dark",
       "width": 1440,
       "checks": [
         "series index and seven links",
@@ -243,27 +277,18 @@
         "rim-neuromance-ii",
         "vwp-phenomenon-ii",
         "vwp-phenomenon-iii",
-        "Fukakai II index"
+        "Fukakai II index",
+        "interactive three-dimensional Genome point",
+        "sourced tag filter",
+        "published JAN lookup",
+        "official visual date",
+        "sourced Toyosu PIT map point",
+        "episode V setlist in Live Mode",
+        "compiled Pagefind search"
       ]
     },
     {
-      "locale": "en",
-      "theme": "dark",
-      "width": 320,
-      "checks": [
-        "series index and seven links",
-        "kaf-fukakai-san-sou",
-        "isekaijoucho-anima-ii",
-        "koko-player-ii",
-        "harusaruhi-shamanism-ii",
-        "rim-neuromance-ii",
-        "vwp-phenomenon-ii",
-        "vwp-phenomenon-iii",
-        "Fukakai II index"
-      ]
-    },
-    {
-      "locale": "zh-hk",
+      "locale": "ja",
       "theme": "dark",
       "width": 1440,
       "checks": [
@@ -309,30 +334,8 @@
         "published: isekaijoucho-genshiroku-release-talk",
         "published: kamitsubaki-tcg-club-asakusabashi-2026",
         "localized attribution twice",
-        "beta source destination"
-      ]
-    },
-    {
-      "locale": "ja",
-      "theme": "dark",
-      "width": 1440,
-      "checks": [
-        "series index and seven links",
-        "kaf-fukakai-san-sou",
-        "isekaijoucho-anima-ii",
-        "koko-player-ii",
-        "harusaruhi-shamanism-ii",
-        "rim-neuromance-ii",
-        "vwp-phenomenon-ii",
-        "vwp-phenomenon-iii",
-        "Fukakai II index",
-        "interactive three-dimensional Genome point",
-        "sourced tag filter",
-        "published JAN lookup",
-        "official visual date",
-        "sourced Toyosu PIT map point",
-        "episode V setlist in Live Mode",
-        "compiled Pagefind search"
+        "beta source destination",
+        "localized Chronicle event and primary source"
       ]
     },
     {
@@ -382,7 +385,8 @@
         "published: isekaijoucho-genshiroku-release-talk",
         "published: kamitsubaki-tcg-club-asakusabashi-2026",
         "localized attribution twice",
-        "beta source destination"
+        "beta source destination",
+        "localized Chronicle event and primary source"
       ]
     },
     {
@@ -409,7 +413,8 @@
         "published: isekaijoucho-genshiroku-release-talk",
         "published: kamitsubaki-tcg-club-asakusabashi-2026",
         "localized attribution twice",
-        "beta source destination"
+        "beta source destination",
+        "localized Chronicle event and primary source"
       ]
     }
   ],
