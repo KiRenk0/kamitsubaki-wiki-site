@@ -16,12 +16,23 @@ function phraseQueries(query,locale){
  for(let index=0;index<words.length&&variants.length<6;index++){if(Array.from(words[index]).length<2)continue;variants.push(words.map((word,i)=>i===index?Array.from(word).join(' '):word).join(' '));}
  return [...new Set(variants)].map(value=>'"'+value+'"');
 }
-export async function searchPagefind(engine,query,kinds,locale='zh'){
+function hiraganaToKatakana(value){
+ return value.replace(/[\u3041-\u3096]/gu,character=>String.fromCharCode(character.charCodeAt(0)+0x60));
+}
+export async function searchPagefind(engine,query,kinds,locale='zh',rawQuery=''){
  const filters=kinds?{kind:{any:kinds}}:{};
- const [full,exact]=await Promise.all([engine.search(query,{filters}),engine.search(null,{filters:{...filters,identity:query},sort:{identityPriority:'desc'}})]);
+ const raw=String(rawQuery||'').normalize('NFKC').replace(/\s+/gu,' ').trim();
+ const katakana=hiraganaToKatakana(query);
+ const variants=[raw,katakana].filter((value,index,list)=>value&&value.toLocaleLowerCase()!==query&&list.indexOf(value)===index);
+ const [full,exact,...variantResults]=await Promise.all([
+  engine.search(query,{filters}),
+  engine.search(null,{filters:{...filters,identity:query},sort:{identityPriority:'desc'}}),
+  ...variants.map(value=>engine.search(value,{filters})),
+ ]);
+ const nativeResults=variantResults.flatMap(result=>result.results);
  let identities=exact.results,phrases=[];
  if(!identities.length){const queries=phraseQueries(query,locale);if(queries.length)phrases=(await Promise.all(queries.map(value=>engine.search(value,{filters})))).flatMap(result=>result.results);}
  // Spelling compatibility applies only when native retrieval found no match.
- if(!identities.length&&!phrases.length&&!full.results.length){const names=await fuzzyIdentities(engine,query);if(names.length)identities=(await engine.search(null,{filters:{...filters,identity:{any:names}},sort:{identityPriority:'desc'}})).results;}
- const seen=new Set();return [...identities,...phrases,...full.results].filter(result=>{if(seen.has(result.id))return false;seen.add(result.id);return true;});
+ if(!identities.length&&!nativeResults.length&&!phrases.length&&!full.results.length){const names=await fuzzyIdentities(engine,query);if(names.length)identities=(await engine.search(null,{filters:{...filters,identity:{any:names}},sort:{identityPriority:'desc'}})).results;}
+ const seen=new Set();return [...identities,...nativeResults,...phrases,...full.results].filter(result=>{if(seen.has(result.id))return false;seen.add(result.id);return true;});
 }

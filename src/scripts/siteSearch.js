@@ -219,7 +219,7 @@ function initializeSearch(root) {
       engine ||= await loadEngine(root.dataset.locale || 'zh');
       queryNormalizer = await loadQueryNormalizer();
       const kinds = searchKindGroups[activeKind] || (activeKind ? [activeKind] : null);
-      const result=await searchPagefind(engine,queryNormalizer(query),kinds,root.dataset.locale||'zh');
+      const result=await searchPagefind(engine,queryNormalizer(query),kinds,root.dataset.locale||'zh',query);
       if(generation!==queryGeneration)return;
       matches=result;
 
