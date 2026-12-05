@@ -39,6 +39,12 @@ events:
       zh:
         title: "花谱发布首支原创单曲《糸》，由カンザキイオリ作词作曲编曲"
         summary: "花谱发布首支原创单曲《糸》，由カンザキイオリ作词作曲编曲"
+      ja:
+        title: "花譜が初のオリジナル曲「糸」を公開"
+        summary: "12月6日、カンザキイオリ作詞・作曲・編曲による初のオリジナル楽曲「糸」を公開した。"
+      en:
+        title: "KAF releases her first original song \"Ito\""
+        summary: "On December 6, KAF released her first original track \"Ito\", written, composed, and arranged by Iori Kanzaki."
     tracks:
       - "music-live"
     eventTypes:

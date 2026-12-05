@@ -129,6 +129,12 @@ events:
       zh:
         title: "DUSTCELL（EMA × Misumi）正式成立并发布出道曲《CULT》"
         summary: "DUSTCELL（EMA × Misumi）正式成立并发布出道曲《CULT》"
+      ja:
+        title: "DUSTCELLが結成され「CULT」を公開"
+        summary: "10月11日、EMAとMisumiによるユニットDUSTCELLが結成され、デビュー曲「CULT」を発表した。"
+      en:
+        title: "DUSTCELL forms and releases \"CULT\""
+        summary: "On October 11, EMA and Misumi formed DUSTCELL and released their debut song \"CULT\"."
     tracks:
       - "music-live"
     eventTypes:
@@ -150,6 +156,12 @@ events:
       zh:
         title: "「KAMITSUBAKI STUDIO」创意品牌正式宣告成立，统括制作人 PIEDPIPER 确立厂牌愿景"
         summary: "「KAMITSUBAKI STUDIO」创意品牌正式宣告成立，统括制作人 PIEDPIPER 确立厂牌愿景"
+      ja:
+        title: "クリエイティブレーベル「KAMITSUBAKI STUDIO」発足"
+        summary: "10月18日、統括プロデューサーPIEDPIPERのもとクリエイティブレーベルKAMITSUBAKI STUDIOの発足が宣言された。"
+      en:
+        title: "KAMITSUBAKI STUDIO officially launches"
+        summary: "On October 18, creative label KAMITSUBAKI STUDIO officially launched under executive producer PIEDPIPER."
     tracks:
       - "organization-biz"
     eventTypes:
@@ -173,6 +185,12 @@ events:
       zh:
         title: "理芽（RIM）正式出道，发布出道单曲《ユーフォーロマンス》"
         summary: "理芽（RIM）正式出道，发布出道单曲《ユーフォーロマンス》"
+      ja:
+        title: "理芽が「ユーフォーロマンス」でデビュー"
+        summary: "10月18日、バーチャルシンガー理芽（RIM）がデビューシングル「ユーフォーロマンス」を公開した。"
+      en:
+        title: "RIM debuts with \"UFOROMANCE\""
+        summary: "On October 18, virtual singer RIM debuted with the single \"UFOROMANCE\"."
     tracks:
       - "music-live"
     eventTypes:
@@ -194,6 +212,12 @@ events:
       zh:
         title: "春猿火（HARUSARUHI）正式出道，发布单曲《逆転》"
         summary: "春猿火（HARUSARUHI）正式出道，发布单曲《逆転》"
+      ja:
+        title: "春猿火が「逆転」でデビュー"
+        summary: "11月15日、バーチャルラップシンガー春猿火（HARUSARUHI）がシングル「逆転」でデビューした。"
+      en:
+        title: "HARUSARUHI debuts with \"Gyakuten\""
+        summary: "On November 15, virtual rap singer HARUSARUHI debuted with the single \"Gyakuten\"."
     tracks:
       - "music-live"
     eventTypes:
@@ -215,6 +239,12 @@ events:
       zh:
         title: "ヰ世界情绪（ISEKAIJOUCHO）正式出道，发布单曲《物語りのワルツ》"
         summary: "ヰ世界情绪（ISEKAIJOUCHO）正式出道，发布单曲《物語りのワルツ》"
+      ja:
+        title: "ヰ世界情緒が「物語りのワルツ」でデビュー"
+        summary: "12月9日、バーチャルダークシンガーヰ世界情緒（ISEKAIJOUCHO）がシングル「物語りのワルツ」を公開した。"
+      en:
+        title: "ISEKAIJOUCHO debuts with \"Monogatari no Waltz\""
+        summary: "On December 9, virtual singer ISEKAIJOUCHO debuted with the single \"Monogatari no Waltz\"."
     tracks:
       - "music-live"
     eventTypes:
