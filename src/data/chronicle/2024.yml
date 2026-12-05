@@ -39,6 +39,12 @@ events:
       zh:
         title: "【神椿市建設中。】『神椿市建設中。』が2025年TVアニメ化決定！"
         summary: "【神椿市建設中。】『神椿市建設中。』が2025年TVアニメ化決定！"
+      ja:
+        title: "「神椿市建設中。」の2025年TVアニメ化が決定"
+        summary: "1月13日、「神椿市建設中。」が2025年にテレビアニメ化されることが発表された。"
+      en:
+        title: "KAMITSUBAKI CITY UNDER CONSTRUCTION TV anime announced for 2025"
+        summary: "On January 13 it was announced that KAMITSUBAKI CITY UNDER CONSTRUCTION would receive a TV anime adaptation in 2025."
     tracks:
       - "project-verse"
     eventTypes:
@@ -46,6 +52,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/13/2962/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -58,6 +67,12 @@ events:
       zh:
         title: "【神椿市建設中。】『神椿市協奏中。』1stトレーラーを解禁"
         summary: "【神椿市建設中。】『神椿市協奏中。』1stトレーラーを解禁"
+      ja:
+        title: "「神椿市協奏中。」1stトレーラーを解禁"
+        summary: "1月13日、リズムゲーム「神椿市協奏中。」の第1弾トレーラー映像が公開された。"
+      en:
+        title: "First trailer unveiled for KAMITSUBAKI CITY ENSEMBLE"
+        summary: "On January 13 the first trailer for KAMITSUBAKI CITY ENSEMBLE was released."
     tracks:
       - "project-verse"
     eventTypes:
@@ -65,6 +80,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/13/2971/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -77,6 +95,12 @@ events:
       zh:
         title: "【V.W.P】2nd ALBUM『覚醒』発売決定&新曲『切札』MVを解禁"
         summary: "【V.W.P】2nd ALBUM『覚醒』発売決定&新曲『切札』MVを解禁"
+      ja:
+        title: "V.W.P 2nd ALBUM「覚醒」発売決定と「切札」MV解禁"
+        summary: "1月13日、V.W.Pの2ndアルバム「覚醒」の発売決定と新曲「切札」のミュージックビデオ解禁が発表された。"
+      en:
+        title: "V.W.P announces 2nd album Awakening and Kirifuda music video"
+        summary: "On January 13 V.W.P announced its second album Awakening and premiered the music video for Kirifuda."
     tracks:
       - "music-live"
     eventTypes:
@@ -86,6 +110,9 @@ events:
       - entity: "vwp"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/13/2984/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -98,6 +125,12 @@ events:
       zh:
         title: "【Albemuth / 春猿火】リアル会場ライブシリーズ 「KAMITSUBAKI WARS 2024」スタート"
         summary: "【Albemuth / 春猿火】リアル会場ライブシリーズ 「KAMITSUBAKI WARS 2024」スタート"
+      ja:
+        title: "ライブシリーズ「KAMITSUBAKI WARS 2024」が始動"
+        summary: "1月13日、Albemuthと春猿火が出演するリアル会場ライブシリーズ「KAMITSUBAKI WARS 2024」の始動が発表された。"
+      en:
+        title: "Venue concert series KAMITSUBAKI WARS 2024 launches"
+        summary: "On January 13 KAMITSUBAKI STUDIO launched the live venue series KAMITSUBAKI WARS 2024 featuring Albemuth and HARUSARUHI."
     tracks:
       - "music-live"
     eventTypes:
@@ -109,6 +142,9 @@ events:
       - entity: "harusaruhi"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/13/2987/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -121,6 +157,12 @@ events:
       zh:
         title: "花谱 4th ONE-MAN LIVE「怪歌」代代木举办，现场正式公布创作歌手名义「廻花」"
         summary: "花谱 4th ONE-MAN LIVE「怪歌」代代木举办，现场正式公布创作歌手名义「廻花」"
+      ja:
+        title: "花譜「怪歌」でシンガーソングライター名義「廻花」を初披露"
+        summary: "1月14日、代々木第一体育館での花譜 4th ONE-MAN LIVE「怪歌」公演内にて、花譜のもう一つの表現名義であるシンガーソングライター「廻花」が正式発表された。"
+      en:
+        title: "KAF debuts singer-songwriter alter ego KAIKA at Yoyogi concert"
+        summary: "On January 14 during KAF's fourth solo concert KAIKA at Yoyogi National Stadium, her singer-songwriter alter ego KAIKA was officially unveiled."
     tracks:
       - "music-live"
     eventTypes:
@@ -143,6 +185,12 @@ events:
       zh:
         title: "【花譜】4th ONE-MAN LIVE「怪歌」で8大新情報を発表"
         summary: "【花譜】4th ONE-MAN LIVE「怪歌」で8大新情報を発表"
+      ja:
+        title: "花譜 4th ONE-MAN LIVE「怪歌」にて8大新情報を発表"
+        summary: "1月14日、花譜の4th ONE-MAN LIVE「怪歌」の場において8つの新企画・新情報がまとめて発表された。"
+      en:
+        title: "KAF announces eight major projects at 4th solo live KAIKA"
+        summary: "On January 14 KAF unveiled eight major new announcements during her fourth solo concert KAIKA."
     tracks:
       - "music-live"
     eventTypes:
@@ -152,6 +200,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/14/3006/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -164,6 +215,12 @@ events:
       zh:
         title: "【神椿市建設中。】「神椿市建設中。REGENERATE THE BOARD GAME POP-UP STORE by BATON」実施決定"
         summary: "【神椿市建設中。】「神椿市建設中。REGENERATE THE BOARD GAME POP-UP STORE by BATON」実施決定"
+      ja:
+        title: "「神椿市建設中。REGENERATE THE BOARD GAME」POP-UP STORE決定"
+        summary: "1月15日、「神椿市建設中。REGENERATE THE BOARD GAME POP-UP STORE by BATON」の実施決定が発表された。"
+      en:
+        title: "Pop-up store announced for KAMITSUBAKI CITY board game"
+        summary: "On January 15 KAMITSUBAKI CITY UNDER CONSTRUCTION: REGENERATE THE BOARD GAME POP-UP STORE by BATON was announced."
     tracks:
       - "project-verse"
     eventTypes:
@@ -171,6 +228,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/15/3024/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -183,6 +243,12 @@ events:
       zh:
         title: "【梓川】1st Album収録楽曲『パラノイア』オリジナルMVを公開"
         summary: "【梓川】1st Album収録楽曲『パラノイア』オリジナルMVを公開"
+      ja:
+        title: "梓川が1stアルバム収録曲「パラノイア」MVを公開"
+        summary: "1月15日、梓川が1stアルバム収録楽曲「パラノイア」のオリジナルミュージックビデオを公開した。"
+      en:
+        title: "Azusagawa releases original music video for Paranoia"
+        summary: "On January 15 Azusagawa released the original music video for Paranoia from his first album."
     tracks:
       - "music-live"
     eventTypes:
@@ -190,6 +256,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/15/3021/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -202,6 +271,12 @@ events:
       zh:
         title: "【V.W.P】KAMITSUBAKI STUDIO×HELLO OSAKA新企画「バーチャル謎解きミステリー 魔女謎解」2024年3月開催決定"
         summary: "【V.W.P】KAMITSUBAKI STUDIO×HELLO OSAKA新企画「バーチャル謎解きミステリー 魔女謎解」2024年3月開催決定"
+      ja:
+        title: "V.W.P×HELLO OSAKA新企画「魔女謎解」3月開催決定"
+        summary: "1月16日、V.W.PとHELLO OSAKAによるバーチャル謎解きミステリー企画「魔女謎解」が2024年3月に開催されることが発表された。"
+      en:
+        title: "V.W.P and HELLO OSAKA announce March virtual mystery Majo Nazotoki"
+        summary: "On January 16 V.W.P and HELLO OSAKA announced the virtual mystery-solving project Majo Nazotoki for March 2024."
     tracks:
       - "music-live"
     eventTypes:
@@ -211,6 +286,9 @@ events:
       - entity: "vwp"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/16/3028/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -223,6 +301,12 @@ events:
       zh:
         title: "【DUSTCELL】展示イベント「DUSTCELL EXHIBITION『DUSTCELL apt.』」開催決定"
         summary: "【DUSTCELL】展示イベント「DUSTCELL EXHIBITION『DUSTCELL apt.』」開催決定"
+      ja:
+        title: "展示イベント「DUSTCELL EXHIBITION『DUSTCELL apt.』」開催決定"
+        summary: "1月16日、DUSTCELLの展示イベント「DUSTCELL EXHIBITION『DUSTCELL apt.』」の開催が決定した。"
+      en:
+        title: "DUSTCELL announces DUSTCELL apt. exhibition event"
+        summary: "On January 16 DUSTCELL announced the exhibition event DUSTCELL EXHIBITION DUSTCELL apt."
     tracks:
       - "music-live"
     eventTypes:
@@ -232,6 +316,9 @@ events:
       - entity: "dustcell"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/16/3032/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -244,6 +331,12 @@ events:
       zh:
         title: "【ヰ世界情緒】ヰ世界情緒×パセラコラボ開催決定"
         summary: "【ヰ世界情緒】ヰ世界情緒×パセラコラボ開催決定"
+      ja:
+        title: "ヰ世界情緒×パセラのコラボ開催が決定"
+        summary: "1月17日、ヰ世界情緒とパセラによるコラボレーション企画の開催が決定した。"
+      en:
+        title: "Isekaijoucho announces Pasela Resorts collaboration"
+        summary: "On January 17 a collaboration campaign between Isekaijoucho and Pasela was announced."
     tracks:
       - "music-live"
     eventTypes:
@@ -253,6 +346,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/17/3046/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -265,6 +361,12 @@ events:
       zh:
         title: "【雨宿り】雨宿り1stONE-MAN LIVE開催決定"
         summary: "【雨宿り】雨宿り1stONE-MAN LIVE開催決定"
+      ja:
+        title: "雨宿りの1st ONE-MAN LIVE開催が決定"
+        summary: "1月17日、Soodaと水野あつによるユニット「雨宿り」の1st ONE-MAN LIVE開催が発表された。"
+      en:
+        title: "Amayadori announces first solo live concert"
+        summary: "On January 17 Amayadori announced plans for its first headlining concert."
     tracks:
       - "music-live"
     eventTypes:
@@ -272,6 +374,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/17/3074/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -284,6 +389,12 @@ events:
       zh:
         title: "【Guiano】4/10発売 7th Album「追憶と指先」に「Love Me」楽曲提供"
         summary: "【Guiano】4/10発売 7th Album「追憶と指先」に「Love Me」楽曲提供"
+      ja:
+        title: "Guianoがアルバム「追憶と指先」へ「Love Me」を楽曲提供"
+        summary: "1月21日、Guianoが4月10日発売の7thアルバム「追憶と指先」に「Love Me」を楽曲提供することが告知された。"
+      en:
+        title: "Guiano contributes Love Me to Tsuioku to Yubisaki album"
+        summary: "On January 21 it was announced that Guiano contributed Love Me to the April 10 seventh album Tsuioku to Yubisaki."
     tracks:
       - "music-live"
     eventTypes:
@@ -293,6 +404,9 @@ events:
       - entity: "guiano"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/21/3107/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -305,6 +419,12 @@ events:
       zh:
         title: "【春猿火】2nd Album『心獣』本日発売 &最新楽曲『中間地点』MV公開"
         summary: "【春猿火】2nd Album『心獣』本日発売 &最新楽曲『中間地点』MV公開"
+      ja:
+        title: "春猿火 2nd Album「心獣」発売と「中間地点」MV公開"
+        summary: "1月24日、春猿火の2ndアルバム「心獣」が発売され、あわせて収録曲「中間地点」のMVが公開された。"
+      en:
+        title: "HARUSARUHI releases 2nd album Shinju and Chukan Chiten MV"
+        summary: "On January 24 HARUSARUHI released her second album Shinju alongside the music video for Chukan Chiten."
     tracks:
       - "music-live"
     eventTypes:
@@ -314,6 +434,9 @@ events:
       - entity: "harusaruhi"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/24/3096/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -326,6 +449,12 @@ events:
       zh:
         title: "【Guiano】1/24発売 Myuk「Arcana」表題曲「Arcana」楽曲提供"
         summary: "【Guiano】1/24発売 Myuk「Arcana」表題曲「Arcana」楽曲提供"
+      ja:
+        title: "GuianoがMyuk「Arcana」表題曲を楽曲提供"
+        summary: "1月24日、同日発売のMyuk「Arcana」においてGuianoが表題曲「Arcana」を楽曲提供したことが告知された。"
+      en:
+        title: "Guiano writes title track Arcana for Myuk"
+        summary: "On January 24 it was announced that Guiano wrote the title song Arcana for Myuk's release of the same day."
     tracks:
       - "music-live"
     eventTypes:
@@ -335,6 +464,9 @@ events:
       - entity: "guiano"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/24/3110/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -347,6 +479,12 @@ events:
       zh:
         title: "【音楽的同位体】音楽的同位体 狐子(COKO)の文字読み上げソフト　本日発売"
         summary: "【音楽的同位体】音楽的同位体 狐子(COKO)の文字読み上げソフト　本日発売"
+      ja:
+        title: "「音楽的同位体 狐子(COKO)」文字読み上げソフト発売"
+        summary: "1月25日、合成音声ソフト「音楽的同位体 狐子(COKO)」の文字読み上げソフトが発売された。"
+      en:
+        title: "Musical Isotope COKO text-to-speech software launches"
+        summary: "On January 25 the text-to-speech software for Musical Isotope COKO officially launched."
     tracks:
       - "isotope-synth"
     eventTypes:
@@ -358,6 +496,9 @@ events:
       - entity: "musical-isotope"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/01/25/3099/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -370,6 +511,12 @@ events:
       zh:
         title: "【雨宿り】雨宿り 1st ONE-MAN LIVE「傘をなくして」チケット二次先行実施"
         summary: "【雨宿り】雨宿り 1st ONE-MAN LIVE「傘をなくして」チケット二次先行実施"
+      ja:
+        title: "雨宿り 1st ONE-MAN LIVE「傘をなくして」二次先行を実施"
+        summary: "2月7日、雨宿り 1st ONE-MAN LIVE「傘をなくして」のチケット二次先行受付が実施された。"
+      en:
+        title: "Second ticket lottery opens for Amayadori's Kasa o Nakushite"
+        summary: "On February 7 a second advance ticket lottery opened for Amayadori's first solo concert Kasa o Nakushite."
     tracks:
       - "music-live"
     eventTypes:
@@ -377,6 +524,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/02/07/3131/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -389,6 +539,12 @@ events:
       zh:
         title: "【VALIS】VALIS 5th ONE-MAN LIVE「未来カレイドスコープ」5月30日(木)開催決定"
         summary: "【VALIS】VALIS 5th ONE-MAN LIVE「未来カレイドスコープ」5月30日(木)開催決定"
+      ja:
+        title: "VALIS 5th ONE-MAN LIVE「未来カレイドスコープ」開催決定"
+        summary: "2月14日、VALISの5th ONE-MAN LIVE「未来カレイドスコープ」が5月30日に開催されることが発表された。"
+      en:
+        title: "VALIS announces 5th solo concert Future Kaleidoscope for May 30"
+        summary: "On February 14 VALIS announced its fifth solo concert Mirai Kaleidoscope for May 30."
     tracks:
       - "music-live"
     eventTypes:
@@ -398,6 +554,9 @@ events:
       - entity: "valis"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/02/14/3138/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -410,6 +569,12 @@ events:
       zh:
         title: "【春猿火】2nd Album収録楽曲『声帯学』MV公開"
         summary: "【春猿火】2nd Album収録楽曲『声帯学』MV公開"
+      ja:
+        title: "春猿火が2ndアルバム収録曲「声帯学」のMVを公開"
+        summary: "2月17日、春猿火の2ndアルバム「心獣」収録楽曲「声帯学」のミュージックビデオが公開された。"
+      en:
+        title: "HARUSARUHI releases music video for Seitaigaku"
+        summary: "On February 17 HARUSARUHI released the music video for Seitaigaku from her second album Shinju."
     tracks:
       - "music-live"
     eventTypes:
@@ -419,6 +584,9 @@ events:
       - entity: "harusaruhi"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/02/17/3146/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -431,6 +599,12 @@ events:
       zh:
         title: "【花譜】展示イベント「正解だらけの日々の中、いびつに君をすきになったり～花譜展4～」開催決定"
         summary: "【花譜】展示イベント「正解だらけの日々の中、いびつに君をすきになったり～花譜展4～」開催決定"
+      ja:
+        title: "展示イベント「花譜展4」の開催が決定"
+        summary: "2月23日、花譜の展示企画「正解だらけの日々の中、いびつに君をすきになったり～花譜展4～」の開催が発表された。"
+      en:
+        title: "KAF Exhibition 4 announced"
+        summary: "On February 23 the fourth dedicated exhibition for KAF, titled KAF Exhibition 4, was announced."
     tracks:
       - "music-live"
     eventTypes:
@@ -440,6 +614,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/02/23/3141/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -452,6 +629,12 @@ events:
       zh:
         title: "【音楽的同位体】音楽的同位体 裏命(RIME)文字読み上げソフト本日発売"
         summary: "【音楽的同位体】音楽的同位体 裏命(RIME)文字読み上げソフト本日発売"
+      ja:
+        title: "「音楽的同位体 裏命(RIME)」文字読み上げソフト発売"
+        summary: "2月26日、「音楽的同位体 裏命(RIME)」の文字読み上げソフトが発売された。"
+      en:
+        title: "Musical Isotope RIME text-to-speech software launches"
+        summary: "On February 26 the text-to-speech software for Musical Isotope RIME officially went on sale."
     tracks:
       - "isotope-synth"
     eventTypes:
@@ -465,6 +648,9 @@ events:
       - entity: "rim"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/02/26/3165/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -477,6 +663,12 @@ events:
       zh:
         title: "【Awairo】2月29日(木)20時よりショーケースライブ配信決定"
         summary: "【Awairo】2月29日(木)20時よりショーケースライブ配信決定"
+      ja:
+        title: "Awairoが2月29日にショーケースライブ配信を実施"
+        summary: "2月28日、Awairoが翌2月29日20時よりショーケースライブ配信を行うことが発表された。"
+      en:
+        title: "Awairo announces February 29 showcase livestream"
+        summary: "On February 28 Awairo announced a showcase livestream set for 20:00 on February 29."
     tracks:
       - "music-live"
     eventTypes:
@@ -486,6 +678,9 @@ events:
       - entity: "awairo"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/02/28/3174/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -498,6 +693,12 @@ events:
       zh:
         title: "【雨宿り】雨宿り 1st ONE-MAN LIVE「傘をなくして」ライブキービジュアル公開"
         summary: "【雨宿り】雨宿り 1st ONE-MAN LIVE「傘をなくして」ライブキービジュアル公開"
+      ja:
+        title: "雨宿り「傘をなくして」ライブキービジュアルを公開"
+        summary: "3月3日、雨宿り 1st ONE-MAN LIVE「傘をなくして」のライブキービジュアルが公開された。"
+      en:
+        title: "Amayadori reveals key visual for Kasa o Nakushite concert"
+        summary: "On March 3 Amayadori unveiled the concert key visual for its first solo live Kasa o Nakushite."
     tracks:
       - "music-live"
     eventTypes:
@@ -505,6 +706,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/03/3208/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -517,6 +721,12 @@ events:
       zh:
         title: "【春猿火】2nd Album「心獣」より「フリーフォール」MV公開"
         summary: "【春猿火】2nd Album「心獣」より「フリーフォール」MV公開"
+      ja:
+        title: "春猿火「心獣」収録曲「フリーフォール」MVを公開"
+        summary: "3月5日、春猿火の2ndアルバム「心獣」から収録曲「フリーフォール」のミュージックビデオが公開された。"
+      en:
+        title: "HARUSARUHI debuts music video for Freefall"
+        summary: "On March 5 HARUSARUHI released the music video for Freefall from her second album Shinju."
     tracks:
       - "music-live"
     eventTypes:
@@ -526,6 +736,9 @@ events:
       - entity: "harusaruhi"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/05/3209/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -538,6 +751,12 @@ events:
       zh:
         title: "【Albemuth／春猿火】リアル会場ライブ 「神椿新宿戦線」チケット一般発売決定"
         summary: "【Albemuth／春猿火】リアル会場ライブ 「神椿新宿戦線」チケット一般発売決定"
+      ja:
+        title: "「神椿新宿戦線」のチケット一般発売を決定"
+        summary: "3月8日、Albemuthと春猿火が出演するリアル会場ライブ「神椿新宿戦線」のチケット一般発売決定が告知された。"
+      en:
+        title: "General ticket sales announced for Kamitsubaki Shinjuku Front"
+        summary: "On March 8 general ticket sales were announced for Kamitsubaki Shinjuku Front featuring Albemuth and HARUSARUHI."
     tracks:
       - "music-live"
     eventTypes:
@@ -549,6 +768,9 @@ events:
       - entity: "harusaruhi"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/08/3213/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -561,6 +783,12 @@ events:
       zh:
         title: "【花譜】リアルアーティスト&コンポーザーのコラボ企画 「組曲」アルバム発売決定"
         summary: "【花譜】リアルアーティスト&コンポーザーのコラボ企画 「組曲」アルバム発売決定"
+      ja:
+        title: "花譜のコラボアルバム「組曲」発売決定を発表"
+        summary: "3月18日、花譜とリアルアーティスト・コンポーザーによるコラボ企画「組曲」のアルバム発売決定が発表された。"
+      en:
+        title: "KAF announces Kumikyoku collaboration album"
+        summary: "On March 18 KAF announced an album release compiling her Kumikyoku collaborative song series."
     tracks:
       - "music-live"
     eventTypes:
@@ -570,6 +798,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/18/3238/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -582,6 +813,12 @@ events:
       zh:
         title: "【花譜】Collaboration Album「組曲」発売"
         summary: "【花譜】Collaboration Album「組曲」発売"
+      ja:
+        title: "花譜 Collaboration Album「組曲」が発売"
+        summary: "3月19日、花譜のCollaboration Album「組曲」が発売された。"
+      en:
+        title: "KAF releases Collaboration Album Kumikyoku"
+        summary: "On March 19 KAF's collaborative album Kumikyoku went on sale."
     tracks:
       - "music-live"
     eventTypes:
@@ -591,6 +828,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/19/3341/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -603,6 +843,12 @@ events:
       zh:
         title: "【水野あつ】 3rdワンマンライブ「幸せの在り処」8/15開催決定！"
         summary: "【水野あつ】 3rdワンマンライブ「幸せの在り処」8/15開催決定！"
+      ja:
+        title: "水野あつ 3rdワンマン「幸せの在り処」8月15日開催決定"
+        summary: "3月23日、水野あつが8月15日に3rdワンマンライブ「幸せの在り処」を開催することが発表された。"
+      en:
+        title: "Atsushi Mizuno sets August 15 for 3rd solo show Shiawase no Arika"
+        summary: "On March 23 Atsushi Mizuno announced his third solo concert Shiawase no Arika for August 15."
     tracks:
       - "music-live"
     eventTypes:
@@ -610,6 +856,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/23/3251/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -622,6 +871,12 @@ events:
       zh:
         title: "【雨宿り】1st Album「傘をなくして」発売決定"
         summary: "【雨宿り】1st Album「傘をなくして」発売決定"
+      ja:
+        title: "雨宿り 1st Album「傘をなくして」の発売を決定"
+        summary: "3月23日、雨宿りの1stアルバム「傘をなくして」の発売決定が発表された。"
+      en:
+        title: "Amayadori announces debut album Kasa o Nakushite"
+        summary: "On March 23 Amayadori announced the release of its debut album Kasa o Nakushite."
     tracks:
       - "music-live"
     eventTypes:
@@ -629,6 +884,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/23/3247/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -641,6 +899,12 @@ events:
       zh:
         title: "【Sooda】2nd Single「Bansoukou」配信開始"
         summary: "【Sooda】2nd Single「Bansoukou」配信開始"
+      ja:
+        title: "Sooda 2nd Single「Bansoukou」配信開始"
+        summary: "3月23日、Soodaの2ndシングル「Bansoukou」の配信が開始された。"
+      en:
+        title: "Sooda releases 2nd digital single Bansoukou"
+        summary: "On March 23 Sooda began streaming his second single Bansoukou."
     tracks:
       - "music-live"
     eventTypes:
@@ -650,6 +914,9 @@ events:
       - entity: "sooda"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/23/3249/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -662,6 +929,12 @@ events:
       zh:
         title: "【花譜】3月22日(金)発売 アルバム「組曲」誤植のお詫びと訂正"
         summary: "【花譜】3月22日(金)発売 アルバム「組曲」誤植のお詫びと訂正"
+      ja:
+        title: "花譜「組曲」の誤植に関するお詫びと訂正を公開"
+        summary: "3月23日、3月22日発売の花譜アルバム「組曲」における誤植についてお詫びと訂正が発表された。"
+      en:
+        title: "KAF issues errata notice for Kumikyoku album release"
+        summary: "On March 23 an apology and errata correction were published for the March 22 physical release of KAF's Kumikyoku."
     tracks:
       - "music-live"
     eventTypes:
@@ -671,6 +944,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/23/3254/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -683,6 +959,12 @@ events:
       zh:
         title: "【Empty old City】移籍後第1弾デジタルシングル「Buffer」4月3日(水)リリース決定"
         summary: "【Empty old City】移籍後第1弾デジタルシングル「Buffer」4月3日(水)リリース決定"
+      ja:
+        title: "Empty old City移籍後第1弾「Buffer」4月3日配信決定"
+        summary: "3月26日、Empty old Cityの移籍後第1弾デジタルシングル「Buffer」が4月3日にリリースされることが発表された。"
+      en:
+        title: "Empty old City schedules post-transfer single Buffer for April 3"
+        summary: "On March 26 Empty old City announced an April 3 release for Buffer, their first digital single after joining the studio."
     tracks:
       - "music-live"
     eventTypes:
@@ -692,6 +974,9 @@ events:
       - entity: "empty-old-city"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/26/3274/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -704,6 +989,12 @@ events:
       zh:
         title: "【獅子志司】2nd mini album「プラウラー」発売決定&「神下り feat.菅原圭」MV公開"
         summary: "【獅子志司】2nd mini album「プラウラー」発売決定&「神下り feat.菅原圭」MV公開"
+      ja:
+        title: "獅子志司 2ndミニアルバム「プラウラー」発売決定とMV公開"
+        summary: "3月26日、獅子志司の2ndミニアルバム「プラウラー」発売決定と「神下り feat.菅原圭」のMV公開が発表された。"
+      en:
+        title: "Shishishishi announces 2nd mini-album Prowler and new MV"
+        summary: "On March 26 Shishishishi announced his second mini-album Prowler alongside the music video for Kamikudari feat. Kei Sugawara."
     tracks:
       - "music-live"
     eventTypes:
@@ -711,6 +1002,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/26/3277/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -723,6 +1017,12 @@ events:
       zh:
         title: "【ヰ世界情緒】2nd Album「色彩」発売&「描き続けた君へ」MV公開"
         summary: "【ヰ世界情緒】2nd Album「色彩」発売&「描き続けた君へ」MV公開"
+      ja:
+        title: "ヰ世界情緒 2nd Album「色彩」発売と「描き続けた君へ」MV公開"
+        summary: "3月27日、ヰ世界情緒の2ndアルバム「色彩」が発売され、「描き続けた君へ」のMVが公開された。"
+      en:
+        title: "Isekaijoucho releases 2nd album Shikisai and Egakitsuzuketa Kimi e MV"
+        summary: "On March 27 Isekaijoucho released her second album Shikisai alongside the music video for Egakitsuzuketa Kimi e."
     tracks:
       - "music-live"
     eventTypes:
@@ -732,6 +1032,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/27/3258/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -744,6 +1047,12 @@ events:
       zh:
         title: "【花譜】Remix Album「狂想γ」発売"
         summary: "【花譜】Remix Album「狂想γ」発売"
+      ja:
+        title: "花譜のリミックスアルバム「狂想γ」が発売"
+        summary: "3月27日、花譜のリミックスアルバム「狂想γ」がリリースされた。"
+      en:
+        title: "KAF releases remix album Kyoso Gamma"
+        summary: "On March 27 KAF released her remix album Kyoso Gamma."
     tracks:
       - "music-live"
     eventTypes:
@@ -753,6 +1062,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/27/3335/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -765,6 +1077,12 @@ events:
       zh:
         title: "【音楽的同位体】音楽的同位体 羽累(HARU)の文字読み上げソフト本日発売"
         summary: "【音楽的同位体】音楽的同位体 羽累(HARU)の文字読み上げソフト本日発売"
+      ja:
+        title: "「音楽的同位体 羽累(HARU)」文字読み上げソフトが発売"
+        summary: "3月29日、「音楽的同位体 羽累(HARU)」の文字読み上げソフトウェアが発売された。"
+      en:
+        title: "Musical Isotope HARU text-to-speech software launches"
+        summary: "On March 29 the text-to-speech software voicebank for Musical Isotope HARU went on sale."
     tracks:
       - "isotope-synth"
     eventTypes:
@@ -776,6 +1094,9 @@ events:
       - entity: "musical-isotope"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/29/3284/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -788,6 +1109,12 @@ events:
       zh:
         title: "【Albemuth】Albemuth 1st Album「ADAM」より「Do You Wanna Die？」MV公開"
         summary: "【Albemuth】Albemuth 1st Album「ADAM」より「Do You Wanna Die？」MV公開"
+      ja:
+        title: "Albemuthが「ADAM」収録曲「Do You Wanna Die？」MVを公開"
+        summary: "3月31日、Albemuthの1stアルバム「ADAM」より「Do You Wanna Die？」のミュージックビデオが公開された。"
+      en:
+        title: "Albemuth unveils music video for Do You Wanna Die?"
+        summary: "On March 31 Albemuth published the music video for Do You Wanna Die? from its debut album ADAM."
     tracks:
       - "music-live"
     eventTypes:
@@ -797,6 +1124,9 @@ events:
       - entity: "albemuth"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/03/31/3287/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -809,6 +1139,12 @@ events:
       zh:
         title: "【Albemuth】存流・明透 TWO-MAN LIVE「Albemuth」 4月7日(日)20時より全編無料配信実施"
         summary: "【Albemuth】存流・明透 TWO-MAN LIVE「Albemuth」 4月7日(日)20時より全編無料配信実施"
+      ja:
+        title: "存流・明透「Albemuth」ライブの全編無料配信を決定"
+        summary: "4月5日、存流・明透 TWO-MAN LIVE「Albemuth」を4月7日20時より全編無料配信することが発表された。"
+      en:
+        title: "Albemuth schedules full free stream of Aru and ASU's two-act live"
+        summary: "On April 5 the studio announced a full free broadcast of the Aru and ASU two-man concert Albemuth for April 7."
     tracks:
       - "music-live"
     eventTypes:
@@ -818,6 +1154,9 @@ events:
       - entity: "albemuth"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/04/05/3310/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -830,6 +1169,12 @@ events:
       zh:
         title: "【花譜 / ヰ世界情緒】「超音楽祭 in ニコニコ超会議2024」出演決定"
         summary: "【花譜 / ヰ世界情緒】「超音楽祭 in ニコニコ超会議2024」出演決定"
+      ja:
+        title: "花譜・ヰ世界情緒が「超音楽祭 in ニコニコ超会議2024」出演決定"
+        summary: "4月9日、花譜とヰ世界情緒が「超音楽祭 in ニコニコ超会議2024」に出演することが発表された。"
+      en:
+        title: "KAF and Isekaijoucho booked for Niconico Chokaigi 2024 Music Festival"
+        summary: "On April 9 KAF and Isekaijoucho were announced as performers for Cho Ongakusai at Niconico Chokaigi 2024."
     tracks:
       - "music-live"
     eventTypes:
@@ -841,6 +1186,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/04/09/3336/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -853,6 +1201,12 @@ events:
       zh:
         title: "【ヰ世界情緒】「KAMITSUBAKI WARS 2024 神椿横浜戦線 IN パシフィコ横浜」 2024年8月開催決定"
         summary: "【ヰ世界情緒】「KAMITSUBAKI WARS 2024 神椿横浜戦線 IN パシフィコ横浜」 2024年8月開催決定"
+      ja:
+        title: "ヰ世界情緒「神椿横浜戦線」8月パシフィコ横浜開催が決定"
+        summary: "4月10日、ヰ世界情緒が出演する「KAMITSUBAKI WARS 2024 神椿横浜戦線 IN パシフィコ横浜」の8月開催が発表された。"
+      en:
+        title: "Isekaijoucho announces August Pacifico Yokohama show under KAMITSUBAKI WARS"
+        summary: "On April 10 KAMITSUBAKI WARS 2024 Kamitsubaki Yokohama Front at Pacifico Yokohama was announced for August."
     tracks:
       - "music-live"
     eventTypes:
@@ -862,6 +1216,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/04/10/3316/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -874,6 +1231,12 @@ events:
       zh:
         title: "【CIEL】SINKA LIVE SERIES ANOTHER STORY #01 CIEL 1st VIRTUAL LIVE「空想劇-神椿市伍番街-」開催&チケット発売"
         summary: "【CIEL】SINKA LIVE SERIES ANOTHER STORY #01 CIEL 1st VIRTUAL LIVE「空想劇-神椿市伍番街-」開催&チケット発売"
+      ja:
+        title: "CIEL「空想劇-神椿市伍番街-」の開催とチケット発売を発表"
+        summary: "4月12日、SINKA LIVE SERIES ANOTHER STORY #01 CIEL 1st VIRTUAL LIVE「空想劇-神椿市伍番街-」の開催とチケット発売が告知された。"
+      en:
+        title: "CIEL announces virtual concert Kusogeki and opens ticket sales"
+        summary: "On April 12 CIEL announced her first virtual live concert Kusogeki -Kamitsubaki City Gobangai- and opened ticket sales."
     tracks:
       - "project-verse"
       - "music-live"
@@ -884,6 +1247,9 @@ events:
       - entity: "ciel"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/04/12/3342/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -896,6 +1262,12 @@ events:
       zh:
         title: "【花譜／理芽／ヰ世界情緒】「MUSIC VERSE Fes.」出演決定"
         summary: "【花譜／理芽／ヰ世界情緒】「MUSIC VERSE Fes.」出演決定"
+      ja:
+        title: "花譜・理芽・ヰ世界情緒が「MUSIC VERSE Fes.」出演決定"
+        summary: "4月20日、花譜、理芽、ヰ世界情緒が「MUSIC VERSE Fes.」へ出演することが発表された。"
+      en:
+        title: "KAF, RIM, and Isekaijoucho join MUSIC VERSE Fes."
+        summary: "On April 20 KAF, RIM, and Isekaijoucho were announced for the MUSIC VERSE Fes. lineup."
     tracks:
       - "music-live"
     eventTypes:
@@ -909,6 +1281,9 @@ events:
       - entity: "rim"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/04/20/3355/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -921,6 +1296,12 @@ events:
       zh:
         title: "【廻花】花譜のもう一つの姿 バーチャル“シンガーソングライター”廻花” 1st Single「かいか」リリース"
         summary: "【廻花】花譜のもう一つの姿 バーチャル“シンガーソングライター”廻花” 1st Single「かいか」リリース"
+      ja:
+        title: "廻花が1st Single「かいか」をリリース"
+        summary: "4月24日、花譜のもう一つの姿であるバーチャルシンガーソングライター「廻花」が1stシングル「かいか」をリリースした。"
+      en:
+        title: "KAIKA releases debut single Kaika"
+        summary: "On April 24 KAIKA, KAF's virtual singer-songwriter persona, released her first single Kaika."
     tracks:
       - "music-live"
     eventTypes:
@@ -930,6 +1311,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/04/24/3362/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -943,6 +1327,12 @@ events:
       zh:
         title: "【詩道】カバーライブアルバム『TIDE LIVE -Acoustic-』デジタル配信にて本日リリース"
         summary: "【詩道】カバーライブアルバム『TIDE LIVE -Acoustic-』デジタル配信にて本日リリース"
+      ja:
+        title: "詩道カバーライブAL「TIDE LIVE -Acoustic-」デジタル配信開始"
+        summary: "4月24日、詩道のカバーライブアルバム「TIDE LIVE -Acoustic-」がデジタル配信にてリリースされた。"
+      en:
+        title: "Shido releases live acoustic album TIDE LIVE -Acoustic- digitally"
+        summary: "On April 24 Shido released his live cover album TIDE LIVE -Acoustic- across digital platforms."
     tracks:
       - "music-live"
     eventTypes:
@@ -950,6 +1340,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/04/24/3364/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -962,6 +1355,12 @@ events:
       zh:
         title: "【ヰ世界情緒】ヰ世界情緒3rdワンマンライブ「Anima III」チケット抽選1次先行開始！"
         summary: "【ヰ世界情緒】ヰ世界情緒3rdワンマンライブ「Anima III」チケット抽選1次先行開始！"
+      ja:
+        title: "ヰ世界情緒3rdワンマン「Anima III」チケット1次先行を開始"
+        summary: "4月25日、ヰ世界情緒3rdワンマンライブ「Anima III」のチケット抽選1次先行受付が始まった。"
+      en:
+        title: "First ticket lottery opens for Isekaijoucho's Anima III"
+        summary: "On April 25 the first advance ticket lottery opened for Isekaijoucho's third solo concert Anima III."
     tracks:
       - "music-live"
     eventTypes:
@@ -971,6 +1370,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/04/25/3372/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -983,6 +1385,12 @@ events:
       zh:
         title: "【Awairo】「Awairo」 4th Single『烙印』本日リリース"
         summary: "【Awairo】「Awairo」 4th Single『烙印』本日リリース"
+      ja:
+        title: "Awairoが4th Single「烙印」をリリース"
+        summary: "4月26日、Awairoが4thシングル「烙印」をリリースした。"
+      en:
+        title: "Awairo releases 4th single Rakuin"
+        summary: "On April 26 Awairo released its fourth single Rakuin."
     tracks:
       - "music-live"
     eventTypes:
@@ -992,6 +1400,9 @@ events:
       - entity: "awairo"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/04/26/3375/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1004,6 +1415,12 @@ events:
       zh:
         title: "【梓川／Awairo】梓川×Awairo（雄之助・WaMi） 2MAN LIVE チケット先行受付開始"
         summary: "【梓川／Awairo】梓川×Awairo（雄之助・WaMi） 2MAN LIVE チケット先行受付開始"
+      ja:
+        title: "梓川×Awairo ツーマンライブのチケット先行を開始"
+        summary: "5月3日、梓川とAwairo（雄之助・WaMi）によるツーマンライブのチケット先行受付が開始された。"
+      en:
+        title: "Pre-sale opens for Azusagawa and Awairo two-act concert"
+        summary: "On May 3 advance ticket sales opened for the two-artist show featuring Azusagawa and Awairo."
     tracks:
       - "music-live"
     eventTypes:
@@ -1013,6 +1430,9 @@ events:
       - entity: "awairo"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/03/3387/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1025,6 +1445,12 @@ events:
       zh:
         title: "【神椿市建設中。】「神椿市協奏中。」発売延期のお知らせとお詫び"
         summary: "【神椿市建設中。】「神椿市協奏中。」発売延期のお知らせとお詫び"
+      ja:
+        title: "「神椿市協奏中。」の発売延期とお詫びを発表"
+        summary: "5月7日、リズムゲーム「神椿市協奏中。」の発売延期に関するお知らせとお詫びが公開された。"
+      en:
+        title: "Delay announced for KAMITSUBAKI CITY ENSEMBLE release"
+        summary: "On May 7 KAMITSUBAKI STUDIO issued a release postponement notice and apology for KAMITSUBAKI CITY ENSEMBLE."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1032,6 +1458,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/07/3391/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1044,6 +1473,12 @@ events:
       zh:
         title: "「KAMITSUBAKI FES ’24 THE DAY THE EARTH STOOD STILL」開催決定&チケット先行スタート"
         summary: "「KAMITSUBAKI FES ’24 THE DAY THE EARTH STOOD STILL」開催決定&チケット先行スタート"
+      ja:
+        title: "「KAMITSUBAKI FES ’24」開催決定とチケット先行開始"
+        summary: "5月11日、「KAMITSUBAKI FES ’24 THE DAY THE EARTH STOOD STILL」の開催決定とチケット先行受付開始が発表された。"
+      en:
+        title: "KAMITSUBAKI FES '24 announced with advance ticket lottery"
+        summary: "On May 11 KAMITSUBAKI STUDIO announced KAMITSUBAKI FES '24 THE DAY THE EARTH STOOD STILL and launched advance ticket sales."
     tracks:
       - "music-live"
     eventTypes:
@@ -1053,6 +1488,9 @@ events:
       - entity: "empty-old-city"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/11/3408/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1065,6 +1503,12 @@ events:
       zh:
         title: "【Empty old City】「Buffer (English Ver.)」 リリース決定"
         summary: "【Empty old City】「Buffer (English Ver.)」 リリース決定"
+      ja:
+        title: "Empty old City「Buffer (English Ver.)」リリース決定"
+        summary: "5月14日、Empty old Cityが「Buffer (English Ver.)」をリリースすることが発表された。"
+      en:
+        title: "Empty old City announces Buffer (English Ver.)"
+        summary: "On May 14 Empty old City announced the upcoming release of Buffer (English Ver.)."
     tracks:
       - "music-live"
     eventTypes:
@@ -1074,6 +1518,9 @@ events:
       - entity: "empty-old-city"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/14/3415/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1086,6 +1533,12 @@ events:
       zh:
         title: "【CIEL】 1stアルバム「空想劇」予約販売開始&ライブグッズ受注開始"
         summary: "【CIEL】 1stアルバム「空想劇」予約販売開始&ライブグッズ受注開始"
+      ja:
+        title: "CIEL 1stアルバム「空想劇」予約とライブグッズ受注を開始"
+        summary: "5月18日、CIELの1stアルバム「空想劇」予約販売およびライブグッズの受注販売が開始された。"
+      en:
+        title: "CIEL opens pre-orders for 1st album Kusogeki and live merch"
+        summary: "On May 18 CIEL opened pre-orders for her first album Kusogeki and live concert merchandise."
     tracks:
       - "music-live"
     eventTypes:
@@ -1095,6 +1548,9 @@ events:
       - entity: "ciel"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/18/3421/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1107,6 +1563,12 @@ events:
       zh:
         title: "【詩道】1st Mini Album『深音 -SINON-』を本日リリース"
         summary: "【詩道】1st Mini Album『深音 -SINON-』を本日リリース"
+      ja:
+        title: "詩道 1st Mini Album「深音 -SINON-」をリリース"
+        summary: "5月23日、詩道が1stミニアルバム「深音 -SINON-」をリリースした。"
+      en:
+        title: "Shido releases 1st mini-album SINON"
+        summary: "On May 23 Shido released his first mini-album SINON."
     tracks:
       - "music-live"
     eventTypes:
@@ -1114,6 +1576,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/23/3435/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1126,6 +1591,12 @@ events:
       zh:
         title: "【ANMC】インディーゲーム×音楽をテーマにしたテキストADV 『ムーンレスムーン』2024年発売決定"
         summary: "【ANMC】インディーゲーム×音楽をテーマにしたテキストADV 『ムーンレスムーン』2024年発売決定"
+      ja:
+        title: "ANMCテキストADV「ムーンレスムーン」2024年発売決定"
+        summary: "5月25日、ANMCによるインディーゲーム×音楽をテーマとしたテキストADV「ムーンレスムーン」の2024年発売が発表された。"
+      en:
+        title: "ANMC announces music-driven text adventure Moonless Moon for 2024"
+        summary: "On May 25 ANMC announced its music-themed visual novel Moonless Moon for release in 2024."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1135,6 +1606,9 @@ events:
       - entity: "anmc"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/25/3480/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1147,6 +1621,12 @@ events:
       zh:
         title: "【VALIS】VALIS 4th ALBUM「青春イマジネーション」 リリース決定"
         summary: "【VALIS】VALIS 4th ALBUM「青春イマジネーション」 リリース決定"
+      ja:
+        title: "VALIS 4th ALBUM「青春イマジネーション」リリース決定"
+        summary: "5月30日、VALISの4thアルバム「青春イマジネーション」のリリース決定が発表された。"
+      en:
+        title: "VALIS announces 4th album Seishun Imagination"
+        summary: "On May 30 VALIS announced its fourth studio album Seishun Imagination."
     tracks:
       - "music-live"
     eventTypes:
@@ -1156,6 +1636,9 @@ events:
       - entity: "valis"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/30/3490/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1168,6 +1651,12 @@ events:
       zh:
         title: "【VALIS】VALIS TALK & LIVE「無限ミーティング Vol.3 -Side Origin -」開催決定"
         summary: "【VALIS】VALIS TALK & LIVE「無限ミーティング Vol.3 -Side Origin -」開催決定"
+      ja:
+        title: "VALIS「無限ミーティング Vol.3 -Side Origin-」開催決定"
+        summary: "5月30日、VALIS TALK & LIVE「無限ミーティング Vol.3 -Side Origin -」の開催決定が告知された。"
+      en:
+        title: "VALIS announces Mugen Meeting Vol. 3 -Side Origin-"
+        summary: "On May 30 VALIS announced its TALK & LIVE event Mugen Meeting Vol. 3 -Side Origin-."
     tracks:
       - "music-live"
     eventTypes:
@@ -1177,6 +1666,9 @@ events:
       - entity: "valis"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/30/3496/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1189,6 +1681,12 @@ events:
       zh:
         title: "【獅子志司】  「KAMITSUBAKI STUDIO presents ENCOUNT vol.01」 9月15日(日)開催決定"
         summary: "【獅子志司】  「KAMITSUBAKI STUDIO presents ENCOUNT vol.01」 9月15日(日)開催決定"
+      ja:
+        title: "獅子志司「ENCOUNT vol.01」9月15日開催決定"
+        summary: "5月31日、獅子志司が出演する「KAMITSUBAKI STUDIO presents ENCOUNT vol.01」の9月15日開催が発表された。"
+      en:
+        title: "Shishishishi announces September 15 live ENCOUNT vol.01"
+        summary: "On May 31 KAMITSUBAKI STUDIO announced ENCOUNT vol.01 featuring Shishishishi for September 15."
     tracks:
       - "music-live"
     eventTypes:
@@ -1196,6 +1694,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/31/3509/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1208,6 +1709,12 @@ events:
       zh:
         title: "【花譜／理芽】「KAMITSUBAKI WARS 2024 神椿後楽園戦線 IN TOKYO DOME CITY HALL」 9月14日(土)・15日(日)開催決定"
         summary: "【花譜／理芽】「KAMITSUBAKI WARS 2024 神椿後楽園戦線 IN TOKYO DOME CITY HALL」 9月14日(土)・15日(日)開催決定"
+      ja:
+        title: "花譜・理芽「神椿後楽園戦線」9月14・15日開催決定"
+        summary: "5月31日、花譜・理芽が出演する「KAMITSUBAKI WARS 2024 神椿後楽園戦線 IN TOKYO DOME CITY HALL」の9月14・15日開催が発表された。"
+      en:
+        title: "KAF and RIM announce September shows at TOKYO DOME CITY HALL"
+        summary: "On May 31 KAMITSUBAKI WARS 2024 Kamitsubaki Korakuen Front featuring KAF and RIM was announced for September 14–15."
     tracks:
       - "music-live"
     eventTypes:
@@ -1219,6 +1726,9 @@ events:
       - entity: "rim"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/05/31/3514/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1231,6 +1741,12 @@ events:
       zh:
         title: "【花譜】花譜×崎山蒼志「抱きしめて」6月12日(水)発売決定"
         summary: "【花譜】花譜×崎山蒼志「抱きしめて」6月12日(水)発売決定"
+      ja:
+        title: "花譜×崎山蒼志「抱きしめて」6月12日発売決定"
+        summary: "6月5日、花譜と崎山蒼志のコラボシングル「抱きしめて」が6月12日に発売されることが発表された。"
+      en:
+        title: "KAF and Soushi Sakiyama set June 12 release for Dakishimete"
+        summary: "On June 5 KAF and Soushi Sakiyama announced a June 12 release for their collaborative track Dakishimete."
     tracks:
       - "music-live"
     eventTypes:
@@ -1240,6 +1756,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/06/05/3516/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1252,6 +1771,12 @@ events:
       zh:
         title: "【雨宿り】1stアルバム「傘をなくして」本日リリース"
         summary: "【雨宿り】1stアルバム「傘をなくして」本日リリース"
+      ja:
+        title: "雨宿り 1stアルバム「傘をなくして」をリリース"
+        summary: "6月6日、雨宿りの1stアルバム「傘をなくして」が正式リリースされた。"
+      en:
+        title: "Amayadori releases debut album Kasa o Nakushite"
+        summary: "On June 6 Amayadori officially released its debut studio album Kasa o Nakushite."
     tracks:
       - "music-live"
     eventTypes:
@@ -1259,6 +1784,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/06/06/3520/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1271,6 +1799,12 @@ events:
       zh:
         title: "【Empty old City】 「NIGHT HIKE Mid 2024 supported by ジンドゥー」 8月24日(土)出演決定"
         summary: "【Empty old City】 「NIGHT HIKE Mid 2024 supported by ジンドゥー」 8月24日(土)出演決定"
+      ja:
+        title: "Empty old City「NIGHT HIKE Mid 2024」出演決定"
+        summary: "6月7日、Empty old Cityが8月24日開催の「NIGHT HIKE Mid 2024」へ出演することが発表された。"
+      en:
+        title: "Empty old City booked for NIGHT HIKE Mid 2024"
+        summary: "On June 7 Empty old City was announced for the August 24 NIGHT HIKE Mid 2024 lineup."
     tracks:
       - "music-live"
     eventTypes:
@@ -1280,6 +1814,9 @@ events:
       - entity: "empty-old-city"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/06/07/3528/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1292,6 +1829,12 @@ events:
       zh:
         title: "【音楽的同位体】「V.I.P 1st MINI LIVE ETHEREAL WORLD」 7月7日(日)20時よりYouTubeにて無料配信決定！"
         summary: "【音楽的同位体】「V.I.P 1st MINI LIVE ETHEREAL WORLD」 7月7日(日)20時よりYouTubeにて無料配信決定！"
+      ja:
+        title: "「V.I.P 1st MINI LIVE ETHEREAL WORLD」7月7日無料配信決定"
+        summary: "6月9日、音楽的同位体らによる「V.I.P 1st MINI LIVE ETHEREAL WORLD」が7月7日20時よりYouTubeで無料配信されることが発表された。"
+      en:
+        title: "Musical Isotope V.I.P announces free YouTube mini-live for July 7"
+        summary: "On June 9 V.I.P announced a free YouTube mini-concert titled ETHEREAL WORLD scheduled for July 7."
     tracks:
       - "isotope-synth"
       - "music-live"
@@ -1302,6 +1845,9 @@ events:
       - entity: "musical-isotope"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/06/09/3530/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1314,6 +1860,12 @@ events:
       zh:
         title: "【神椿市建設中。】リズムゲーム『神椿市協奏中。』 2024年8月29日(木)発売決定"
         summary: "【神椿市建設中。】リズムゲーム『神椿市協奏中。』 2024年8月29日(木)発売決定"
+      ja:
+        title: "リズムゲーム「神椿市協奏中。」8月29日発売決定"
+        summary: "6月19日、リズムゲーム「神椿市協奏中。」の新たな発売日が2024年8月29日に決定した。"
+      en:
+        title: "KAMITSUBAKI CITY ENSEMBLE sets new August 29 release date"
+        summary: "On June 19 KAMITSUBAKI STUDIO announced August 29, 2024 as the release date for KAMITSUBAKI CITY ENSEMBLE."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1321,6 +1873,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/06/19/3542/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1333,6 +1888,12 @@ events:
       zh:
         title: "【Empty old City】新曲「ゴースト警告を唄う」7月3日(水)リリース決定！"
         summary: "【Empty old City】新曲「ゴースト警告を唄う」7月3日(水)リリース決定！"
+      ja:
+        title: "Empty old City「ゴースト警告を唄う」7月3日配信決定"
+        summary: "7月1日、Empty old Cityの新曲「ゴースト警告を唄う」が7月3日にリリースされることが発表された。"
+      en:
+        title: "Empty old City schedules Ghost Keikoku o Utau for July 3"
+        summary: "On July 1 Empty old City announced a July 3 release for its new song Ghost Keikoku o Utau."
     tracks:
       - "music-live"
     eventTypes:
@@ -1342,6 +1903,9 @@ events:
       - entity: "empty-old-city"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/07/01/3562/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1354,6 +1918,12 @@ events:
       zh:
         title: "【神椿フェス2024】「KAMITSUBAKI FES ’24」に水野あつ・ANMC・少女革命計画の出演が決定&チケット一般発売実施"
         summary: "【神椿フェス2024】「KAMITSUBAKI FES ’24」に水野あつ・ANMC・少女革命計画の出演が決定&チケット一般発売実施"
+      ja:
+        title: "「KAMITSUBAKI FES ’24」追加出演者発表とチケット一般発売"
+        summary: "7月11日、「KAMITSUBAKI FES ’24」に水野あつ・ANMC・少女革命計画の出演が決定し、チケット一般発売が実施された。"
+      en:
+        title: "KAMITSUBAKI FES '24 adds artists and opens general ticket sales"
+        summary: "On July 11 Atsushi Mizuno, ANMC, and Girls Revolution Project joined the KAMITSUBAKI FES '24 lineup as general tickets went on sale."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1363,6 +1933,9 @@ events:
       - entity: "anmc"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/07/11/3607/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1375,6 +1948,12 @@ events:
       zh:
         title: "【神椿市建設中。】KAMITSUBAKI STUDIOが TOKYO GAME SHOW 2024に出展決定"
         summary: "【神椿市建設中。】KAMITSUBAKI STUDIOが TOKYO GAME SHOW 2024に出展決定"
+      ja:
+        title: "KAMITSUBAKI STUDIOがTOKYO GAME SHOW 2024出展決定"
+        summary: "7月12日、KAMITSUBAKI STUDIOが「TOKYO GAME SHOW 2024」に出展することが発表された。"
+      en:
+        title: "KAMITSUBAKI STUDIO confirms exhibition at Tokyo Game Show 2024"
+        summary: "On July 12 KAMITSUBAKI STUDIO announced it would exhibit at Tokyo Game Show 2024."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1382,6 +1961,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/07/12/3635/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1394,6 +1976,12 @@ events:
       zh:
         title: "【ANMC】ANMCにヴォーカリストとしてkahoca・むト・WaMiが参加決定"
         summary: "【ANMC】ANMCにヴォーカリストとしてkahoca・むト・WaMiが参加決定"
+      ja:
+        title: "ANMCにkahoca・むト・WaMiのボーカル参加が決定"
+        summary: "7月13日、ANMCプロジェクトにヴォーカリストとしてkahoca、むト、WaMiが参加することが発表された。"
+      en:
+        title: "kahoca, Muto, and WaMi join ANMC as vocalists"
+        summary: "On July 13 ANMC announced that vocalists kahoca, Muto, and WaMi would join the project."
     tracks:
       - "music-live"
     eventTypes:
@@ -1403,6 +1991,9 @@ events:
       - entity: "anmc"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/07/13/3639/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1415,6 +2006,12 @@ events:
       zh:
         title: "【ヰ世界情緒】2ndアルバムリリース後初となる新曲 「システムズコア」7月31日(水)リリース&MV公開"
         summary: "【ヰ世界情緒】2ndアルバムリリース後初となる新曲 「システムズコア」7月31日(水)リリース&MV公開"
+      ja:
+        title: "ヰ世界情緒が新曲「システムズコア」配信とMV公開を実施"
+        summary: "8月1日、ヰ世界情緒が2ndアルバム後初となる新曲「システムズコア」の7月31日リリースとMV公開を告知した。"
+      en:
+        title: "Isekaijoucho releases Systems Core and unveils music video"
+        summary: "On August 1 Isekaijoucho announced the July 31 release and music video premiere of Systems Core, her first single since Shikisai."
     tracks:
       - "music-live"
     eventTypes:
@@ -1424,6 +2021,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/01/3649/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1436,6 +2036,12 @@ events:
       zh:
         title: "【ANMC】インディーゲーム×音楽をテーマにしたテキストADV 『ムーンレスムーン』8月8日(木)Steamにて発売決定"
         summary: "【ANMC】インディーゲーム×音楽をテーマにしたテキストADV 『ムーンレスムーン』8月8日(木)Steamにて発売決定"
+      ja:
+        title: "「ムーンレスムーン」8月8日Steam版発売決定を発表"
+        summary: "8月1日、ANMCのテキストADV「ムーンレスムーン」が8月8日にSteamで発売されることが発表された。"
+      en:
+        title: "Moonless Moon sets August 8 Steam launch"
+        summary: "On August 1 ANMC announced an August 8 Steam release date for its visual novel Moonless Moon."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1445,6 +2051,9 @@ events:
       - entity: "anmc"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/01/3652/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1457,6 +2066,12 @@ events:
       zh:
         title: "【花譜】リアルアーティスト&コンポーザーのコラボ企画 「組曲」アルバム通常盤 発売決定"
         summary: "【花譜】リアルアーティスト&コンポーザーのコラボ企画 「組曲」アルバム通常盤 発売決定"
+      ja:
+        title: "花譜「組曲」アルバム通常盤の発売が決定"
+        summary: "8月5日、花譜のCollaboration Album「組曲」通常盤の発売決定が発表された。"
+      en:
+        title: "Standard edition announced for KAF's Kumikyoku album"
+        summary: "On August 5 KAF announced a standard retail edition for her collaboration album Kumikyoku."
     tracks:
       - "music-live"
     eventTypes:
@@ -1466,6 +2081,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/05/3666/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1478,6 +2096,12 @@ events:
       zh:
         title: "【ANMC】春野・むトを迎えた新曲を8月7日(水)にリリース決定"
         summary: "【ANMC】春野・むトを迎えた新曲を8月7日(水)にリリース決定"
+      ja:
+        title: "ANMCが春野・むト参加の新曲を8月7日リリース決定"
+        summary: "8月6日、ANMCが春野とむトを迎えた新曲を8月7日にリリースすると発表した。"
+      en:
+        title: "ANMC schedules August 7 single featuring Haruno and Muto"
+        summary: "On August 6 ANMC announced an August 7 release for a new track featuring Haruno and Muto."
     tracks:
       - "music-live"
     eventTypes:
@@ -1487,6 +2111,9 @@ events:
       - entity: "anmc"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/06/3670/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1499,6 +2126,12 @@ events:
       zh:
         title: "【少女革命計画】「少女革命計画」より 心世紀・罪十罰の2ユニットがアーティストデビュー"
         summary: "【少女革命計画】「少女革命計画」より 心世紀・罪十罰の2ユニットがアーティストデビュー"
+      ja:
+        title: "少女革命計画の心世紀・罪十罰がアーティストデビュー"
+        summary: "8月8日、「少女革命計画」より心世紀（しんせいき）と罪十罰（ざいじゅうばつ）の2ユニットがアーティストデビューすることが発表された。"
+      en:
+        title: "Girls Revolution Project units Shinseiki and Zaijubatsu debut"
+        summary: "On August 8 Girls Revolution Project debuted its two music units Shinseiki and Zaijubatsu."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1510,6 +2143,9 @@ events:
       - entity: "tsumitobatsu"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/08/3712/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1522,6 +2158,12 @@ events:
       zh:
         title: "【神椿市建設中。】TVアニメ「神椿市建設中。」 1stティザー&公式Webサイト・公式Xアカウントを公開"
         summary: "【神椿市建設中。】TVアニメ「神椿市建設中。」 1stティザー&公式Webサイト・公式Xアカウントを公開"
+      ja:
+        title: "TVアニメ「神椿市建設中。」1stティザーと公式サイト公開"
+        summary: "8月8日、TVアニメ「神椿市建設中。」の1stティザー映像および公式Webサイト・公式Xアカウントが公開された。"
+      en:
+        title: "KAMITSUBAKI CITY UNDER CONSTRUCTION TV anime reveals 1st teaser and site"
+        summary: "On August 8 the TV anime KAMITSUBAKI CITY UNDER CONSTRUCTION launched its first teaser video, official website, and X account."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1529,6 +2171,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/08/3723/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1541,6 +2186,12 @@ events:
       zh:
         title: "【ANMC】インディーゲーム×音楽をテーマにしたテキストADV 『ムーンレスムーン』 Steamにて本日8月8日(木)発売"
         summary: "【ANMC】インディーゲーム×音楽をテーマにしたテキストADV 『ムーンレスムーン』 Steamにて本日8月8日(木)発売"
+      ja:
+        title: "テキストADV「ムーンレスムーン」Steam版が発売"
+        summary: "8月8日、ANMCの音楽×テキストADV「ムーンレスムーン」のSteam版が発売された。"
+      en:
+        title: "Moonless Moon launches on Steam"
+        summary: "On August 8 ANMC officially launched its music-themed text adventure Moonless Moon on Steam."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1552,6 +2203,9 @@ events:
       - entity: "anmc"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/08/3733/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1564,6 +2218,12 @@ events:
       zh:
         title: "【少女革命計画】ショートアニメーション化決定"
         summary: "【少女革命計画】ショートアニメーション化決定"
+      ja:
+        title: "「少女革命計画」のショートアニメーション化が決定"
+        summary: "8月8日、少女革命計画のショートアニメーション化が決定したことが発表された。"
+      en:
+        title: "Girls Revolution Project gets short anime adaptation"
+        summary: "On August 8 a short anime adaptation was announced for Girls Revolution Project."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1571,6 +2231,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/08/3716/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1583,6 +2246,12 @@ events:
       zh:
         title: "【TCG】“君が運命を切り開くLIVEカードゲーム” 「KAMITSUBAKI CARD GAME」始動"
         summary: "【TCG】“君が運命を切り開くLIVEカードゲーム” 「KAMITSUBAKI CARD GAME」始動"
+      ja:
+        title: "「KAMITSUBAKI CARD GAME」プロジェクトが始動"
+        summary: "8月8日、トレーディングカードゲーム企画「KAMITSUBAKI CARD GAME」の始動が発表された。"
+      en:
+        title: "KAMITSUBAKI CARD GAME trading card project announced"
+        summary: "On August 8 KAMITSUBAKI STUDIO unveiled its trading card game project KAMITSUBAKI CARD GAME."
     tracks:
       - "project-verse"
       - "music-live"
@@ -1591,6 +2260,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/08/3720/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1603,6 +2275,12 @@ events:
       zh:
         title: "【V.W.P／VALIS】バーチャル舞台劇「御伽噺(染) ver1.11_launch Feat. KAMITSUBAKI PHILHARMONIC ORCHESTRA」10月4日(金)上演決定"
         summary: "【V.W.P／VALIS】バーチャル舞台劇「御伽噺(染) ver1.11_launch Feat. KAMITSUBAKI PHILHARMONIC ORCHESTRA」10月4日(金)上演決定"
+      ja:
+        title: "バーチャル舞台劇「御伽噺(染)」10月4日上演決定"
+        summary: "8月13日、V.W.PとVALISが出演するバーチャル舞台劇「御伽噺(染) ver1.11_launch」の10月4日上演決定が発表された。"
+      en:
+        title: "Virtual stage play Otogibanashi (Sen) sets October 4 premiere"
+        summary: "On August 13 V.W.P and VALIS announced an October 4 staging for the virtual stage play Otogibanashi (Sen) ver1.11_launch."
     tracks:
       - "music-live"
     eventTypes:
@@ -1616,6 +2294,9 @@ events:
       - entity: "vwp"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/13/3731/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1628,6 +2309,12 @@ events:
       zh:
         title: "【花譜】「花譜の夏祭り〜かふあるところになつあり、アイスクリームはじめました〜」開催決定"
         summary: "【花譜】「花譜の夏祭り〜かふあるところになつあり、アイスクリームはじめました〜」開催決定"
+      ja:
+        title: "企画イベント「花譜の夏祭り」開催を発表"
+        summary: "8月13日、「花譜の夏祭り〜かふあるところになつあり、アイスクリームはじめました〜」の開催が発表された。"
+      en:
+        title: "KAF announces summer event KAF's Summer Festival"
+        summary: "On August 13 KAF announced her seasonal showcase KAF's Summer Festival."
     tracks:
       - "music-live"
     eventTypes:
@@ -1637,6 +2324,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/13/3700/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1649,6 +2339,12 @@ events:
       zh:
         title: "【V.W.P／花譜】「KAMITSUBAKI WARS 2024 神椿幕張戦線 IN MAKUHARI MESSE EVENT HALL」11月2日(土),3日(日)開催決定"
         summary: "【V.W.P／花譜】「KAMITSUBAKI WARS 2024 神椿幕張戦線 IN MAKUHARI MESSE EVENT HALL」11月2日(土),3日(日)開催決定"
+      ja:
+        title: "「神椿幕張戦線」11月2日・3日の幕張メッセ開催が決定"
+        summary: "8月13日、V.W.P・花譜出演の「KAMITSUBAKI WARS 2024 神椿幕張戦線 IN MAKUHARI MESSE EVENT HALL」の11月開催が発表された。"
+      en:
+        title: "V.W.P and KAF announce November Makuhari Messe concerts"
+        summary: "On August 13 KAMITSUBAKI WARS 2024 Kamitsubaki Makuhari Front was scheduled for November 2–3 at Makuhari Messe Event Hall."
     tracks:
       - "music-live"
     eventTypes:
@@ -1660,6 +2356,9 @@ events:
       - entity: "vwp"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/13/3722/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1672,6 +2371,12 @@ events:
       zh:
         title: "【花譜】Streaming Cover Live「I SCREAM LIVE3」開催決定"
         summary: "【花譜】Streaming Cover Live「I SCREAM LIVE3」開催決定"
+      ja:
+        title: "花譜カバーライブ「I SCREAM LIVE3」開催決定"
+        summary: "8月13日、花譜によるStreaming Cover Live「I SCREAM LIVE3」の開催が発表された。"
+      en:
+        title: "KAF announces Streaming Cover Live I SCREAM LIVE 3"
+        summary: "On August 13 KAF announced her third I SCREAM LIVE streaming cover concert."
     tracks:
       - "music-live"
     eventTypes:
@@ -1681,6 +2386,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/13/3702/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1693,6 +2401,12 @@ events:
       zh:
         title: "【詩道】ストリーミングカバーライヴ「TIDE LIVE -Acoustic 参-」8月20日(火)開催"
         summary: "【詩道】ストリーミングカバーライヴ「TIDE LIVE -Acoustic 参-」8月20日(火)開催"
+      ja:
+        title: "詩道「TIDE LIVE -Acoustic 参-」8月20日開催を発表"
+        summary: "8月15日、詩道が8月20日にストリーミングカバーライヴ「TIDE LIVE -Acoustic 参-」を開催することが発表された。"
+      en:
+        title: "Shido sets August 20 for TIDE LIVE -Acoustic III-"
+        summary: "On August 15 Shido announced his streaming acoustic cover show TIDE LIVE -Acoustic III- for August 20."
     tracks:
       - "music-live"
     eventTypes:
@@ -1700,6 +2414,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/15/3746/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1712,6 +2429,12 @@ events:
       zh:
         title: "【VALIS】VALIS TALK&LIVE「無限ミーティング Vol.3 -Side ORIGIN-」返金対応につきまして"
         summary: "【VALIS】VALIS TALK&LIVE「無限ミーティング Vol.3 -Side ORIGIN-」返金対応につきまして"
+      ja:
+        title: "VALIS「無限ミーティング Vol.3」返金対応について案内"
+        summary: "8月19日、VALIS TALK&LIVE「無限ミーティング Vol.3 -Side ORIGIN-」に関するチケット返金対応の案内が掲載された。"
+      en:
+        title: "VALIS announces refund details for Mugen Meeting Vol. 3"
+        summary: "On August 19 VALIS issued ticket refund procedures for Mugen Meeting Vol. 3 -Side ORIGIN-."
     tracks:
       - "music-live"
     eventTypes:
@@ -1721,6 +2444,9 @@ events:
       - entity: "valis"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/19/3776/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1733,6 +2459,12 @@ events:
       zh:
         title: "「YouTube Music Weekend 8.0 supported by docomo」KAMITSUBAKI STUDIOアーティスト参加決定"
         summary: "「YouTube Music Weekend 8.0 supported by docomo」KAMITSUBAKI STUDIOアーティスト参加決定"
+      ja:
+        title: "「YouTube Music Weekend 8.0」への神椿勢参加が決定"
+        summary: "8月21日、「YouTube Music Weekend 8.0 supported by docomo」にKAMITSUBAKI STUDIOアーティストが参加することが発表された。"
+      en:
+        title: "KAMITSUBAKI STUDIO joins YouTube Music Weekend 8.0"
+        summary: "On August 21 KAMITSUBAKI STUDIO announced its artist roster's participation in YouTube Music Weekend 8.0."
     tracks:
       - "music-live"
     eventTypes:
@@ -1742,6 +2474,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/21/3804/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1754,6 +2489,12 @@ events:
       zh:
         title: "【明透】8月24日(土)20時より「サンライトLIVE3」全編無料配信"
         summary: "【明透】8月24日(土)20時より「サンライトLIVE3」全編無料配信"
+      ja:
+        title: "明透「サンライトLIVE3」を8月24日に全編無料配信"
+        summary: "8月24日、明透のカバーライブ「サンライトLIVE3」が同日20時よりYouTubeで全編無料配信されることが告知された。"
+      en:
+        title: "ASU streams Sunlight LIVE 3 in full for free"
+        summary: "On August 24 ASU presented a full free livestream of Sunlight LIVE 3 at 20:00 JST."
     tracks:
       - "music-live"
     eventTypes:
@@ -1761,6 +2502,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/24/3827/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1773,6 +2517,12 @@ events:
       zh:
         title: "【廻花】廻花 2nd Single「テディベア」8月28日(水)リリース"
         summary: "【廻花】廻花 2nd Single「テディベア」8月28日(水)リリース"
+      ja:
+        title: "廻花 2nd Single「テディベア」を8月28日リリース"
+        summary: "8月28日、廻花の2ndシングル「テディベア」がリリースされた。"
+      en:
+        title: "KAIKA releases 2nd single Teddy Bear"
+        summary: "On August 28 KAIKA released her second single Teddy Bear."
     tracks:
       - "music-live"
     eventTypes:
@@ -1780,6 +2530,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/28/3867/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1793,6 +2546,12 @@ events:
       zh:
         title: "【神椿市協奏中。】リズムゲーム「神椿市協奏中。」本日8月29日(木)発売"
         summary: "【神椿市協奏中。】リズムゲーム「神椿市協奏中。」本日8月29日(木)発売"
+      ja:
+        title: "リズムゲーム「神椿市協奏中。」が発売"
+        summary: "8月29日、リズムゲーム「神椿市協奏中。」が各プラットフォームにて発売された。"
+      en:
+        title: "Rhythm game KAMITSUBAKI CITY ENSEMBLE launches"
+        summary: "On August 29 KAMITSUBAKI STUDIO officially released the rhythm game KAMITSUBAKI CITY ENSEMBLE."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1800,6 +2559,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/08/29/3980/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1812,6 +2574,12 @@ events:
       zh:
         title: "【VALIS】4th Album「青春イマジネーション」誤植のお詫びと訂正"
         summary: "【VALIS】4th Album「青春イマジネーション」誤植のお詫びと訂正"
+      ja:
+        title: "VALIS「青春イマジネーション」誤植のお詫びと訂正"
+        summary: "9月3日、VALIS 4thアルバム「青春イマジネーション」における表記の誤植についてお詫びと訂正が発表された。"
+      en:
+        title: "VALIS issues errata notice for Seishun Imagination album"
+        summary: "On September 3 VALIS published an errata apology and correction notice for its fourth album Seishun Imagination."
     tracks:
       - "music-live"
     eventTypes:
@@ -1821,6 +2589,9 @@ events:
       - entity: "valis"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/03/4102/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1833,6 +2604,12 @@ events:
       zh:
         title: "【花譜】花譜とファレル・ウィリアムス設立のアパレルブランド「ICECREAM」がコラボ決定"
         summary: "【花譜】花譜とファレル・ウィリアムス設立のアパレルブランド「ICECREAM」がコラボ決定"
+      ja:
+        title: "花譜とアパレルブランド「ICECREAM」のコラボが決定"
+        summary: "9月5日、花譜とファレル・ウィリアムス設立のアパレルブランド「ICECREAM」のコラボレーション決定が発表された。"
+      en:
+        title: "KAF announces apparel collaboration with Pharrell's ICECREAM"
+        summary: "On September 5 KAF announced a fashion collaboration with Pharrell Williams's apparel label ICECREAM."
     tracks:
       - "music-live"
     eventTypes:
@@ -1842,6 +2619,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/05/4177/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1854,6 +2634,12 @@ events:
       zh:
         title: "【ANMC】「ムーンレスムーン」 Switch版発売決定&予約開始"
         summary: "【ANMC】「ムーンレスムーン」 Switch版発売決定&予約開始"
+      ja:
+        title: "「ムーンレスムーン」Nintendo Switch版の発売決定と予約開始"
+        summary: "9月5日、ANMCのテキストADV「ムーンレスムーン」Nintendo Switch版の発売決定と予約受付開始が発表された。"
+      en:
+        title: "Moonless Moon Nintendo Switch version announced with pre-orders"
+        summary: "On September 5 ANMC announced a Nintendo Switch edition of Moonless Moon and opened pre-orders."
     tracks:
       - "music-live"
     eventTypes:
@@ -1865,6 +2651,9 @@ events:
       - entity: "anmc"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/05/4136/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1877,6 +2666,12 @@ events:
       zh:
         title: "【詩道】詩道がソーダ専門店「SODA BAR」とコラボ決定"
         summary: "【詩道】詩道がソーダ専門店「SODA BAR」とコラボ決定"
+      ja:
+        title: "詩道×ソーダ専門店「SODA BAR」コラボ決定"
+        summary: "9月7日、詩道とソーダ専門店「SODA BAR」によるコラボレーション企画の実施が発表された。"
+      en:
+        title: "Shido announces collaboration with SODA BAR"
+        summary: "On September 7 Shido announced a promotional tie-in with specialty beverage shop SODA BAR."
     tracks:
       - "music-live"
     eventTypes:
@@ -1884,6 +2679,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/07/4181/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1896,6 +2694,12 @@ events:
       zh:
         title: "【神椿市建設中。】ADV「神椿市建設中。REGENERATE」 2025年2月20日(木)発売決定"
         summary: "【神椿市建設中。】ADV「神椿市建設中。REGENERATE」 2025年2月20日(木)発売決定"
+      ja:
+        title: "ADV「神椿市建設中。REGENERATE」2025年2月20日発売決定"
+        summary: "9月12日、アドベンチャーゲーム「神椿市建設中。REGENERATE」が2025年2月20日に発売されることが発表された。"
+      en:
+        title: "KAMITSUBAKI CITY REGENERATE set for February 20, 2025 launch"
+        summary: "On September 12 the adventure game KAMITSUBAKI CITY REGENERATE was announced for February 20, 2025."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1903,6 +2707,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/12/4297/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1915,6 +2722,12 @@ events:
       zh:
         title: "【御伽噺】バーチャル舞台劇「御伽噺(染)」招待キャンペーン開催"
         summary: "【御伽噺】バーチャル舞台劇「御伽噺(染)」招待キャンペーン開催"
+      ja:
+        title: "バーチャル舞台劇「御伽噺(染)」招待キャンペーンを開催"
+        summary: "9月12日、バーチャル舞台劇「御伽噺(染)」の招待キャンペーン実施が告知された。"
+      en:
+        title: "Invitation campaign launched for Otogibanashi (Sen)"
+        summary: "On September 12 an audience invitation campaign was launched for the virtual stage play Otogibanashi (Sen)."
     tracks:
       - "music-live"
     eventTypes:
@@ -1922,6 +2735,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/12/4286/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1934,6 +2750,12 @@ events:
       zh:
         title: "【詩道】詩道 2nd ONE-MAN LIVE「TIDE LIVE -四-」11月30日(土)開催"
         summary: "【詩道】詩道 2nd ONE-MAN LIVE「TIDE LIVE -四-」11月30日(土)開催"
+      ja:
+        title: "詩道 2nd ONE-MAN LIVE「TIDE LIVE -四-」11月30日開催決定"
+        summary: "9月17日、詩道が11月30日に2nd ONE-MAN LIVE「TIDE LIVE -四-」を開催することが発表された。"
+      en:
+        title: "Shido announces November 30 solo concert TIDE LIVE -IV-"
+        summary: "On September 17 Shido announced his second solo concert TIDE LIVE -IV- for November 30."
     tracks:
       - "music-live"
     eventTypes:
@@ -1941,6 +2763,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/17/4378/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1953,6 +2778,12 @@ events:
       zh:
         title: "【少女革命計画】心世紀 2ndシングル「パーフェクション」リリース"
         summary: "【少女革命計画】心世紀 2ndシングル「パーフェクション」リリース"
+      ja:
+        title: "少女革命計画・心世紀 2ndシングル「パーフェクション」リリース"
+        summary: "9月18日、少女革命計画のユニット・心世紀が2ndシングル「パーフェクション」をリリースした。"
+      en:
+        title: "Girls Revolution Project's Shinseiki releases 2nd single Perfection"
+        summary: "On September 18 Girls Revolution Project unit Shinseiki released its second single Perfection."
     tracks:
       - "project-verse"
     eventTypes:
@@ -1962,6 +2793,9 @@ events:
       - entity: "sinseiki"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/18/4387/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1974,6 +2808,12 @@ events:
       zh:
         title: "【明透】明透 1st ONE-MAN LIVE「RAY」開催決定"
         summary: "【明透】明透 1st ONE-MAN LIVE「RAY」開催決定"
+      ja:
+        title: "明透 1st ONE-MAN LIVE「RAY」開催決定を発表"
+        summary: "9月18日、明透の1st ONE-MAN LIVE「RAY」の開催決定が発表された。"
+      en:
+        title: "ASU announces debut solo live concert RAY"
+        summary: "On September 18 ASU announced her first headlining solo concert titled RAY."
     tracks:
       - "music-live"
     eventTypes:
@@ -1981,6 +2821,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/18/4409/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -1993,6 +2836,12 @@ events:
       zh:
         title: "【御伽噺】バーチャル舞台劇「御伽噺(染)」 東京公演の観測を証明する会場限定NFTの配布が決定"
         summary: "【御伽噺】バーチャル舞台劇「御伽噺(染)」 東京公演の観測を証明する会場限定NFTの配布が決定"
+      ja:
+        title: "舞台劇「御伽噺(染)」東京公演での会場限定NFT配布を決定"
+        summary: "9月19日、バーチャル舞台劇「御伽噺(染)」東京公演の来場観測を証明する会場限定NFTの配布が発表された。"
+      en:
+        title: "Venue-exclusive attendance NFT announced for Otogibanashi (Sen) Tokyo"
+        summary: "On September 19 venue-exclusive attendance NFTs were announced for the Tokyo staging of Otogibanashi (Sen)."
     tracks:
       - "music-live"
     eventTypes:
@@ -2000,6 +2849,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/19/4443/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2012,6 +2864,12 @@ events:
       zh:
         title: "【理芽】アーティスト活動5周年記念 理芽×SILASコラボアパレル発売"
         summary: "【理芽】アーティスト活動5周年記念 理芽×SILASコラボアパレル発売"
+      ja:
+        title: "理芽活動5周年記念×SILASコラボアパレルを発売"
+        summary: "9月19日、理芽のアーティスト活動5周年を記念したSILASとのコラボアパレル発売が告知された。"
+      en:
+        title: "RIM launches 5th anniversary apparel line with SILAS"
+        summary: "On September 19 RIM announced collaborative apparel with SILAS commemorating her fifth artist anniversary."
     tracks:
       - "music-live"
     eventTypes:
@@ -2021,6 +2879,9 @@ events:
       - entity: "rim"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/19/4431/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2033,6 +2894,12 @@ events:
       zh:
         title: "【ANMC】プレイできるMVのようなゲーム「ムーンレスムーン」Nintendo Switch版 本日発売！"
         summary: "【ANMC】プレイできるMVのようなゲーム「ムーンレスムーン」Nintendo Switch版 本日発売！"
+      ja:
+        title: "「ムーンレスムーン」Nintendo Switch版が発売"
+        summary: "9月19日、ANMCのテキストADV「ムーンレスムーン」Nintendo Switch版が発売された。"
+      en:
+        title: "Moonless Moon launches on Nintendo Switch"
+        summary: "On September 19 the Nintendo Switch version of ANMC's interactive music game Moonless Moon was released."
     tracks:
       - "project-verse"
     eventTypes:
@@ -2042,6 +2909,9 @@ events:
       - entity: "anmc"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/19/4430/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2054,6 +2924,12 @@ events:
       zh:
         title: "【花譜】神椿幕張戦線・花譜 4th ONE-MAN LIVE「怪歌（再）」にツミキ・崎山蒼志・星街すいせい・Moe Shopが参戦決定"
         summary: "【花譜】神椿幕張戦線・花譜 4th ONE-MAN LIVE「怪歌（再）」にツミキ・崎山蒼志・星街すいせい・Moe Shopが参戦決定"
+      ja:
+        title: "花譜「怪歌（再）」に星街すいせいらゲスト4組参戦決定"
+        summary: "9月22日、花譜4th ONE-MAN LIVE「怪歌（再）」にツミキ、崎山蒼志、星街すいせい、Moe Shopがゲスト出演することが発表された。"
+      en:
+        title: "Suisei Hoshimachi, Tsumiki, Soushi Sakiyama, and Moe Shop join KAF's KAIKA (Re)"
+        summary: "On September 22 Tsumiki, Soushi Sakiyama, Suisei Hoshimachi, and Moe Shop were announced as guests for KAF's KAIKA (Re) concert."
     tracks:
       - "music-live"
     eventTypes:
@@ -2063,6 +2939,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/22/4481/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2075,6 +2954,12 @@ events:
       zh:
         title: "【春猿火・ヰ世界情緒】SINKA LIVE SERIES UNKNOWN SPACE 03「KAMITSUBAKI RADIO CLUB VIRTUAL MINI LIVE」開催決定！"
         summary: "【春猿火・ヰ世界情緒】SINKA LIVE SERIES UNKNOWN SPACE 03「KAMITSUBAKI RADIO CLUB VIRTUAL MINI LIVE」開催決定！"
+      ja:
+        title: "春猿火・ヰ世界情緒「KAMITSUBAKI RADIO CLUB LIVE」開催決定"
+        summary: "9月24日、春猿火とヰ世界情緒が出演するSINKA LIVE SERIES UNKNOWN SPACE 03「KAMITSUBAKI RADIO CLUB VIRTUAL MINI LIVE」の開催が発表された。"
+      en:
+        title: "HARUSARUHI and Isekaijoucho announce KAMITSUBAKI RADIO CLUB virtual live"
+        summary: "On September 24 HARUSARUHI and Isekaijoucho announced SINKA LIVE SERIES UNKNOWN SPACE 03 KAMITSUBAKI RADIO CLUB VIRTUAL MINI LIVE."
     tracks:
       - "project-verse"
       - "music-live"
@@ -2087,6 +2972,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/24/4496/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2099,6 +2987,12 @@ events:
       zh:
         title: "【少女革命計画】罪十罰 2ndシングル「DIGGER」本日リリース"
         summary: "【少女革命計画】罪十罰 2ndシングル「DIGGER」本日リリース"
+      ja:
+        title: "少女革命計画・罪十罰 2ndシングル「DIGGER」リリース"
+        summary: "9月25日、少女革命計画のユニット・罪十罰が2ndシングル「DIGGER」をリリースした。"
+      en:
+        title: "Girls Revolution Project's Zaijubatsu releases 2nd single DIGGER"
+        summary: "On September 25 Girls Revolution Project unit Zaijubatsu released its second single DIGGER."
     tracks:
       - "project-verse"
     eventTypes:
@@ -2108,6 +3002,9 @@ events:
       - entity: "tsumitobatsu"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/25/4498/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2120,6 +3017,12 @@ events:
       zh:
         title: "【神椿市建設中。】リズムゲーム「神椿市協奏中。」新DLC発売"
         summary: "【神椿市建設中。】リズムゲーム「神椿市協奏中。」新DLC発売"
+      ja:
+        title: "リズムゲーム「神椿市協奏中。」新DLCを発売"
+        summary: "9月26日、リズムゲーム「神椿市協奏中。」の新たなダウンロードコンテンツが発売された。"
+      en:
+        title: "New DLC released for KAMITSUBAKI CITY ENSEMBLE"
+        summary: "On September 26 new downloadable content launched for the rhythm game KAMITSUBAKI CITY ENSEMBLE."
     tracks:
       - "project-verse"
     eventTypes:
@@ -2127,6 +3030,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/26/4508/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2139,6 +3045,12 @@ events:
       zh:
         title: "【V.W.P】V.W.P 1st ONE-MAN LIVE「現象」応援上映会 in 新宿バルト9 開催決定！"
         summary: "【V.W.P】V.W.P 1st ONE-MAN LIVE「現象」応援上映会 in 新宿バルト9 開催決定！"
+      ja:
+        title: "V.W.P「現象」応援上映会 in 新宿バルト9 開催決定"
+        summary: "9月27日、V.W.P 1st ONE-MAN LIVE「現象」の応援上映会を新宿バルト9で開催することが発表された。"
+      en:
+        title: "V.W.P schedules PHENOMENON cheering screening at Shinjuku Wald 9"
+        summary: "On September 27 a cheering cinema screening of V.W.P's PHENOMENON concert was announced for Shinjuku Wald 9."
     tracks:
       - "music-live"
     eventTypes:
@@ -2150,6 +3062,9 @@ events:
       - entity: "vwp"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/27/4532/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2162,6 +3077,12 @@ events:
       zh:
         title: "【ヰ世界情緒・神椿フェス2024】 神椿横浜戦線オリジナルメニュー  販売決定！"
         summary: "【ヰ世界情緒・神椿フェス2024】 神椿横浜戦線オリジナルメニュー  販売決定！"
+      ja:
+        title: "「神椿横浜戦線」会場オリジナルメニューの販売を決定"
+        summary: "9月27日、ヰ世界情緒らによる「神椿横浜戦線」に向けたオリジナルコラボメニューの販売決定が告知された。"
+      en:
+        title: "Original menu items announced for Kamitsubaki Yokohama Front"
+        summary: "On September 27 original venue food and drink menu items were announced for Kamitsubaki Yokohama Front."
     tracks:
       - "music-live"
     eventTypes:
@@ -2171,6 +3092,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/27/4533/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2183,6 +3107,12 @@ events:
       zh:
         title: "【詩道】詩道「水の泡」が NHK FM「ミュージックライン」OPテーマに決定！"
         summary: "【詩道】詩道「水の泡」が NHK FM「ミュージックライン」OPテーマに決定！"
+      ja:
+        title: "詩道「水の泡」がNHK FM「ミュージックライン」OPに決定"
+        summary: "9月28日、詩道の楽曲「水の泡」がNHK FM「ミュージックライン」オープニングテーマに決定した。"
+      en:
+        title: "Shido's Mizu no Awa picked as NHK FM Music Line opening theme"
+        summary: "On September 28 Shido's song Mizu no Awa was selected as the opening theme for NHK FM's Music Line."
     tracks:
       - "music-live"
     eventTypes:
@@ -2190,6 +3120,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/09/28/4549/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2202,6 +3135,12 @@ events:
       zh:
         title: "【理芽】コラボバーガーカフェ　10月18日(金)~20日(日)開催決定"
         summary: "【理芽】コラボバーガーカフェ　10月18日(金)~20日(日)開催決定"
+      ja:
+        title: "理芽コラボバーガーカフェを10月18〜20日に開催決定"
+        summary: "10月4日、理芽のコラボバーガーカフェが10月18日から20日にかけて開催されることが発表された。"
+      en:
+        title: "RIM announces October 18-20 burger cafe collaboration"
+        summary: "On October 4 a collaborative burger cafe featuring RIM was announced for October 18–20."
     tracks:
       - "music-live"
     eventTypes:
@@ -2211,6 +3150,9 @@ events:
       - entity: "rim"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/10/04/4613/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2253,6 +3195,12 @@ events:
       zh:
         title: "【V.W.P／VALIS】バーチャル舞台劇「御伽噺(染)」 2025年1月大阪・2月福岡にて上演決定"
         summary: "【V.W.P／VALIS】バーチャル舞台劇「御伽噺(染)」 2025年1月大阪・2月福岡にて上演決定"
+      ja:
+        title: "舞台劇「御伽噺(染)」2025年大阪・福岡公演の上演決定"
+        summary: "10月5日、V.W.P・VALIS出演のバーチャル舞台劇「御伽噺(染)」を2025年1月に大阪、2月に福岡で上演することが発表された。"
+      en:
+        title: "Otogibanashi (Sen) adds 2025 Osaka and Fukuoka tour dates"
+        summary: "On October 5 V.W.P and VALIS announced January Osaka and February Fukuoka performances for Otogibanashi (Sen)."
     tracks:
       - "music-live"
     eventTypes:
@@ -2264,6 +3212,9 @@ events:
       - entity: "vwp"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/10/05/4631/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2276,6 +3227,12 @@ events:
       zh:
         title: "「現象Ⅱ （再）-魔女拡成-」幸祜 出演キャンセルに伴う払い戻し対応につきまして"
         summary: "「現象Ⅱ （再）-魔女拡成-」幸祜 出演キャンセルに伴う払い戻し対応につきまして"
+      ja:
+        title: "「現象Ⅱ（再）」幸祜出演キャンセルに伴う払い戻し対応を案内"
+        summary: "10月7日、V.W.P「現象Ⅱ（再）-魔女拡成-」における幸祜の出演キャンセルに伴うチケット払い戻し対応が案内された。"
+      en:
+        title: "Refund details issued following KOKO's cancellation from PHENOMENON II (Re)"
+        summary: "On October 7 refund procedures were issued following KOKO's withdrawal from PHENOMENON II (Re)."
     tracks:
       - "music-live"
     eventTypes:
@@ -2285,6 +3242,9 @@ events:
       - entity: "koko"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/10/07/4643/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2297,6 +3257,12 @@ events:
       zh:
         title: "【花譜】花譜 4th Album「寓話」発売決定&「Answer(English ver.)」配信リリース決定"
         summary: "【花譜】花譜 4th Album「寓話」発売決定&「Answer(English ver.)」配信リリース決定"
+      ja:
+        title: "花譜 4th Album「寓話」発売決定と「Answer」英語版配信発表"
+        summary: "10月12日、花譜の4thアルバム「寓話」発売決定と「Answer (English ver.)」の配信リリース決定が発表された。"
+      en:
+        title: "KAF announces 4th album Fable and Answer (English ver.)"
+        summary: "On October 12 KAF announced her fourth album Fable alongside a digital release of Answer (English ver.)."
     tracks:
       - "music-live"
     eventTypes:
@@ -2306,6 +3272,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/10/12/4718/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2318,6 +3287,12 @@ events:
       zh:
         title: "【神椿市建設中。】第7回 ぜんため（全国エンタメまつり）に「神椿市建設中。REGENERATE／神椿市協奏中。」出展決定"
         summary: "【神椿市建設中。】第7回 ぜんため（全国エンタメまつり）に「神椿市建設中。REGENERATE／神椿市協奏中。」出展決定"
+      ja:
+        title: "「ぜんため」へ「神椿市建設中。REGENERATE／協奏中。」出展決定"
+        summary: "10月15日、第7回全国エンタメまつり（ぜんため）に「神椿市建設中。REGENERATE」および「神椿市協奏中。」が出展されることが発表された。"
+      en:
+        title: "Kamitsubaki games to exhibit at 7th Zentame festival"
+        summary: "On October 15 KAMITSUBAKI STUDIO announced that KAMITSUBAKI CITY REGENERATE and ENSEMBLE would exhibit at the 7th Zentame."
     tracks:
       - "project-verse"
     eventTypes:
@@ -2325,6 +3300,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/10/15/4733/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2337,6 +3315,12 @@ events:
       zh:
         title: "【少女革命計画】罪十罰・氷夏至初のソロ曲「アライブ」がリリース"
         summary: "【少女革命計画】罪十罰・氷夏至初のソロ曲「アライブ」がリリース"
+      ja:
+        title: "少女革命計画・罪十罰の氷夏至が初ソロ曲「アライブ」をリリース"
+        summary: "10月16日、少女革命計画・罪十罰の氷夏至による初のソロ楽曲「アライブ」がリリースされた。"
+      en:
+        title: "Zaijubatsu member Hinageshi releases first solo track Alive"
+        summary: "On October 16 Hinageshi of Girls Revolution Project's Zaijubatsu released her first solo song Alive."
     tracks:
       - "project-verse"
       - "music-live"
@@ -2349,6 +3333,9 @@ events:
       - entity: "tsumitobatsu"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/10/16/4760/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2361,6 +3348,12 @@ events:
       zh:
         title: "【梓川】11月20日(水)リリースKERENMIのアルバム「interchange」に梓川がfeat参加決定"
         summary: "【梓川】11月20日(水)リリースKERENMIのアルバム「interchange」に梓川がfeat参加決定"
+      ja:
+        title: "梓川がKERENMIのアルバム「interchange」へ客演参加決定"
+        summary: "10月30日、11月20日発売のKERENMIアルバム「interchange」に梓川がフィーチャリング参加することが発表された。"
+      en:
+        title: "Azusagawa to feature on KERENMI's album interchange"
+        summary: "On October 30 it was announced that Azusagawa would feature on KERENMI's November 20 album interchange."
     tracks:
       - "music-live"
     eventTypes:
@@ -2370,6 +3363,9 @@ events:
       - entity: "ren"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/10/30/4905/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2382,6 +3378,12 @@ events:
       zh:
         title: "【神椿市建設中。】「神椿市建設中。」TVアニメ化を記念し 京王電鉄とのコラボレーション実施が決定"
         summary: "【神椿市建設中。】「神椿市建設中。」TVアニメ化を記念し 京王電鉄とのコラボレーション実施が決定"
+      ja:
+        title: "「神椿市建設中。」TVアニメ化記念・京王電鉄コラボが決定"
+        summary: "11月2日、「神椿市建設中。」のTVアニメ化を記念して京王電鉄とのコラボレーション実施が決定した。"
+      en:
+        title: "Keio Railway collaboration announced for KAMITSUBAKI CITY anime"
+        summary: "On November 2 a collaboration with Keio Corporation was announced to celebrate the KAMITSUBAKI CITY UNDER CONSTRUCTION TV anime."
     tracks:
       - "project-verse"
     eventTypes:
@@ -2389,6 +3391,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/11/02/4968/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2401,6 +3406,12 @@ events:
       zh:
         title: "【V.W.P】V.W.P 1st EP「魔女ぷらす」 2025年1月8日(水)発売決定"
         summary: "【V.W.P】V.W.P 1st EP「魔女ぷらす」 2025年1月8日(水)発売決定"
+      ja:
+        title: "V.W.P 1st EP「魔女ぷらす」2025年1月8日発売決定"
+        summary: "11月2日、V.W.Pの1st EP「魔女ぷらす」が2025年1月8日に発売されることが発表された。"
+      en:
+        title: "V.W.P announces 1st EP Majo Plus for January 8, 2025"
+        summary: "On November 2 V.W.P announced a January 8, 2025 release for its first EP Majo Plus."
     tracks:
       - "music-live"
     eventTypes:
@@ -2410,6 +3421,9 @@ events:
       - entity: "vwp"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/11/02/4965/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2422,6 +3436,12 @@ events:
       zh:
         title: "【花譜】花譜 4th Album「寓話」参加クリエイター一挙公開"
         summary: "【花譜】花譜 4th Album「寓話」参加クリエイター一挙公開"
+      ja:
+        title: "花譜 4th Album「寓話」参加クリエイターを一挙公開"
+        summary: "11月3日、花譜の4thアルバム「寓話」に参加するクリエイター陣が一挙公開された。"
+      en:
+        title: "KAF unveils full creator lineup for 4th album Fable"
+        summary: "On November 3 KAF revealed the participating creators contributing to her fourth album Fable."
     tracks:
       - "music-live"
     eventTypes:
@@ -2431,6 +3451,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/11/03/4974/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2443,6 +3466,12 @@ events:
       zh:
         title: "【御伽噺】バーチャル舞台劇「御伽噺(染)」 大阪・福岡公演の観測を証明する会場限定NFTの配布が決定"
         summary: "【御伽噺】バーチャル舞台劇「御伽噺(染)」 大阪・福岡公演の観測を証明する会場限定NFTの配布が決定"
+      ja:
+        title: "舞台劇「御伽噺(染)」大阪・福岡公演でも会場限定NFT配布決定"
+        summary: "11月5日、バーチャル舞台劇「御伽噺(染)」大阪および福岡公演での観測を証明する会場限定NFT配布が発表された。"
+      en:
+        title: "Venue-exclusive NFTs confirmed for Osaka and Fukuoka Otogibanashi shows"
+        summary: "On November 5 venue-exclusive attendance NFTs were confirmed for the Osaka and Fukuoka stagings of Otogibanashi (Sen)."
     tracks:
       - "music-live"
     eventTypes:
@@ -2450,6 +3479,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/11/05/5010/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2462,6 +3494,12 @@ events:
       zh:
         title: "【幸祜／雄之助】Remix Album 「ClimBinge Remix」本日リリース"
         summary: "【幸祜／雄之助】Remix Album 「ClimBinge Remix」本日リリース"
+      ja:
+        title: "幸祜／雄之助 Remix Album「ClimBinge Remix」発売"
+        summary: "11月13日、幸祜と雄之助によるリミックスアルバム「ClimBinge Remix」がリリースされた。"
+      en:
+        title: "KOKO and Yunosuke release remix album ClimBinge Remix"
+        summary: "On November 13 KOKO and Yunosuke released their remix album ClimBinge Remix."
     tracks:
       - "music-live"
     eventTypes:
@@ -2471,6 +3509,9 @@ events:
       - entity: "koko"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/11/13/5093/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2483,6 +3524,12 @@ events:
       zh:
         title: "【ヰ世界情緒】デビュー5周年記念 ヰ世界情緒 Virtual mini live「Collection Bouquet」 12月8日(日)19時より配信"
         summary: "【ヰ世界情緒】デビュー5周年記念 ヰ世界情緒 Virtual mini live「Collection Bouquet」 12月8日(日)19時より配信"
+      ja:
+        title: "ヰ世界情緒5周年ミニライブ「Collection Bouquet」配信決定"
+        summary: "11月19日、デビュー5周年記念としてヰ世界情緒 Virtual mini live「Collection Bouquet」を12月8日19時より配信することが発表された。"
+      en:
+        title: "Isekaijoucho announces 5th anniversary virtual mini-live Collection Bouquet"
+        summary: "On November 19 Isekaijoucho announced her December 8 5th-anniversary virtual mini-concert Collection Bouquet."
     tracks:
       - "music-live"
     eventTypes:
@@ -2492,6 +3539,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/11/19/5153/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2504,6 +3554,12 @@ events:
       zh:
         title: "【花譜】花譜×星街すいせい「一世風靡」リリース記念 応援企画 開催決定！"
         summary: "【花譜】花譜×星街すいせい「一世風靡」リリース記念 応援企画 開催決定！"
+      ja:
+        title: "花譜×星街すいせい「一世風靡」記念応援企画の開催を発表"
+        summary: "11月26日、花譜×星街すいせい「一世風靡」のリリースを記念した応援企画の開催が発表された。"
+      en:
+        title: "Support campaign announced for KAF and Suisei Hoshimachi's Issei Fubi"
+        summary: "On November 26 a promotional support campaign was announced for the KAF and Suisei Hoshimachi duet Issei Fubi."
     tracks:
       - "music-live"
     eventTypes:
@@ -2513,6 +3569,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/11/26/5204/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2525,6 +3584,12 @@ events:
       zh:
         title: "【神椿TCG】ブースターパック「KAMITSUBAKI COLLECTION EXTRA PACK」 C105にて発売決定"
         summary: "【神椿TCG】ブースターパック「KAMITSUBAKI COLLECTION EXTRA PACK」 C105にて発売決定"
+      ja:
+        title: "神椿TCGブースターパックのコミックマーケット105発売が決定"
+        summary: "11月29日、KAMITSUBAKI CARD GAME「KAMITSUBAKI COLLECTION EXTRA PACK」をC105で発売することが発表された。"
+      en:
+        title: "KAMITSUBAKI CARD GAME booster pack set for C105 launch"
+        summary: "On November 29 the KAMITSUBAKI COLLECTION EXTRA PACK booster for KAMITSUBAKI CARD GAME was announced for Comic Market 105."
     tracks:
       - "project-verse"
     eventTypes:
@@ -2532,6 +3597,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/11/29/5307/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2544,6 +3612,12 @@ events:
       zh:
         title: "【梓川】「SENTO SOUND LAB」タイアップ企画実施決定"
         summary: "【梓川】「SENTO SOUND LAB」タイアップ企画実施決定"
+      ja:
+        title: "梓川が「SENTO SOUND LAB」タイアップ企画を実施決定"
+        summary: "12月1日、梓川による「SENTO SOUND LAB」タイアップ企画の実施が発表された。"
+      en:
+        title: "Azusagawa announces tie-in project with SENTO SOUND LAB"
+        summary: "On December 1 Azusagawa announced a collaborative tie-in campaign with SENTO SOUND LAB."
     tracks:
       - "music-live"
     eventTypes:
@@ -2551,6 +3625,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/01/5335/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2563,6 +3640,12 @@ events:
       zh:
         title: "【ANMC】ガールズトーク・ツーリングADV 「ガールズメイドプディング」2025年発売決定"
         summary: "【ANMC】ガールズトーク・ツーリングADV 「ガールズメイドプディング」2025年発売決定"
+      ja:
+        title: "ANMC「ガールズメイドプディング」2025年発売決定"
+        summary: "12月7日、ANMCによるガールズトーク・ツーリングADV「ガールズメイドプディング」の2025年発売が発表された。"
+      en:
+        title: "ANMC announces Girl's Made Pudding adventure game for 2025"
+        summary: "On December 7 ANMC announced the 2025 release of its touring adventure game Girl's Made Pudding."
     tracks:
       - "music-live"
     eventTypes:
@@ -2572,6 +3655,9 @@ events:
       - entity: "anmc"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/07/5383/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2614,6 +3700,12 @@ events:
       zh:
         title: "【花譜】4th Album「寓話」リリース記念 TOWER RECORDS POP UP SOTRE 開催決定！"
         summary: "【花譜】4th Album「寓話」リリース記念 TOWER RECORDS POP UP SOTRE 開催決定！"
+      ja:
+        title: "花譜「寓話」記念TOWER RECORDS POP UP STORE開催決定"
+        summary: "12月16日、花譜4thアルバム「寓話」のリリースを記念したTOWER RECORDS POP UP STOREの開催が発表された。"
+      en:
+        title: "KAF announces Tower Records pop-up store for 4th album Fable"
+        summary: "On December 16 a Tower Records pop-up store celebrating KAF's fourth album Fable was announced."
     tracks:
       - "music-live"
     eventTypes:
@@ -2623,6 +3715,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/16/5429/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2635,6 +3730,12 @@ events:
       zh:
         title: "【VALIS】「IMAGINARY BASE AKIHABARA」クリスマスキャンペーン開催"
         summary: "【VALIS】「IMAGINARY BASE AKIHABARA」クリスマスキャンペーン開催"
+      ja:
+        title: "VALIS「IMAGINARY BASE AKIHABARA」クリスマス企画を開催"
+        summary: "12月19日、VALISによる「IMAGINARY BASE AKIHABARA」のクリスマスキャンペーン開催が発表された。"
+      en:
+        title: "VALIS launches Christmas campaign at IMAGINARY BASE AKIHABARA"
+        summary: "On December 19 VALIS announced a Christmas campaign at IMAGINARY BASE AKIHABARA."
     tracks:
       - "music-live"
     eventTypes:
@@ -2644,6 +3745,9 @@ events:
       - entity: "valis"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/19/5469/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2656,6 +3760,12 @@ events:
       zh:
         title: "【御伽噺】バーチャル舞台劇「御伽噺(染)」東京凱旋公演 2025年3月22日(土)開催決定"
         summary: "【御伽噺】バーチャル舞台劇「御伽噺(染)」東京凱旋公演 2025年3月22日(土)開催決定"
+      ja:
+        title: "舞台劇「御伽噺(染)」東京凱旋公演の3月22日開催を決定"
+        summary: "12月19日、バーチャル舞台劇「御伽噺(染)」の東京凱旋公演が2025年3月22日に開催されることが発表された。"
+      en:
+        title: "Otogibanashi (Sen) sets March 22, 2025 Tokyo encore staging"
+        summary: "On December 19 a triumphant return staging in Tokyo for Otogibanashi (Sen) was announced for March 22, 2025."
     tracks:
       - "music-live"
     eventTypes:
@@ -2663,6 +3773,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/19/5481/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2675,6 +3788,12 @@ events:
       zh:
         title: "【御伽噺】大阪・福岡・東京凱旋公演 会場限定企画の実施が決定"
         summary: "【御伽噺】大阪・福岡・東京凱旋公演 会場限定企画の実施が決定"
+      ja:
+        title: "「御伽噺(染)」大阪・福岡・東京凱旋公演の会場限定企画を決定"
+        summary: "12月19日、舞台劇「御伽噺(染)」の大阪・福岡・東京凱旋各公演にて会場限定企画を実施することが発表された。"
+      en:
+        title: "Venue-exclusive campaigns revealed for Otogibanashi (Sen) tour stops"
+        summary: "On December 19 venue-exclusive activities were announced across the Osaka, Fukuoka, and Tokyo return performances of Otogibanashi (Sen)."
     tracks:
       - "music-live"
     eventTypes:
@@ -2682,6 +3801,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/19/5484/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2694,6 +3816,12 @@ events:
       zh:
         title: "【MIMI】MIMI 2nd Album「夜をだきしめる時。」リリース決定＆オフィシャルグッズ同時発売"
         summary: "【MIMI】MIMI 2nd Album「夜をだきしめる時。」リリース決定＆オフィシャルグッズ同時発売"
+      ja:
+        title: "MIMI 2nd Album「夜をだきしめる時。」と公式グッズ同時発売決定"
+        summary: "12月20日、MIMIの2ndアルバム「夜をだきしめる時。」のリリース決定とオフィシャルグッズの同時発売が発表された。"
+      en:
+        title: "MIMI announces 2nd album and companion official merchandise"
+        summary: "On December 20 MIMI announced the release of his second album Yoru o Dakishimeru Toki alongside official merchandise."
     tracks:
       - "music-live"
     eventTypes:
@@ -2703,6 +3831,9 @@ events:
       - entity: "mimi"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/20/5498/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2715,6 +3846,12 @@ events:
       zh:
         title: "【明透】全編無料のアコースティックライブ 「Candle Light LIVE」12月22日(日)20時より配信"
         summary: "【明透】全編無料のアコースティックライブ 「Candle Light LIVE」12月22日(日)20時より配信"
+      ja:
+        title: "明透が全編無料のアコースティックライブ「Candle Light LIVE」配信"
+        summary: "12月21日、明透が12月22日20時より全編無料のアコースティックライブ「Candle Light LIVE」を配信することが告知された。"
+      en:
+        title: "ASU announces free acoustic broadcast Candle Light LIVE"
+        summary: "On December 21 ASU announced a free full-length acoustic stream titled Candle Light LIVE for December 22."
     tracks:
       - "music-live"
     eventTypes:
@@ -2722,6 +3859,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/21/5520/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2734,6 +3874,12 @@ events:
       zh:
         title: "【神椿市協奏中。】リズムゲーム 「神椿市協奏中。」 1月17日(金)まで年末年始セール開催中"
         summary: "【神椿市協奏中。】リズムゲーム 「神椿市協奏中。」 1月17日(金)まで年末年始セール開催中"
+      ja:
+        title: "「神椿市協奏中。」年末年始セールを1月17日まで開催"
+        summary: "12月22日、リズムゲーム「神椿市協奏中。」の年末年始セールを2025年1月17日まで実施していることが案内された。"
+      en:
+        title: "KAMITSUBAKI CITY ENSEMBLE runs year-end holiday sale through January 17"
+        summary: "On December 22 a seasonal holiday discount campaign running through January 17 was announced for KAMITSUBAKI CITY ENSEMBLE."
     tracks:
       - "project-verse"
     eventTypes:
@@ -2741,6 +3887,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/22/5522/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2753,6 +3902,12 @@ events:
       zh:
         title: "【VALIS】全編無料のバーチャルミニライブ VALIS「魅惑マスカレード」12月24日(火)20時より配信"
         summary: "【VALIS】全編無料のバーチャルミニライブ VALIS「魅惑マスカレード」12月24日(火)20時より配信"
+      ja:
+        title: "VALISが無料バーチャルミニライブ「魅惑マスカレード」を配信"
+        summary: "12月24日、VALISが同日20時より全編無料のバーチャルミニライブ「魅惑マスカレード」を配信することが告知された。"
+      en:
+        title: "VALIS presents free virtual mini-live Miwaku Masquerade"
+        summary: "On December 24 VALIS presented its free virtual mini-concert Miwaku Masquerade at 20:00 JST."
     tracks:
       - "music-live"
     eventTypes:
@@ -2762,6 +3917,9 @@ events:
       - entity: "valis"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/24/5547/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2774,6 +3932,12 @@ events:
       zh:
         title: "【音楽的同位体】音楽的同位体の4コマ漫画 「同位体観察日記」が初のコミカライズ単行本発売"
         summary: "【音楽的同位体】音楽的同位体の4コマ漫画 「同位体観察日記」が初のコミカライズ単行本発売"
+      ja:
+        title: "4コマ漫画「同位体観察日記」初のコミカライズ単行本が発売"
+        summary: "12月24日、音楽的同位体の4コマ漫画「同位体観察日記」が初めて単行本化され発売された。"
+      en:
+        title: "Musical Isotope 4-koma manga Douitai Kansatsu Nikki gets first print volume"
+        summary: "On December 24 the four-panel Musical Isotope comic strip Douitai Kansatsu Nikki saw its first collected tankobon release."
     tracks:
       - "isotope-synth"
     eventTypes:
@@ -2783,6 +3947,9 @@ events:
       - entity: "musical-isotope"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/24/5530/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2795,6 +3962,12 @@ events:
       zh:
         title: "「KAMITSUBAKI GAME SHOW AKIHABARA」2025年1月11日(土)、12日(日)開催決定！"
         summary: "「KAMITSUBAKI GAME SHOW AKIHABARA」2025年1月11日(土)、12日(日)開催決定！"
+      ja:
+        title: "「KAMITSUBAKI GAME SHOW AKIHABARA」1月開催を発表"
+        summary: "12月25日、「KAMITSUBAKI GAME SHOW AKIHABARA」を2025年1月11日・12日に開催することが発表された。"
+      en:
+        title: "KAMITSUBAKI GAME SHOW AKIHABARA announced for January 11-12"
+        summary: "On December 25 KAMITSUBAKI STUDIO announced KAMITSUBAKI GAME SHOW AKIHABARA for January 11–12, 2025."
     tracks:
       - "project-verse"
     eventTypes:
@@ -2802,6 +3975,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/25/5570/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2814,6 +3990,12 @@ events:
       zh:
         title: "【花譜】花譜  4th Album「寓話」本日リリース&参加コンポーザーなどからの記念コメント公開"
         summary: "【花譜】花譜  4th Album「寓話」本日リリース&参加コンポーザーなどからの記念コメント公開"
+      ja:
+        title: "花譜 4th Album「寓話」発売と参加クリエイターコメント公開"
+        summary: "12月25日、花譜の4thアルバム「寓話」がリリースされ、参加コンポーザーらによる発売記念コメントが公開された。"
+      en:
+        title: "KAF releases 4th album Fable with contributor comments"
+        summary: "On December 25 KAF released her fourth album Fable alongside commemorative remarks from participating creators."
     tracks:
       - "music-live"
     eventTypes:
@@ -2823,6 +4005,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/25/5556/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2835,6 +4020,12 @@ events:
       zh:
         title: "【明透】12月27日(金)21時より明透の過去開催ライブ映像の無料公開を実施！"
         summary: "【明透】12月27日(金)21時より明透の過去開催ライブ映像の無料公開を実施！"
+      ja:
+        title: "明透の過去開催ライブ映像を12月27日に無料公開"
+        summary: "12月26日、明透が過去に開催したライブ映像を12月27日21時より無料公開することが発表された。"
+      en:
+        title: "ASU announces December 27 free broadcast of past live footage"
+        summary: "On December 26 ASU announced a free December 27 streaming showcase of her past concert footage."
     tracks:
       - "music-live"
     eventTypes:
@@ -2842,6 +4033,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/26/5607/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -2854,6 +4048,12 @@ events:
       zh:
         title: "【明透】明透 2nd Album「ray of hope」発売決定 収録曲「Aster」12月29日(日)先行リリース&MV同時公開"
         summary: "【明透】明透 2nd Album「ray of hope」発売決定 収録曲「Aster」12月29日(日)先行リリース&MV同時公開"
+      ja:
+        title: "明透 2nd Album「ray of hope」発売決定と「Aster」先行配信"
+        summary: "12月28日、明透の2ndアルバム「ray of hope」発売決定と、収録曲「Aster」の12月29日先行リリースおよびMV同時公開が発表された。"
+      en:
+        title: "ASU announces 2nd album ray of hope and pre-release single Aster"
+        summary: "On December 28 ASU announced her second album ray of hope alongside a December 29 pre-release and music video for Aster."
     tracks:
       - "music-live"
     eventTypes:
@@ -2861,6 +4061,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2024/12/28/5615/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"

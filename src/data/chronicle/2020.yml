@@ -39,6 +39,12 @@ events:
       zh:
         title: "【花譜】TVアニメ「ブラッククローバー 」エンディングテーマ決定！"
         summary: "【花譜】TVアニメ「ブラッククローバー 」エンディングテーマ決定！"
+      ja:
+        title: "花譜が「ブラッククローバー」EDテーマに決定"
+        summary: "4月6日、花譜がテレビアニメ「ブラッククローバー」のエンディングテーマを担当することが発表された。"
+      en:
+        title: "KAF to perform Black Clover ending theme"
+        summary: "On April 6 it was announced that KAF would perform an ending theme for the TV anime Black Clover."
     tracks:
       - "project-verse"
     eventTypes:
@@ -48,6 +54,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/04/06/146/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -60,6 +69,12 @@ events:
       zh:
         title: "【DUSTCELL】1st Album「SUMMIT」発売 & 1stワンマンライブ開催決定"
         summary: "【DUSTCELL】1st Album「SUMMIT」発売 & 1stワンマンライブ開催決定"
+      ja:
+        title: "DUSTCELLが1stアルバム「SUMMIT」と初ワンマンを発表"
+        summary: "4月6日、DUSTCELLが1stアルバム「SUMMIT」の発売と1stワンマンライブの開催を発表した。"
+      en:
+        title: "DUSTCELL announces 1st album SUMMIT and first solo concert"
+        summary: "On April 6 DUSTCELL announced the release of their first album SUMMIT alongside their first solo concert."
     tracks:
       - "music-live"
     eventTypes:
@@ -69,6 +84,9 @@ events:
       - entity: "dustcell"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/04/06/147/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -81,6 +99,12 @@ events:
       zh:
         title: "【Guiano】8/30 1st ONE-MAN LIVE開催決定!!"
         summary: "【Guiano】8/30 1st ONE-MAN LIVE開催決定!!"
+      ja:
+        title: "Guianoが8月30日の1stワンマンライブ開催を告知"
+        summary: "5月1日、Guianoが8月30日に1st ONE-MAN LIVEを開催することが発表された。"
+      en:
+        title: "Guiano announces August 30 first solo concert"
+        summary: "On May 1 Guiano announced plans for his first headlining concert on August 30."
     tracks:
       - "music-live"
     eventTypes:
@@ -90,6 +114,9 @@ events:
       - entity: "guiano"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/05/01/149/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -102,6 +129,12 @@ events:
       zh:
         title: "【DUSTCELL】「DUSTCELL展」開催決定"
         summary: "【DUSTCELL】「DUSTCELL展」開催決定"
+      ja:
+        title: "DUSTCELLが「DUSTCELL展」の開催を発表"
+        summary: "7月3日、DUSTCELLによる企画展「DUSTCELL展」の開催が決定した。"
+      en:
+        title: "DUSTCELL announces the DUSTCELL Exhibition"
+        summary: "On July 3 the studio announced plans to hold the dedicated exhibition DUSTCELL Exhibition."
     tracks:
       - "music-live"
     eventTypes:
@@ -111,6 +144,9 @@ events:
       - entity: "dustcell"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/07/03/150/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -123,6 +159,12 @@ events:
       zh:
         title: "【DUSTCELL】7月31日 (金)1st ONE-MAN LIVE「SUMMIT」at WWW 通常開催中止 & 無観客での有料配信決定のお知らせ"
         summary: "【DUSTCELL】7月31日 (金)1st ONE-MAN LIVE「SUMMIT」at WWW 通常開催中止 & 無観客での有料配信決定のお知らせ"
+      ja:
+        title: "DUSTCELL「SUMMIT」が無観客の有料配信ライブに変更"
+        summary: "7月3日、7月31日にWWWで予定していたDUSTCELL 1st ONE-MAN LIVE「SUMMIT」の通常開催を中止し、無観客の有料配信へ切り替えることが告知された。"
+      en:
+        title: "DUSTCELL moves SUMMIT concert to paid audience-free livestream"
+        summary: "On July 3 DUSTCELL cancelled the regular in-person WWW staging of their July 31 SUMMIT concert and switched to a paid audience-free broadcast."
     tracks:
       - "music-live"
     eventTypes:
@@ -132,6 +174,9 @@ events:
       - entity: "dustcell"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/07/03/151/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -144,6 +189,12 @@ events:
       zh:
         title: "【花譜】「Bilibili World 2020」出演決定！"
         summary: "【花譜】「Bilibili World 2020」出演決定！"
+      ja:
+        title: "花譜が「Bilibili World 2020」への出演を決定"
+        summary: "7月8日、花譜がイベント「Bilibili World 2020」に出演することが発表された。"
+      en:
+        title: "KAF booked for Bilibili World 2020"
+        summary: "On July 8 it was announced that KAF would appear at Bilibili World 2020."
     tracks:
       - "music-live"
     eventTypes:
@@ -153,6 +204,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/07/08/152/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -165,6 +219,12 @@ events:
       zh:
         title: "【カンザキイオリ】小説「あの夏が飽和する。」全国の書店にて発売決定！"
         summary: "【カンザキイオリ】小説「あの夏が飽和する。」全国の書店にて発売決定！"
+      ja:
+        title: "カンザキイオリ小説「あの夏が飽和する。」が全国書店で発売決定"
+        summary: "7月20日、カンザキイオリの小説「あの夏が飽和する。」が全国の書店で発売されることが発表された。"
+      en:
+        title: "Iori Kanzaki's novel That Summer Saturates set for nationwide release"
+        summary: "On July 20 it was announced that Iori Kanzaki's novel That Summer Saturates would launch at bookstores across Japan."
     tracks:
       - "music-live"
     eventTypes:
@@ -174,6 +234,9 @@ events:
       - entity: "kanzaki-iori"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/07/20/154/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -186,6 +249,12 @@ events:
       zh:
         title: "【Guiano】8/12 配信EP「あの夏の記憶だけ」リリース決定"
         summary: "【Guiano】8/12 配信EP「あの夏の記憶だけ」リリース決定"
+      ja:
+        title: "Guianoが配信EP「あの夏の記憶だけ」の発売を発表"
+        summary: "7月28日、Guianoが8月12日に配信EP「あの夏の記憶だけ」をリリースすると発表した。"
+      en:
+        title: "Guiano announces digital EP Memories of That Summer"
+        summary: "On July 28 Guiano announced an August 12 digital release for his EP Memories of That Summer."
     tracks:
       - "music-live"
     eventTypes:
@@ -195,6 +264,9 @@ events:
       - entity: "guiano"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/07/28/155/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -207,6 +279,12 @@ events:
       zh:
         title: "【Guiano】8月30日 (日)1st ONE-MAN LIVE「あの夏の記憶だけ」at WWW 通常開催中止 & 無観客での有料配信決定のお知らせ"
         summary: "【Guiano】8月30日 (日)1st ONE-MAN LIVE「あの夏の記憶だけ」at WWW 通常開催中止 & 無観客での有料配信決定のお知らせ"
+      ja:
+        title: "Guiano「あの夏の記憶だけ」公演が無観客有料配信へ移行"
+        summary: "7月30日、8月30日にWWWで予定していたGuiano 1st ONE-MAN LIVE「あの夏の記憶だけ」の通常開催を中止し、無観客の有料配信で実施すると発表された。"
+      en:
+        title: "Guiano shifts August 30 WWW concert to paid livestream"
+        summary: "On July 30 Guiano cancelled the regular WWW audience format for his August 30 concert and moved it to a paid audience-free livestream."
     tracks:
       - "music-live"
     eventTypes:
@@ -216,6 +294,9 @@ events:
       - entity: "guiano"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/07/30/156/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -228,6 +309,12 @@ events:
       zh:
         title: "バーチャルアーティストKMNZ、春猿火、somunia、ヰ世界情緒、音楽ユニット・ORESAMAが集結！ リアルとバーチャルが交差した『CONNECTED OVER THE DIMENSION』展開催！"
         summary: "バーチャルアーティストKMNZ、春猿火、somunia、ヰ世界情緒、音楽ユニット・ORESAMAが集結！ リアルとバーチャルが交差した『CONNECTED OVER THE DIMENSION』展開催！"
+      ja:
+        title: "合同企画展「CONNECTED OVER THE DIMENSION」を開催"
+        summary: "8月10日、KMNZ、春猿火、somunia、ヰ世界情緒、ORESAMAが集結するリアルとバーチャルの交差展「CONNECTED OVER THE DIMENSION」の開催が報じられた。"
+      en:
+        title: "CONNECTED OVER THE DIMENSION exhibition opens with five acts"
+        summary: "On August 10 an announcement highlighted the CONNECTED OVER THE DIMENSION exhibition uniting KMNZ, HARUSARUHI, somunia, Isekaijoucho, and ORESAMA."
     tracks:
       - "music-live"
     eventTypes:
@@ -239,6 +326,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/08/10/157/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -251,6 +341,12 @@ events:
       zh:
         title: "【花譜】2nd EP『花と解答』配信スタート！そして同時に、花譜の過去5作品のストリーミング配信も一挙解禁！"
         summary: "【花譜】2nd EP『花と解答』配信スタート！そして同時に、花譜の過去5作品のストリーミング配信も一挙解禁！"
+      ja:
+        title: "花譜が2nd EP「花と解答」を配信し過去5作を解禁"
+        summary: "8月12日、花譜が2nd EP「花と解答」を配信開始し、あわせて過去5作品のストリーミング配信を一挙解禁した。"
+      en:
+        title: "KAF releases 2nd EP Hana to Kaitou and back-catalog streams"
+        summary: "On August 12 KAF released her second EP Hana to Kaitou and made five earlier releases available for streaming simultaneously."
     tracks:
       - "music-live"
     eventTypes:
@@ -260,6 +356,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/08/12/159/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -272,6 +371,12 @@ events:
       zh:
         title: "【花譜】Kizuna AI×花譜コラボシングル「愛と花」9月23日に発売決定！"
         summary: "【花譜】Kizuna AI×花譜コラボシングル「愛と花」9月23日に発売決定！"
+      ja:
+        title: "Kizuna AI×花譜のコラボシングル「愛と花」発売決定"
+        summary: "8月17日、Kizuna AIと花譜によるコラボレーションシングル「愛と花」が9月23日に発売されることが決定した。"
+      en:
+        title: "Kizuna AI and KAF announce joint single Ai to Hana"
+        summary: "On August 17 Kizuna AI and KAF announced that their collaborative single Ai to Hana would launch on September 23."
     tracks:
       - "music-live"
     eventTypes:
@@ -281,6 +386,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/08/17/162/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -293,6 +401,12 @@ events:
       zh:
         title: "【花譜】KAF Cover Live Album「I SCREAM LIVE」発売！"
         summary: "【花譜】KAF Cover Live Album「I SCREAM LIVE」発売！"
+      ja:
+        title: "花譜のカバーライブアルバム「I SCREAM LIVE」が発売"
+        summary: "8月19日、花譜によるカバーライブアルバム「I SCREAM LIVE」の発売が告知された。"
+      en:
+        title: "KAF releases cover live album I SCREAM LIVE"
+        summary: "On August 19 the release of KAF's cover live album I SCREAM LIVE was announced."
     tracks:
       - "music-live"
     eventTypes:
@@ -302,6 +416,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/08/19/163/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -314,6 +431,12 @@ events:
       zh:
         title: "【Guiano】 1st ONE-MAN LIVE「あの夏の記憶だけ」グッズ公開"
         summary: "【Guiano】 1st ONE-MAN LIVE「あの夏の記憶だけ」グッズ公開"
+      ja:
+        title: "Guiano「あの夏の記憶だけ」ライブグッズを公開"
+        summary: "8月25日、Guiano 1st ONE-MAN LIVE「あの夏の記憶だけ」のオフィシャルグッズ情報が公開された。"
+      en:
+        title: "Guiano unveils merchandise for his first solo concert"
+        summary: "On August 25 Guiano revealed the merchandise lineup for his first headlining concert Memories of That Summer."
     tracks:
       - "music-live"
     eventTypes:
@@ -323,6 +446,9 @@ events:
       - entity: "guiano"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/08/25/160/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -335,6 +461,12 @@ events:
       zh:
         title: "【花譜】バーチャルシンガー花譜1年ぶりの展示「花譜展2」開催！"
         summary: "【花譜】バーチャルシンガー花譜1年ぶりの展示「花譜展2」開催！"
+      ja:
+        title: "花譜が1年ぶりの展示企画「花譜展2」を開催"
+        summary: "9月1日、バーチャルシンガー花譜による約1年ぶりの展示イベント「花譜展2」の開催が発表された。"
+      en:
+        title: "KAF holds follow-up exhibition KAF Exhibition 2"
+        summary: "On September 1 KAF announced her return exhibition KAF Exhibition 2 after a one-year interval."
     tracks:
       - "music-live"
     eventTypes:
@@ -344,6 +476,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/09/01/164/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -356,6 +491,12 @@ events:
       zh:
         title: "【花譜】2nd ONE-MAN LIVE「不可解弐Q1」開催決定！"
         summary: "【花譜】2nd ONE-MAN LIVE「不可解弐Q1」開催決定！"
+      ja:
+        title: "花譜2nd ONE-MAN LIVE「不可解弐Q1」の開催が決定"
+        summary: "9月11日、花譜の2nd ONE-MAN LIVE「不可解弐Q1」の開催が発表された。"
+      en:
+        title: "KAF announces 2nd solo concert Fukakai II Q1"
+        summary: "On September 11 KAF announced her second headlining concert event Fukakai II Q1."
     tracks:
       - "music-live"
     eventTypes:
@@ -365,6 +506,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/09/11/166/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -377,6 +521,12 @@ events:
       zh:
         title: "【DUSTCELL】11月15日（日）2nd ONE-MAN LIVE「HOWL」開催決定"
         summary: "【DUSTCELL】11月15日（日）2nd ONE-MAN LIVE「HOWL」開催決定"
+      ja:
+        title: "DUSTCELLが2ndワンマンライブ「HOWL」の開催を発表"
+        summary: "9月19日、DUSTCELLが11月15日に2nd ONE-MAN LIVE「HOWL」を開催すると発表した。"
+      en:
+        title: "DUSTCELL announces November 15 concert HOWL"
+        summary: "On September 19 DUSTCELL announced its second headlining concert HOWL for November 15."
     tracks:
       - "music-live"
     eventTypes:
@@ -386,6 +536,9 @@ events:
       - entity: "dustcell"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/09/19/167/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -428,6 +581,12 @@ events:
       zh:
         title: "【DUSTCELL】2nd ONE-MAN LIVE 「HOWL」ライブグッズ10/7（水）12:00より先行予約開始！"
         summary: "【DUSTCELL】2nd ONE-MAN LIVE 「HOWL」ライブグッズ10/7（水）12:00より先行予約開始！"
+      ja:
+        title: "DUSTCELL「HOWL」ライブグッズの先行予約を開始"
+        summary: "10月6日、DUSTCELL 2nd ONE-MAN LIVE「HOWL」の公式グッズについて、10月7日12時から先行予約を始めることが告知された。"
+      en:
+        title: "DUSTCELL opens pre-orders for HOWL concert goods"
+        summary: "On October 6 DUSTCELL announced that advance pre-orders for HOWL live merchandise would open on October 7."
     tracks:
       - "music-live"
     eventTypes:
@@ -437,6 +596,9 @@ events:
       - entity: "dustcell"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/10/06/274/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -449,6 +611,12 @@ events:
       zh:
         title: "【DUSTCELL】2nd ONE-MAN LIVE 「HOWL」追加ライブグッズ10/24（土）12:00より受注開始！"
         summary: "【DUSTCELL】2nd ONE-MAN LIVE 「HOWL」追加ライブグッズ10/24（土）12:00より受注開始！"
+      ja:
+        title: "DUSTCELL「HOWL」追加ライブグッズの受注を開始"
+        summary: "10月23日、DUSTCELL 2nd ONE-MAN LIVE「HOWL」の追加グッズを10月24日12時から受注販売することが発表された。"
+      en:
+        title: "DUSTCELL launches made-to-order sales for added HOWL goods"
+        summary: "On October 23 DUSTCELL announced made-to-order sales beginning October 24 for additional HOWL concert merchandise."
     tracks:
       - "music-live"
     eventTypes:
@@ -458,6 +626,9 @@ events:
       - entity: "dustcell"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/10/23/276/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -470,6 +641,12 @@ events:
       zh:
         title: "幸祜（KOKO）正式出道，五大魔女集结完毕"
         summary: "幸祜（KOKO）正式出道，五大魔女集结完毕"
+      ja:
+        title: "幸祜がデビューし五人の魔女が揃う"
+        summary: "10月25日、幸祜（KOKO）が正式デビューし、V.W.Pの五人の魔女がすべて出揃った。"
+      en:
+        title: "KOKO debuts as the fifth member of the Witches lineup"
+        summary: "On October 25 KOKO officially debuted, completing the five-member Witch lineup at KAMITSUBAKI STUDIO."
     tracks:
       - "music-live"
     eventTypes:
@@ -491,6 +668,12 @@ events:
       zh:
         title: "魔女展開催のお知らせ"
         summary: "魔女展開催のお知らせ"
+      ja:
+        title: "合同展示「魔女展」の開催を発表"
+        summary: "10月28日、花譜・理芽・春猿火・ヰ世界情緒・幸祜の五人に関わる展示企画「魔女展」の開催が告知された。"
+      en:
+        title: "Studio announces the Witches Exhibition showcase"
+        summary: "On October 28 the studio announced the Witches Exhibition featuring the five virtual singers."
     tracks:
       - "music-live"
     eventTypes:
@@ -500,6 +683,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/10/28/277/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -512,6 +698,12 @@ events:
       zh:
         title: "【DUSTCELL】2nd ONE-MAN LIVE 「HOWL」ライブグッズBOOTH三次販売、会場物販商品ラインナップ発表！"
         summary: "【DUSTCELL】2nd ONE-MAN LIVE 「HOWL」ライブグッズBOOTH三次販売、会場物販商品ラインナップ発表！"
+      ja:
+        title: "DUSTCELL「HOWL」BOOTH三次販売と会場物販を公開"
+        summary: "11月13日、DUSTCELL 2nd ONE-MAN LIVE「HOWL」についてBOOTHでの三次販売と会場物販ラインナップが発表された。"
+      en:
+        title: "DUSTCELL announces third BOOTH goods wave and venue items for HOWL"
+        summary: "On November 13 DUSTCELL detailed the third BOOTH merchandise wave and venue item lineup for its HOWL concert."
     tracks:
       - "music-live"
     eventTypes:
@@ -521,6 +713,9 @@ events:
       - entity: "dustcell"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/11/13/282/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -533,6 +728,12 @@ events:
       zh:
         title: "【春猿火】12月5日(土) ストリーミングカバーライブ「シュークリームライブ」開催決定！"
         summary: "【春猿火】12月5日(土) ストリーミングカバーライブ「シュークリームライブ」開催決定！"
+      ja:
+        title: "春猿火「シュークリームライブ」の配信開催を決定"
+        summary: "11月15日、春猿火が12月5日にストリーミングカバーライブ「シュークリームライブ」を開催することが発表された。"
+      en:
+        title: "HARUSARUHI announces CREAM PUFF LIVE streaming concert"
+        summary: "On November 15 HARUSARUHI announced her streaming cover concert CREAM PUFF LIVE for December 5."
     tracks:
       - "music-live"
     eventTypes:
@@ -542,6 +743,9 @@ events:
       - entity: "harusaruhi"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/11/15/283/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -554,6 +758,12 @@ events:
       zh:
         title: "【春猿火】「シュークリームライブ」開催&活動1周年記念「CREAM PUFF LIVE HOODY」を受注販売開始"
         summary: "【春猿火】「シュークリームライブ」開催&活動1周年記念「CREAM PUFF LIVE HOODY」を受注販売開始"
+      ja:
+        title: "春猿火が1周年記念フーディの受注販売を開始"
+        summary: "11月28日、「シュークリームライブ」開催と活動1周年を記念した「CREAM PUFF LIVE HOODY」の受注販売が開始された。"
+      en:
+        title: "HARUSARUHI opens pre-orders for 1st anniversary hoodie"
+        summary: "On November 28 HARUSARUHI opened made-to-order sales for the CREAM PUFF LIVE HOODY marking her live stream and first anniversary."
     tracks:
       - "music-live"
     eventTypes:
@@ -563,6 +773,9 @@ events:
       - entity: "harusaruhi"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/11/28/284/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -575,6 +788,12 @@ events:
       zh:
         title: "【春猿火 / ヰ世界情緒】春猿火・ヰ世界情緒「Virtual Music Award 2020」への出演決定！"
         summary: "【春猿火 / ヰ世界情緒】春猿火・ヰ世界情緒「Virtual Music Award 2020」への出演決定！"
+      ja:
+        title: "春猿火・ヰ世界情緒が「Virtual Music Award 2020」に出演決定"
+        summary: "12月1日、春猿火とヰ世界情緒が「Virtual Music Award 2020」に出演することが発表された。"
+      en:
+        title: "HARUSARUHI and Isekaijoucho join Virtual Music Award 2020"
+        summary: "On December 1 HARUSARUHI and Isekaijoucho were announced as performers for Virtual Music Award 2020."
     tracks:
       - "music-live"
     eventTypes:
@@ -586,6 +805,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/12/01/285/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -598,6 +820,12 @@ events:
       zh:
         title: "【ヰ世界情緒】12月26日(土) ストリーミングカバーライブ「キャンディライブ」開催決定！"
         summary: "【ヰ世界情緒】12月26日(土) ストリーミングカバーライブ「キャンディライブ」開催決定！"
+      ja:
+        title: "ヰ世界情緒「キャンディライブ」の開催を発表"
+        summary: "12月9日、ヰ世界情緒が12月26日にストリーミングカバーライブ「キャンディライブ」を開催することが告知された。"
+      en:
+        title: "Isekaijoucho announces CANDY LIVE streaming concert"
+        summary: "On December 9 Isekaijoucho announced her streaming cover show CANDY LIVE for December 26."
     tracks:
       - "music-live"
     eventTypes:
@@ -607,6 +835,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/12/09/288/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -619,6 +850,12 @@ events:
       zh:
         title: "【理芽】12月20日（日）ストリーミングカバーライブ「CHOCOLATE LIVE」開催決定!!"
         summary: "【理芽】12月20日（日）ストリーミングカバーライブ「CHOCOLATE LIVE」開催決定!!"
+      ja:
+        title: "理芽がカバー配信ライブ「CHOCOLATE LIVE」を開催発表"
+        summary: "12月16日、理芽が12月20日にストリーミングカバーライブ「CHOCOLATE LIVE」を開催することが決定した。"
+      en:
+        title: "RIM announces CHOCOLATE LIVE streaming cover show"
+        summary: "On December 16 RIM announced her streaming cover concert CHOCOLATE LIVE for December 20."
     tracks:
       - "music-live"
     eventTypes:
@@ -628,6 +865,9 @@ events:
       - entity: "rim"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/12/16/289/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -640,6 +880,12 @@ events:
       zh:
         title: "【ヰ世界情緒】「キャンディライブ」開催&活動1周年記念アイテム受注販売開始"
         summary: "【ヰ世界情緒】「キャンディライブ」開催&活動1周年記念アイテム受注販売開始"
+      ja:
+        title: "ヰ世界情緒1周年記念アイテムの受注販売を開始"
+        summary: "12月19日、ヰ世界情緒「キャンディライブ」開催と活動1周年を記念したグッズの受注販売が始まった。"
+      en:
+        title: "Isekaijoucho opens sales for 1st anniversary items"
+        summary: "On December 19 Isekaijoucho launched made-to-order sales for merchandise celebrating CANDY LIVE and her first anniversary."
     tracks:
       - "music-live"
     eventTypes:
@@ -649,6 +895,9 @@ events:
       - entity: "isekaijoucho"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/12/19/291/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -661,6 +910,12 @@ events:
       zh:
         title: "【理芽】3月24日 Cover Live Album「CHOCOLATE LIVE」発売決定"
         summary: "【理芽】3月24日 Cover Live Album「CHOCOLATE LIVE」発売決定"
+      ja:
+        title: "理芽カバーライブアルバム「CHOCOLATE LIVE」3月発売決定"
+        summary: "12月28日、理芽のCover Live Album「CHOCOLATE LIVE」が3月24日に発売されることが決定した。"
+      en:
+        title: "RIM schedules cover live album CHOCOLATE LIVE for March 24"
+        summary: "On December 28 RIM announced that her cover live album CHOCOLATE LIVE would be released on March 24."
     tracks:
       - "music-live"
     eventTypes:
@@ -670,6 +925,9 @@ events:
       - entity: "rim"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2020/12/28/293/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
