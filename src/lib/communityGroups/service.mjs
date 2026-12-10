@@ -177,9 +177,25 @@ export function createCommunityGroupsService({ db, now = Date.now }) {
   }
   const getSubmission = async (actor, id) => privateRevision(await readRevision(actor, id), actor.admin);
 
+  async function limitWrite(actor, action, max) {
+    const time = now();
+    const windowStart = Math.floor(time / 60000) * 60000;
+    const key = action + ':' + actor.userId;
+    const result = await db.run(`INSERT INTO community_group_write_limits (bucket, window_start, count)
+      VALUES (?, ?, 1)
+      ON CONFLICT(bucket) DO UPDATE SET window_start=excluded.window_start,
+        count=CASE WHEN window_start=excluded.window_start THEN count+1 ELSE 1 END
+      WHERE window_start<>excluded.window_start OR count<?`, [key, windowStart, max]);
+    if (!result.changes) fault('rate_limited', 429, {retryAfterSeconds: Math.ceil((windowStart + 60000 - time) / 1000)});
+    await db.run(`DELETE FROM community_group_write_limits WHERE bucket IN (
+      SELECT bucket FROM community_group_write_limits WHERE window_start<? ORDER BY window_start LIMIT 20
+    )`, [windowStart - day]);
+  }
+
   async function save(actor, body) {
     const {action, id, version} = body;
     if (!['save', 'submit', 'withdraw'].includes(action)) fault('invalid_action');
+    await limitWrite(actor, 'submission', 30);
     const row = id ? await readRevision(actor, id) : null;
     if (row && row.author_user_id !== actor.userId) fault('forbidden', 403);
     if (row) requireVersion(row, version);
@@ -236,6 +252,7 @@ export function createCommunityGroupsService({ db, now = Date.now }) {
 
   async function decide(actor, id, body) {
     if (!actor.admin) fault('forbidden', 403);
+    await limitWrite(actor, 'decision', 30);
     const row = await readRevision(actor, id);
     requireVersion(row, body.version);
     const status = body.status;
@@ -309,10 +326,11 @@ export function createCommunityGroupsService({ db, now = Date.now }) {
   async function reviewDetail(actor, id) {
     const row = await readRevision(actor, id);
     if (!row.submitted_at) fault('not_found', 404);
-    const [versions, events, messages] = await Promise.all([
+    const [versions, events, messages, published] = await Promise.all([
       db.all('SELECT * FROM community_group_review_versions WHERE revision_id=? ORDER BY version DESC', [id]),
       db.all('SELECT note FROM community_group_review_events WHERE revision_id=? ORDER BY version', [id]),
       db.all('SELECT thread_id, actor_name, body FROM community_group_review_messages WHERE revision_id=? ORDER BY created_at, rowid', [id]),
+      row.submission_kind !== 'create' && row.group_id ? groupItem(row.group_id, false) : null,
     ]);
     const threads = new Map();
     for (const {thread_id, actor_name, body} of messages) {
@@ -320,7 +338,9 @@ export function createCommunityGroupsService({ db, now = Date.now }) {
       threads.get(thread_id).messages.push({actor_name, body});
     }
     return {
-      request: {id, status: row.status, kind: 'groups', title: JSON.parse(row.payload_json).name},
+      request: {id, status: row.status, kind: 'groups', title: JSON.parse(row.payload_json).name,
+        submissionKind: row.submission_kind, groupId: row.group_id},
+      currentGroup: published ? publicGroup(published) : null,
       editor: row.author_user_id === actor.userId ? {resourceId: id} : null,
       events: events.map(data => ({data})), threads: [...threads.values()],
       revisions: versions.map(({version, payload_json, created_at}) => {
@@ -337,6 +357,7 @@ export function createCommunityGroupsService({ db, now = Date.now }) {
     const message = bounded(body.body, 10000);
     const op = body.operationId ?? '';
     if (!message || !idPattern.test(op)) fault('invalid_message');
+    await limitWrite(actor, 'discussion', 20);
     const thread = body.threadId || op;
     if (body.threadId && !await db.first('SELECT 1 FROM community_group_review_messages WHERE revision_id=? AND thread_id=?', [id, thread])) fault('not_found', 404);
     await db.run(`INSERT INTO community_group_review_messages

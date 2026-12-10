@@ -94,10 +94,14 @@ export async function load(options = {}) {
     /** @type {ReturnType<typeof setTimeout>|null} */
     let timer = null;
 
-    const cleanup = () => {
+    const cleanup = (removeScript = true) => {
       if (timer) clearTimeout(timer);
       timer = null;
-      if (script && script.parentNode) script.parentNode.removeChild(script);
+      if (script) {
+        script.onload = null;
+        script.onerror = null;
+        if (removeScript && script.parentNode) script.parentNode.removeChild(script);
+      }
     };
 
     const fail = (reason, message, cause) => {
@@ -116,7 +120,7 @@ export async function load(options = {}) {
         return;
       }
       settled = true;
-      cleanup();
+      cleanup(false);
       inflightLoad = null;
       resolve(namespace);
     };
@@ -238,6 +242,9 @@ export async function mount(options = {}) {
 
   applyTheme();
   on('load', () => applyTheme());
+  on('move', notifyView);
+  on('drag', notifyView);
+  on('zoom', notifyView);
   on('moveend', notifyView);
   on('zoomend', notifyView);
   on('resize', notifyView);

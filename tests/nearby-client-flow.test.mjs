@@ -35,6 +35,13 @@ function fixture() {
       </div>
       <button type="button" data-nearest>Closest user</button>
       <button type="button" data-recenter>Recenter</button>
+      <div data-map-source>
+        <button data-map-source-toggle aria-expanded="false"><span data-map-source-label>Auto</span></button>
+        <div data-map-source-options hidden>
+          <button data-provider-option="auto" aria-pressed="true">Auto</button>
+          <button data-provider-option="google" aria-pressed="false">Google Maps</button>
+        </div>
+      </div>
       <label data-nearby-online-only><input type="checkbox" data-online-only><span>Online only</span></label>
       <span data-global-online><strong data-global-online-count>—</strong></span>
       <span data-scope-online><strong data-scope-online-count>—</strong></span>
@@ -90,8 +97,6 @@ function createPage({ list, deferGeolocation = false } = {}) {
   const geoCalls = [];
   const dom = new JSDOM(fixture(), { url: 'https://kamitsubaki.wiki/en/nearby/', runScripts: 'outside-only', pretendToBeVisual: true });
   const window = dom.window;
-  window.AbortController = AbortController;
-  window.AbortSignal = AbortSignal;
   window.Headers = Headers;
   window.Request = Request;
   window.Response = Response;
@@ -314,4 +319,24 @@ test('without a map key the map degrades to a visible fallback while the page st
   } finally {
     dom.window.close();
   }
+});
+
+test('map source menu persists a manual choice and leaves the list usable when its key is absent', async () => {
+ const {dom,window}=createPage();
+ try {
+  await tick();
+  const root=window.document;
+  const toggle=root.querySelector('[data-map-source-toggle]');
+  toggle.click();
+  assert.equal(toggle.getAttribute('aria-expanded'),'true');
+  const google=root.querySelector('[data-provider-option="google"]');
+  google.click();
+  await tick();
+  assert.equal(toggle.getAttribute('aria-expanded'),'false');
+  assert.equal(google.getAttribute('aria-pressed'),'true');
+  assert.equal(window.localStorage.getItem('kamitsubaki.nearby.map-provider'),'google');
+  assert.match(root.querySelector('[data-map-unavailable-note]').textContent,/Google Maps/);
+  assert.ok(root.querySelector('[data-radius="1000"]'));
+  assert.equal(root.querySelectorAll('script[data-nearby-map-sdk]').length,0);
+ } finally {dom.window.close();}
 });

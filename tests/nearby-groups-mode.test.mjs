@@ -97,7 +97,7 @@ test('official hybrid venues and multilingual overseas locations resolve to the 
     ['Deutschland', 'DE'], ['Melbourne, Australia', 'AU'], ['Toronto, Canada', 'CA'],
   ];
   for (const [location, country, code = ''] of examples) assert.deepEqual(locateOfficial(index, location), {country, code}, location);
-  assert.equal(locateOfficial(index, '서울（YouTube配信）'), null);
+  assert.deepEqual(locateOfficial(index, '서울（YouTube配信）'), {country:'KR',code:'KR-11'});
   assert.equal(locateOfficial(index, 'São Paulo'), null);
   assert.equal(locateOfficial(index, 'Seoul / Tokyo'), null);
 });
@@ -345,7 +345,7 @@ test('manual community events use the administrative index, built-in cities and 
       assert.deepEqual([...query('[data-group-event-list]').querySelectorAll('.activity-card')].map(card => card.dataset.activityId), expected);
     }
     const lookups = seen.filter(url => url.pathname === '/api/community-activities/locations');
-    assert.deepEqual(lookups.map(url => [url.searchParams.get('country'), url.searchParams.get('q')]), [['CN', '佛山'], ['CN', '未收录城市']]);
+    assert.deepEqual(lookups.map(url => [url.searchParams.get('country'), url.searchParams.get('q')]), [['CN', '上海'], ['CN', '佛山'], ['CN', '未收录城市']]);
   } finally {
     await close();
   }
@@ -805,5 +805,24 @@ test('legacy Hong Kong, Macao and Taiwan deep links still resolve on the China m
     } finally {
       await close();
     }
+  }
+});
+
+test('Latin venue substrings and optional stream labels preserve the physical region', () => {
+  const index=buildRegionIndex();
+  assert.deepEqual(locateOfficial(index,'Tokyo Premiere (生配信あり)'),{country:'JP',code:'JP-13'});
+  assert.deepEqual(locateOfficial(index,'東京 Lumiere Sagamihara (生配信あり)'),{country:'JP',code:'JP-13'});
+  assert.deepEqual(locateOfficial(index,'Mie'),{country:'JP',code:'JP-24'});
+});
+
+test('merged days include timed endAt and expire in the event timezone', () => {
+  const item=officialOccurrence('overnight','',{
+    schedule:{kind:'timed',startAt:'2026-12-09T14:00:00Z',endAt:'2026-12-09T17:00:00Z',timeZone:'Asia/Tokyo'},
+  });
+  const entries=[{item,country:'JP',code:'JP-13'}];
+  for(const [now,status] of [['2026-12-10T14:59:00Z','ongoing'],['2026-12-10T15:01:00Z','ended']]){
+    const result=mergeOfficialMultiDayEvents(entries,new Date(now))[0].item;
+    assert.equal(result.schedule.endDate,'2026-12-10');
+    assert.equal(result.status,status);
   }
 });

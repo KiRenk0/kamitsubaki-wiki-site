@@ -18,15 +18,15 @@ function json(body, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(body), { status, headers: { ...JSON_HEADERS, ...extraHeaders } });
 }
 
-function errorResponse(error) {
+function errorResponse(error, cors) {
   if (error instanceof NearbyError) {
     const body = { error: { code: error.code }, ...(error.extra || {}) };
     const headers = error.status === 429 && error.extra?.retryAfterSeconds
       ? { 'retry-after': String(error.extra.retryAfterSeconds) }
       : {};
-    return json(body, error.status, headers);
+    return json(body, error.status, { ...cors, ...headers });
   }
-  return json({ error: { code: 'internal_error' } }, 500);
+  return json({ error: { code: 'internal_error' } }, 500, cors);
 }
 
 export async function readJson(request, maxBodyBytes = MAX_BODY_BYTES) {
@@ -164,6 +164,7 @@ export function createNearbyHttpHandler({ db, env = {}, now = () => Date.now(), 
     if (allowedOrigin.length && request.headers.get('origin') && !allowedOrigin.includes(request.headers.get('origin'))) {
       return json({ error: { code: 'origin_not_allowed' } }, 403, cors);
     }
+    if (!db) return json({ error: { code: 'not_configured' } }, 503, cors);
 
     try {
       const viewer = await service.authenticate(request);
@@ -214,7 +215,7 @@ export function createNearbyHttpHandler({ db, env = {}, now = () => Date.now(), 
       return json({ error: { code: 'not_found' } }, 404, cors);
     } catch (error) {
       if (!(error instanceof NearbyError)) console.error(`nearby_api_error:${error?.name || 'Error'}`);
-      return errorResponse(error);
+      return errorResponse(error, cors);
     }
   };
 }

@@ -1,3 +1,4 @@
+import mapRegionNames from '../data/community-group-map-names.json' with {type:'json'};
 import { communityGroupRegionNames, communityGroupsCopy } from '../lib/communityGroupsCopy.mjs';
 import { communityGroupsApi } from '../lib/communityGroups/client.mjs';
 import { nearbyCopy } from '../lib/nearbyCopy.mjs';
@@ -26,7 +27,7 @@ const startsAt = item => item.schedule?.startDate || item.schedule?.startAt || '
 const isCancelled = item => item.eventStatus === 'cancelled' || item.status === 'cancelled';
 const isLiveEvent = item => !isCancelled(item) && item.status !== 'ended';
 const isOfflineEvent = item => ['offline', 'hybrid'].includes(item.mode);
-const onlineLocation = /\b(?:youtube|bilibili|radiko|z-an|zaiko|singular\s*live|fanicon|online)\b|オンライン|配信|生放送|テレビ放送|ラジオ放送|メンバーシップ限定|ファンクラブ限定/i;
+const onlineLocation = /^(?:テレビ|ラジオ)[^\s()]*$|\b(?:youtube|bilibili|radiko|z-an|zaiko|singular\s*live|fanicon|online)\b|オンライン|配信|生放送|テレビ放送|ラジオ放送|メンバーシップ限定|ファンクラブ限定/i;
 const chainWideLocation = /全店舗|全国各地|全国の店舗|全国门店|全國門店/u;
 const overseasLocations = {
   KR: /韩国|韓國|韓国|한국|\bkorea\b/iu,
@@ -93,9 +94,19 @@ export function regionNames(region) {
 function subdivisionMatches(index, location, country) {
   const haystack = foldName(location);
   const hits = new Set();
+  const words = String(location ?? '').normalize('NFKC').toLowerCase().match(/\b[a-z]+(?:['’.-][a-z]+)*\b/g) || [];
+  const latinSpans = new Set();
+  for (let start = 0; start < words.length; start++) {
+    let joined = '';
+    for (const word of words.slice(start, start + 8)) {
+      joined += word;
+      latinSpans.add(joined);
+    }
+  }
   if (haystack.length < 2) return hits;
   for (const [name, codes] of index) {
-    if (name.length < 2 || !haystack.includes(name)) continue;
+    const latin = /^[a-z][a-z'’.\-]*$/.test(name);
+    if (name.length < 2 || !(latin ? latinSpans.has(name) : haystack.includes(name))) continue;
     for (const code of codes) {
       if (!country || country === (territoryCountry(code) || code.slice(0, 2))) hits.add(code);
     }
@@ -119,7 +130,8 @@ function locationParts(location) {
       start = i + 1;
     }
   }
-  return [...parts, text.slice(start)].map(part => part.trim()).filter(part => part && !onlineLocation.test(part));
+  return [...parts, text.slice(start)].map(part => part.replace(/\([^()]*\)/g, note => onlineLocation.test(note) ? '' : note).trim())
+    .filter(part => part && !onlineLocation.test(part));
 }
 /** Resolve the physical part of an official event location to one division. */
 export function locateOfficial(index, location) {
@@ -142,6 +154,21 @@ export function locateOfficial(index, location) {
   return {country: [...countries][0], code: [...codes][0] || ''};
 }
 
+function dateInZone(date, timeZone) {
+  const calendarDate = (zone) => {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone:zone, year:'numeric', month:'2-digit', day:'2-digit',
+    }).formatToParts(date);
+    const values = Object.fromEntries(parts.map(({type,value}) => [type,value]));
+    return [values.year, values.month, values.day].join('-');
+  };
+  try {
+    return calendarDate(timeZone);
+  } catch {
+    return calendarDate(DEFAULT_OFFICIAL_TIME_ZONE);
+  }
+}
+
 function officialScheduleDays(schedule) {
   const timeZone = schedule?.timeZone || DEFAULT_OFFICIAL_TIME_ZONE;
   if (schedule?.kind === 'allDay') {
@@ -151,19 +178,16 @@ function officialScheduleDays(schedule) {
     if (isDay(firstDay) && isDay(lastDay) && firstDay <= lastDay) return {firstDay, lastDay, timeZone};
   }
   if (schedule?.kind === 'timed') {
-    try {
-      const format = new Intl.DateTimeFormat('en-CA', {timeZone, year: 'numeric', month: '2-digit', day: '2-digit'});
-      const day = format.format(new Date(schedule.startAt));
-      return {firstDay: day, lastDay: day, timeZone};
-    } catch {
-      return null;
-    }
+    const start = new Date(schedule.startAt);
+    const end = schedule.endAt ? new Date(schedule.endAt) : start;
+    if (!Number.isFinite(start.valueOf())) return null;
+    return {firstDay:dateInZone(start,timeZone), lastDay:dateInZone(end >= start ? end : start,timeZone), timeZone};
   }
   return null;
 }
 
 /** Combine official occurrences of the same event across nearby calendar days. */
-export function mergeOfficialMultiDayEvents(entries, today) {
+export function mergeOfficialMultiDayEvents(entries, now = new Date()) {
   const groups = new Map();
   const result = [];
   for (const entry of entries) {
@@ -173,7 +197,7 @@ export function mergeOfficialMultiDayEvents(entries, today) {
       result.push(entry);
       continue;
     }
-    const key = [foldName(item.title), foldName(item.location), country, code].join('\0');
+    const key = [foldName(item.title), foldName(item.location), country, code, days.timeZone].join('\0');
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push({entry, ...days});
   }
@@ -182,17 +206,16 @@ export function mergeOfficialMultiDayEvents(entries, today) {
     for (let start = 0; start < group.length;) {
       const {entry, firstDay, timeZone} = group[start];
       let lastDay = group[start].lastDay;
-      let ongoing = entry.item.status === 'ongoing';
+      const today = typeof now === 'string' ? now : dateInZone(now, timeZone);
       let end = start + 1;
       while (end < group.length && group[end].firstDay <= addDays(lastDay, OFFICIAL_EVENT_GAP_DAYS)) {
         const occurrence = group[end++];
         if (occurrence.lastDay > lastDay) lastDay = occurrence.lastDay;
-        ongoing ||= occurrence.entry.item.status === 'ongoing';
       }
       if (firstDay < lastDay) {
         result.push({...entry, item: {...entry.item,
           schedule: {kind: 'allDay', timeZone, startDate: firstDay, endDate: lastDay},
-          status: ongoing || (today >= firstDay && today <= lastDay) ? 'ongoing' : 'upcoming',
+          status: today > lastDay ? 'ended' : today >= firstDay ? 'ongoing' : 'upcoming',
         }});
       } else {
         for (let i = start; i < end; i++) result.push(group[i].entry);
@@ -224,14 +247,26 @@ export function readGroupsLocation(params) {
     q: (params.get('q') || '').slice(0, 140), platform: GROUP_PLATFORMS.includes(params.get('platform')) ? params.get('platform') : ''};
 }
 
-function request(api, path, params, signal) {
+async function request(api, path, params, signal) {
   const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value !== '' && value != null));
-  return fetch(api + path + (query.size ? '?' + query : ''), {
-    credentials: 'omit', headers: {Accept: 'application/json'}, signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
-  }).then(response => {
-    if (!response.ok) throw Error('groups_unavailable');
-    return response.json();
-  });
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  if (signal?.aborted) cancel();
+  signal?.addEventListener('abort', cancel, {once:true});
+  const timeout = setTimeout(cancel, 12000);
+  try {
+    const response = await fetch(api + path + (query.size ? '?' + query : ''), {
+      credentials: 'include', headers: {Accept: 'application/json'}, signal: controller.signal,
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data) {
+      throw Object.assign(Error(data?.error?.code || 'groups_unavailable'), {status:response.status, data});
+    }
+    return data;
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener('abort', cancel);
+  }
 }
 function loadMap(country) {
   if (!mapData.has(country)) {
@@ -325,10 +360,10 @@ export function initNearbyGroupsMode(root) {
   const cityLookups = new Map();
   const subdivisionCatalogs = new Map();
   let eventCounts = new Map();
-  let officialEventsPromise = null, regionIndexPromise = null;
+  let officialEventsPromise = null;
   const eventWindow = () => {
-    const today = new Intl.DateTimeFormat('en-CA', {year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
-    return {from: today, to: addDays(today, EVENT_WINDOW_DAYS)};
+    const today = dateInZone(new Date(), DEFAULT_OFFICIAL_TIME_ZONE);
+    return {from: addDays(today, -1), to: addDays(today, EVENT_WINDOW_DAYS)};
   };
 
   function writeUrl() {
@@ -860,31 +895,40 @@ export function initNearbyGroupsMode(root) {
       if (!controller.signal.aborted) more.disabled = false;
     }
   }
-  const regionIndex = () => {
-    regionIndexPromise ||= Promise.allSettled(vectorCountries.map(loadMap)).then(results => {
-      const index = new Map();
-      for (const result of results) {
-        if (result.status !== 'fulfilled') continue;
-        for (const region of result.value.regions) {
-          for (const name of regionNames(region)) {
-            const key = foldName(name);
-            if (key.length < 2) continue;
-            if (!index.has(key)) index.set(key, new Set());
-            index.get(key).add(region.code);
-          }
-        }
-      }
-      return index;
-    }).catch(() => new Map());
-    return regionIndexPromise;
-  };
+  const regionIndex = new Map();
+  for (const region of mapRegionNames) {
+    for (const name of regionNames(region)) {
+      const key = foldName(name);
+      if (key.length < 2) continue;
+      if (!regionIndex.has(key)) regionIndex.set(key, new Set());
+      regionIndex.get(key).add(region.code);
+    }
+  }
+  const cityQueue = [];
+  let activeCityLookups = 0;
+  function drainCityQueue() {
+    while (activeCityLookups < 4 && cityQueue.length) {
+      const {task, resolve, reject} = cityQueue.shift();
+      activeCityLookups++;
+      void Promise.resolve().then(task).then(resolve, reject).finally(() => {
+        activeCityLookups--;
+        drainCityQueue();
+      });
+    }
+  }
+  function queueCityLookup(task) {
+    return new Promise((resolve,reject) => {
+      cityQueue.push({task, resolve, reject});
+      drainCityQueue();
+    });
+  }
   const lookupCity = (country, city) => {
     const name = foldName(city);
     const key = country + ':' + name;
     const builtIn = citySubdivisions.get(country + ':' + name.replace(/市$/u, ''));
     if (builtIn) return builtIn;
     if (!cityLookups.has(key)) {
-      cityLookups.set(key, locationCatalog(country, AbortSignal.timeout(12000), city).then(data => {
+      cityLookups.set(key, queueCityLookup(() => locationCatalog(country, AbortSignal.timeout(12000), city)).then(data => {
         const codes = new Set();
         for (const row of data.cities || []) {
           if (row.country && row.country !== country) continue;
@@ -894,20 +938,24 @@ export function initNearbyGroupsMode(root) {
           if (code) codes.add(code);
         }
         return codes.size === 1 ? [...codes][0] : '';
-      }).catch(() => ''));
+      }).catch(() => { cityLookups.delete(key); return ''; }));
     }
     return cityLookups.get(key);
   };
   async function communityEvent(item, country) {
     let code = groupSubdivisionCode(country, item.subdivisionCode);
     if (!code && !chinaTerritories.includes(country)) {
-      const index = await regionIndex();
-      for (const field of [item.subdivision, item.city, item.venue, item.title]) {
-        code = subdivisionMatch(index, field, country);
-        if (code) break;
-      }
       const city = item.city?.trim();
-      if (!code && city) code = await lookupCity(country, city);
+      if (city) code = await lookupCity(country, city);
+      if (!code && city && regionIndex.has(foldName(city))) {
+        code = subdivisionMatch(regionIndex, city, country);
+      }
+      if (!code) {
+        for (const field of [item.subdivision, item.venue, item.title]) {
+          code = subdivisionMatch(regionIndex, field, country);
+          if (code) break;
+        }
+      }
     }
     return {item, country, code};
   }
@@ -924,17 +972,16 @@ export function initNearbyGroupsMode(root) {
   };
   const loadOfficialEvents = () => {
     officialEventsPromise ||= (async () => {
-      const index = await regionIndex();
       const {from, to} = eventWindow();
       const data = await getActivities(apiBase, {source: 'official', from, to, locale});
       const entries = [];
       for (const item of data.items || []) {
         if (isCancelled(item) || (item.mode && !isOfflineEvent(item))) continue;
-        const place = locateOfficial(index, item.location);
+        const place = locateOfficial(regionIndex, item.location);
         if (place) entries.push({item, country: place.country, code: place.code});
       }
       // Today's opening hours may be over even while the exhibition itself continues.
-      return mergeOfficialMultiDayEvents(entries, from).filter(({item}) => isLiveEvent(item));
+      return mergeOfficialMultiDayEvents(entries).filter(({item}) => isLiveEvent(item));
     })().catch(error => { officialEventsPromise = null; throw error; });
     return officialEventsPromise;
   };
@@ -976,7 +1023,13 @@ export function initNearbyGroupsMode(root) {
       const list = [...knownEvents.values()]
         .filter(entry => filterCountries.includes(entry.country) && (!subdivision || entry.code === subdivision))
         .sort((a, b) => startsAt(a.item).localeCompare(startsAt(b.item)));
-      eventsStatus.textContent = list.length ? '' : c.noEvents;
+      const partial = responses.some(response => response.status === 'rejected');
+      eventsStatus.textContent = partial ? c.eventsPartial : list.length ? '' : c.noEvents;
+      if (partial) {
+        const retry = groupButton(c.retry);
+        retry.onclick = () => { eventsKey = null; void loadEvents(); };
+        eventsStatus.append(' ', retry);
+      }
       const options = {locale, copy: activityCopy(locale), base: apiBase, placement: 'map', compact: true};
       const visibleCount = 8;
       activities.replaceChildren(...list.slice(0, visibleCount).map(({item}) => activityCard(item, options)));
@@ -1021,7 +1074,7 @@ export function initNearbyGroupsMode(root) {
     submit.disabled = true;
     try {
       const response = await fetch(groupsApi + '/' + encodeURIComponent(report.group.id) + '/reports', {
-        method: 'POST', credentials: 'omit', headers: {'content-type': 'application/json'},
+        method: 'POST', credentials: 'include', headers: {'content-type': 'application/json'},
         body: JSON.stringify({reason: reportForm.elements.reason.value}), signal: AbortSignal.timeout(12000),
       });
       if (report !== activeReport) return;

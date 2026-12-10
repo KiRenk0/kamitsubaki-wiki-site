@@ -6,10 +6,16 @@ export function initVisualRoamPortals(){
  for(const portal of portals){
   portal.setAttribute('data-roam-ready','');
   for(const img of portal.querySelectorAll('img[data-roam-fallback]')){
-   if(img.complete&&img.naturalWidth===0&&!img.dataset.roamFallbackApplied){
+   const fallback=()=>{
+    if(img.dataset.roamFallbackApplied){
+     img.dataset.roamBroken='true';
+     return;
+    }
     img.dataset.roamFallbackApplied='true';
     img.src=img.dataset.roamFallback;
-   }
+   };
+   img.addEventListener('error',fallback);
+   if(img.complete&&img.naturalWidth===0)fallback();
   }
   observer.observe(portal);
  }

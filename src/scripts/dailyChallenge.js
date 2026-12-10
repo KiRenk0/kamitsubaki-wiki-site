@@ -2,8 +2,9 @@ import {
   BACKUP_LIMIT, CHALLENGE_VERSION, GUESS_LIMIT, STORAGE_KEY, challengeReport, challengeStats,
   compareGuess, formatChallengeShare, jstDate, loadChallengeState, mergeChallengeStates,
   parseChallengeState, restoreRound, roundResult, saveChallengeRound, saveChallengeState, searchChallenge, selectChallenge,
+  syncChallengeStates,
 } from '../lib/dailyChallenge.mjs';
-import { drawChallengeReport } from '../lib/dailyChallengePoster.mjs';
+import { drawChallengeReport, drawChallengeReportForExport } from '../lib/dailyChallengePoster.mjs';
 
 const symbols = { match: '■', partial: '◐', miss: '□', unknown: '–', up: '↑', down: '↓' };
 const gameModes = ['chain', 'dle'];
@@ -151,6 +152,7 @@ function mount(root) {
   let round;
   let seed;
   let shareText = '';
+  let reportArtwork;
   let loaded = false;
 
   const game = () => view.mode === 'chain' ? 'chain' : view.pool;
@@ -315,6 +317,7 @@ function mount(root) {
     container.hidden = status === 'playing';
     shareStatus.textContent = '';
     $('[data-share-text]').hidden = true;
+    reportArtwork = undefined;
     if (container.hidden) return;
     const active = game();
     const report = challengeReport({
@@ -329,7 +332,8 @@ function mount(root) {
     if (view.practice) url.searchParams.set('practice', '1');
     shareText = formatChallengeShare(report, labels, url.href);
     try {
-      drawChallengeReport(canvas, report, labels, url.href);
+      drawChallengeReport(canvas, report, labels, url.href, locale);
+      reportArtwork = [report, labels, url.href, locale];
       canvas.hidden = false;
       canvas.setAttribute('aria-label', shareText);
       $('[data-download]').disabled = false;
@@ -432,10 +436,10 @@ function mount(root) {
     if (loaded) openRound();
   });
   window.addEventListener('storage', (event) => {
-    if (!loaded || event.key !== STORAGE_KEY) return;
+    if (!loaded || event.key !== STORAGE_KEY || event.storageArea !== storage()) return;
     const incoming = parseChallengeState(event.newValue);
     if (!incoming) return;
-    state = mergeChallengeStates(incoming, state);
+    state = syncChallengeStates(incoming, state);
     openRound();
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDate(); });
@@ -463,7 +467,7 @@ function mount(root) {
           if (restored.moves.length !== saved.moves.length || restored.key !== saved.key) delete today[active];
         }
       }
-      state = mergeChallengeStates(mergeChallengeStates(loadChallengeState(storage).state, state), backup);
+      state = mergeChallengeStates(syncChallengeStates(loadChallengeState(storage).state, state), backup);
       persist();
       openRound();
       status.textContent = copy.imported;
@@ -487,9 +491,14 @@ function mount(root) {
     }
   });
   $('[data-download]').addEventListener('click', async () => {
+    if (!reportArtwork) return;
     const filename = `observation-${view.practice ? 'practice' : date}-${game()}.png`;
     try {
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const artwork = document.createElement('canvas');
+      artwork.width = canvas.width;
+      artwork.height = canvas.height;
+      await drawChallengeReportForExport(artwork, ...reportArtwork);
+      const blob = await new Promise((resolve) => artwork.toBlob(resolve, 'image/png'));
       if (!blob) throw new Error('Empty PNG');
       download(blob, filename);
     } catch {

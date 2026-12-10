@@ -4,6 +4,7 @@ import {
   STORAGE_KEY, challengeReport, challengeStats, compareGuess, dailySeed, emptyChallengeState,
   formatChallengeShare, jstDate, loadChallengeState, mergeChallengeStates, parseChallengeState,
   restoreRound, roundResult, saveChallengeRound, saveChallengeState, searchChallenge, selectChallenge, shortestPath, shortestPaths,
+  syncChallengeStates,
 } from '../src/lib/dailyChallenge.mjs';
 import { buildChallengeIndex, CHALLENGE_INDEX_MAX_BYTES, serializeChallengeIndex } from '../src/lib/dailyChallengeCatalog.mjs';
 import { dailyChallengeCopy } from '../src/lib/dailyChallengeCopy.mjs';
@@ -191,7 +192,13 @@ test('saving from a stale Daily tab keeps another tab’s progress and allows un
   assert.equal(save(first, 'chain', chain).saved, true);
   const combined = save(second, 'songs', songs).state;
   assert.deepEqual(loadChallengeState(storage).state.days[date], { chain, songs });
-  const undone = { ...chain, moves: [] };
+  const undone = { ...chain, moves: [], hint: true };
   save(combined, 'chain', undone);
-  assert.deepEqual(loadChallengeState(storage).state.days[date], { chain: undone, songs });
+  const incoming = loadChallengeState(storage).state;
+  assert.deepEqual(incoming.days[date], { chain: undone, songs });
+  assert.deepEqual(syncChallengeStates(incoming, combined).days[date], { chain: undone, songs });
+  const hinted = { ...chain, hint: true };
+  const onlyHint = { ...combined, days: { [date]: { chain: hinted } } };
+  assert.deepEqual(syncChallengeStates(onlyHint, combined).days[date], { chain: hinted, songs });
+  assert.deepEqual(save(combined, 'songs', songs).state.days[date], { chain: undone, songs });
 });

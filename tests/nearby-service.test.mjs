@@ -57,10 +57,9 @@ function bodyAt(point, source = 'device', accuracyM = 80) {
 
 async function share(service, userId, point, options = {}) {
   await service.saveConsent(ctx(userId), { granted: true, consentVersion: 'v1' });
-  return service.updateShare(ctx(userId), {
-    ...bodyAt(point, options.source, options.accuracyM),
-    profile: { displayName: options.name || userId, avatarUrl: options.avatarUrl || null },
-  });
+  const context=ctx(userId);
+  Object.assign(context.viewer,{displayName:options.name||userId,avatarUrl:options.avatarUrl||null});
+  return service.updateShare(context,bodyAt(point,options.source,options.accuracyM));
 }
 
 async function heartbeat(service, userId, sessionId) {
@@ -253,21 +252,17 @@ test('raw coordinates are rejected at the service boundary', async () => {
   );
 });
 
-test('profile and avatar validation stays bounded', async () => {
-  const { service } = await harness();
-  await service.saveConsent(ctx('a'), { granted: true, consentVersion: 'v1' });
-  await assert.rejects(
-    service.updateShare(ctx('a'), {
-      cell: encodeGeohash(BASE.lat, BASE.lng, 7), accuracyM: 10, source: 'device', consentVersion: 'v1',
-      profile: { avatarUrl: 'javascript:alert(1)' },
-    }),
-    (error) => error.code === 'invalid_avatar',
-  );
-  const saved = await service.updateShare(ctx('a'), {
-    cell: encodeGeohash(BASE.lat, BASE.lng, 7), accuracyM: 10, source: 'device', consentVersion: 'v1',
-    profile: { displayName: 'x'.repeat(100) },
+test('share snapshots use only the verified viewer profile and sanitize optional avatars', async () => {
+  const {service}=await harness();
+  const context=ctx('a');
+  Object.assign(context.viewer,{displayName:'x'.repeat(100),avatarUrl:'//untrusted.example/avatar.png'});
+  await service.saveConsent(context,{granted:true,consentVersion:'v1'});
+  const saved=await service.updateShare(context,{
+    ...bodyAt(BASE),
+    profile:{displayName:'Another viewer',avatarUrl:'https://other.example/avatar.png'},
   });
-  assert.equal(saved.share.profile.displayName.length, 40);
+  assert.equal(saved.share.profile.displayName,'x'.repeat(40));
+  assert.equal(saved.share.profile.avatarUrl,null);
 });
 
 test('query and share endpoints are rate limited', async () => {

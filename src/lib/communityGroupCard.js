@@ -1,3 +1,4 @@
+import {safeDisplayName} from './communityLocationFormat.mjs';
 import { siQq, siDiscord, siLine, siTelegram } from 'simple-icons';
 import { groupPlatformLabel, validateGroupCredentials, safeGroupHttps } from './communityGroupsSchema.mjs';
 import { communityGroupsCopy, groupText, groupUsesOriginal } from './communityGroupsCopy.mjs';
@@ -55,7 +56,7 @@ export function communityGroupCard(group, {locale, onReport} = {}) {
     tags.append(groupElement('span', label, 'nearby-group-chip'));
   }
   if (['name', 'summary', 'joinPrompt'].some(field => groupUsesOriginal(field, group, locale)) && group.sourceLocale) {
-    const language = new Intl.DisplayNames([locale], {type: 'language'}).of(group.sourceLocale);
+    const language = safeDisplayName(group.sourceLocale, locale, 'language');
     tags.append(groupElement('span', c.original + ' · ' + language, 'nearby-group-chip'));
   }
   card.append(tags);

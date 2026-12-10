@@ -27,7 +27,7 @@ export const NEARBY_DEFAULTS = Object.freeze({
   defaultRadius: DEFAULT_RADIUS,
   maxResults: 50,
   candidateLimit: 500,
-  nearestPageSize: 500,
+  nearestSearchMeters: 40000,
   shareMinIntervalMs: 20_000,
   ...DEFAULT_PRESENCE_TIMING,
   sessionRetentionMs: PRESENCE_RETENTION_SECONDS * 1000,
@@ -41,6 +41,8 @@ export const NEARBY_DEFAULTS = Object.freeze({
     summary: { windowMs: 60_000, max: 30 },
     share: { windowMs: 60_000, max: 12 },
     consent: { windowMs: 60_000, max: 6 },
+    revokeConsent: { windowMs: 60_000, max: 12 },
+    deleteShare: { windowMs: 60_000, max: 12 },
     heartbeat: { windowMs: 60_000, max: 30 },
     presenceEnd: { windowMs: 60_000, max: 10 },
   }),
@@ -257,7 +259,7 @@ export function createNearbyService({ db, auth = null, now = () => Date.now(), c
   }
 
   /** Candidate rows for a radius around an owned share row. */
-  async function nearbyCandidates(selfRow, radius) {
+  async function nearbyCandidates(selfRow, radius, {nearestAt, onlineOnly = false} = {}) {
     const center = decodeGeohashCenter(selfRow.cell);
     const prefixes = candidatePrefixes(center.lat, center.lng, radius);
     const prefixLength = prefixes[0].length;
@@ -284,15 +286,28 @@ export function createNearbyService({ db, auth = null, now = () => Date.now(), c
       longitudeParams = [longitudeMin, longitudeMax];
     }
     const placeholders = prefixes.map(() => '?').join(',');
+    const rankNearest = nearestAt !== undefined;
+    const presenceSql = `EXISTS (SELECT 1 FROM nearby_presence
+      WHERE nearby_presence.user_id = nearby_shares.user_id AND ended_at IS NULL AND last_seen_at > ?)`;
+    const activeSince = nearestAt - settings.presenceTimeoutSeconds * 1000;
+    const order = rankNearest
+      ? 'ABS(center_lat - ?) + MIN(ABS(center_lng - ?), 360 - ABS(center_lng - ?)) * ?, user_id'
+      : 'updated_at DESC';
     const rows = await db.all(
-      `SELECT * FROM nearby_shares
+      `SELECT * ${rankNearest ? `, ${presenceSql} AS is_online` : ''} FROM nearby_shares
        WHERE ${prefixColumn} IN (${placeholders})
          AND user_id <> ?
          AND center_lat BETWEEN ? AND ?
          AND ${longitudeCondition}
-       ORDER BY updated_at DESC
+         ${rankNearest && onlineOnly ? `AND ${presenceSql}` : ''}
+       ORDER BY ${order}
        LIMIT ?`,
-      [...prefixes, selfRow.user_id, latitudeMin, latitudeMax, ...longitudeParams, settings.candidateLimit],
+      [
+        ...(rankNearest ? [activeSince] : []), ...prefixes, selfRow.user_id, latitudeMin, latitudeMax,
+        ...longitudeParams, ...(rankNearest && onlineOnly ? [activeSince] : []),
+        ...(rankNearest ? [center.lat, center.lng, center.lng, Math.cos(center.lat * Math.PI / 180)] : []),
+        settings.candidateLimit,
+      ],
     );
     return { rows, center, truncated: rows.length >= settings.candidateLimit };
   }
@@ -339,6 +354,7 @@ export function createNearbyService({ db, auth = null, now = () => Date.now(), c
         if (!saved) throw new NearbyError('consent_required', 409);
         return { consent: consentShape(saved), serverTime: iso(at) };
       } else {
+        await consumeRateLimit(ctx, 'revokeConsent');
         await db.batch([
           [SAVE_CONSENT, [userId, consent.consentVersion, 0, at]],
           [DELETE_SHARE, [userId]],
@@ -355,14 +371,13 @@ export function createNearbyService({ db, auth = null, now = () => Date.now(), c
       if (Number(consentRow?.granted) !== 1 || consentRow.version !== CONSENT_VERSION) {
         throw new NearbyError('consent_required', 409);
       }
-      const parsed = validateShareRequest(body);
+      const shareBody = body && typeof body === 'object' && !Array.isArray(body) ? {...body} : body;
+      if (shareBody && typeof shareBody === 'object' && !Array.isArray(shareBody)) delete shareBody.profile;
+      const parsed = validateShareRequest(shareBody);
       const at = now();
       const center = decodeGeohashCenter(parsed.cell);
-      const displayName =
-        parsed.displayName ||
-        sanitizeDisplayName(ctx.viewer?.displayName) ||
-        fallbackDisplayName(userId);
-      const avatarUrl = parsed.avatarUrl ?? safeAvatar(ctx.viewer?.avatarUrl);
+      const displayName = sanitizeDisplayName(ctx.viewer?.displayName) || fallbackDisplayName(userId);
+      const avatarUrl = safeAvatar(ctx.viewer?.avatarUrl);
       // A grant's timestamp distinguishes a new grant from a withdrawn one at the same policy version.
       const saved = await db.first(
         `INSERT INTO nearby_shares
@@ -424,6 +439,7 @@ export function createNearbyService({ db, auth = null, now = () => Date.now(), c
     async deleteShare(ctx, { revokeConsent = false } = {}) {
       const userId = assertUser(ctx);
       requireDb(db);
+      await consumeRateLimit(ctx, revokeConsent ? 'revokeConsent' : 'deleteShare');
       const at = now();
       if (revokeConsent) {
         await db.batch([
@@ -517,23 +533,11 @@ export function createNearbyService({ db, auth = null, now = () => Date.now(), c
           serverTime: iso(at),
         };
       }
-      const selfCenter = decodeGeohashCenter(selfRow.cell);
-      // Scan every shared user server-side in bounded pages. Only the single
-      // nearest result is returned to the browser.
-      const rows = [];
-      for (let offset = 0; ; offset += settings.nearestPageSize) {
-        const page = await db.all(
-          `SELECT * FROM nearby_shares WHERE user_id <> ? ORDER BY user_id LIMIT ? OFFSET ?`,
-          [userId, settings.nearestPageSize, offset],
-        );
-        rows.push(...page);
-        if (page.length < settings.nearestPageSize) break;
-      }
-      const online = await onlineUserIds(at);
+      const { rows, center: selfCenter } = await nearbyCandidates(selfRow, settings.nearestSearchMeters, {nearestAt: at, onlineOnly});
       const candidates = [];
       for (const row of rows) {
-        const item = itemFrom(row, { selfCenter, online: online.has(row.user_id) });
-        if (onlineOnly && !item.online) continue;
+        const item = itemFrom(row, { selfCenter, online: Boolean(row.is_online) });
+        if (item.distanceM > settings.nearestSearchMeters) continue;
         candidates.push(item);
       }
       candidates.sort((left, right) => left.distanceM - right.distanceM || left.displayName.localeCompare(right.displayName));
@@ -582,7 +586,7 @@ export function createNearbyService({ db, auth = null, now = () => Date.now(), c
       await consumeRateLimit(ctx, 'heartbeat');
       const sessionId = validateSessionId(body?.sessionId);
       const at = now();
-      const existing = await db.first('SELECT user_id FROM nearby_presence WHERE session_id = ?', [sessionId]);
+      const existing = await db.first('SELECT user_id,last_seen_at FROM nearby_presence WHERE session_id = ?', [sessionId]);
       if (existing && existing.user_id !== userId) throw new NearbyError('invalid_session', 403);
       const active = await db.all(
         'SELECT session_id FROM nearby_presence WHERE user_id = ? AND ended_at IS NULL AND last_seen_at > ? ORDER BY last_seen_at ASC',
@@ -592,13 +596,19 @@ export function createNearbyService({ db, auth = null, now = () => Date.now(), c
         const oldest = active[0];
         if (oldest) await db.run('UPDATE nearby_presence SET ended_at = ? WHERE session_id = ?', [at, oldest.session_id]);
       }
-      await db.run(
+      const updated = await db.run(
         `INSERT INTO nearby_presence (session_id, user_id, started_at, last_seen_at, ended_at)
          VALUES (?, ?, ?, ?, NULL)
-         ON CONFLICT(session_id) DO UPDATE SET user_id = excluded.user_id, last_seen_at = excluded.last_seen_at, ended_at = NULL`,
+         ON CONFLICT(session_id) DO UPDATE SET last_seen_at = excluded.last_seen_at, ended_at = NULL
+         WHERE nearby_presence.user_id = excluded.user_id`,
         [sessionId, userId, at, at],
       );
-      await db.run('DELETE FROM nearby_presence WHERE last_seen_at < ?', [at - settings.sessionRetentionMs]);
+      if (updated.changes === 0) throw new NearbyError('invalid_session', 403);
+      if (!existing || Math.floor(existing.last_seen_at / 300000) !== Math.floor(at / 300000)) {
+        await db.run(`DELETE FROM nearby_presence WHERE session_id IN (
+          SELECT session_id FROM nearby_presence WHERE last_seen_at < ? ORDER BY last_seen_at LIMIT 100
+        )`, [at - settings.sessionRetentionMs]);
+      }
       return {
         ok: true,
         globalOnline: await countOnline(at),

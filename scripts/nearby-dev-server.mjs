@@ -22,6 +22,12 @@ const root = resolve(import.meta.dirname, '..');
 const args = new Set(process.argv.slice(2));
 const port = Number(process.env.NEARBY_DEV_PORT || 8788);
 const host = process.env.NEARBY_DEV_HOST || '127.0.0.1';
+const loopback = host === '127.0.0.1' || host === '::1';
+if (!loopback && process.env.NEARBY_DEV_AUTH === 'true') {
+  throw new Error('NEARBY_DEV_AUTH requires a loopback bind address.');
+}
+const devAuth = loopback && process.env.NEARBY_DEV_AUTH !== 'false';
+const devOrigins = 'http://127.0.0.1:4321,http://localhost:4321,http://127.0.0.1:4322,http://localhost:4322,http://127.0.0.1:8080,http://127.0.0.1:8099';
 const databasePath = process.env.NEARBY_DEV_DATABASE || join(root, '.local', 'nearby-dev.sqlite');
 const schemaSql = readFileSync(join(root, 'nearby-service', 'migrations', '0001_nearby.sql'), 'utf8');
 
@@ -91,10 +97,10 @@ if (args.has('--seed')) {
 const handler = createNearbyHttpHandler({
   db: createSqliteAdapter(database),
   env: {
-    NEARBY_DEV_AUTH: 'true',
+    NEARBY_DEV_AUTH: String(devAuth),
     NEARBY_DEV_USER: process.env.NEARBY_DEV_USER || 'dev-self',
-    NEARBY_DEV_ORIGINS: 'http://127.0.0.1:4321,http://localhost:4321,http://127.0.0.1:4322,http://localhost:4322,http://127.0.0.1:8080,http://127.0.0.1:8099',
-    NEARBY_ALLOWED_ORIGINS: 'http://127.0.0.1:4321,http://localhost:4321,http://127.0.0.1:4322,http://localhost:4322,http://127.0.0.1:8080,http://127.0.0.1:8099',
+    NEARBY_DEV_ORIGINS: devOrigins,
+    NEARBY_ALLOWED_ORIGINS: devOrigins,
     NEARBY_ACCOUNT_API_BASE: process.env.NEARBY_ACCOUNT_API_BASE || 'https://api.kamitsubaki.wiki',
     NEARBY_DEV_REGION: process.env.NEARBY_DEV_REGION || 'CN',
     NEARBY_HEARTBEAT_SECONDS: process.env.NEARBY_HEARTBEAT_SECONDS,
@@ -104,7 +110,11 @@ const handler = createNearbyHttpHandler({
 const groupsDb = createSqliteAdapter(database);
 await applySchema(groupsDb, readFileSync(join(root, 'src', 'lib', 'communityGroups', 'schema.sql'), 'utf8'));
 await seedInitialCommunityGroups(groupsDb);
-const groupsHandler = createCommunityGroupsHttpHandler({db: groupsDb, local: true});
+const groupsHandler = createCommunityGroupsHttpHandler({
+  db: groupsDb,
+  local: devAuth,
+  env: {NEARBY_ALLOWED_ORIGINS: devOrigins, NEARBY_ACCOUNT_API_BASE: process.env.NEARBY_ACCOUNT_API_BASE},
+});
 
 function requestHeaders(request) {
   const headers = new Headers();

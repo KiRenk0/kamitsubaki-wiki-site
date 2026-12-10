@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import { buildRadarIndex, filterRadarEntries, pickRadarTask, readRadarQuery, writeRadarQuery } from '../src/lib/completionRadar.mjs';
 import { completionRadarCopy } from '../src/lib/completionRadarCopy.mjs';
 import { entityCompleteness } from '../src/lib/entityCompleteness.mjs';
@@ -111,4 +112,16 @@ test('radar copy resolves all authored languages and both Traditional Chinese va
   assert.equal(completionRadarCopy('en').title, 'Archive Completion');
   assert.equal(completionRadarCopy('ja').title, '観測補完録');
   for (const locale of ['zh-tw', 'zh-hk']) assert.equal(completionRadarCopy(locale).title, '觀測補完錄');
+});
+
+test('search commits an IME composition at once and debounces plain typing', () => {
+  const script = readFileSync(new URL('../src/scripts/completionRadar.js', import.meta.url), 'utf8');
+  assert.match(script, /const applySearch = \(\) => updateFilters\(readForm\(\), 'replaceState'\)/);
+  // Safari fires no non-composing input after a CJK candidate is confirmed.
+  assert.match(script, /search\.addEventListener\('compositionstart', \(\) => clearTimeout\(searchTimer\)\)/);
+  assert.match(script, /search\.addEventListener\('compositionend', applySearch\)/);
+  assert.match(script, /search\.addEventListener\('input', event => \{\s*if \(event\.isComposing\) return;\s*clearTimeout\(searchTimer\);\s*if \(search\.value !== readRadarQuery\(location\.search\)\.q\) searchTimer = setTimeout\(applySearch, \d+\);/);
+  // A pending debounce must not run behind a later composition or navigation.
+  assert.match(script, /function syncFromUrl\(\) \{\s*clearTimeout\(searchTimer\);/);
+  assert.match(script, /function updateFilters\(filters, historyMethod = 'pushState'\) \{\s*clearTimeout\(searchTimer\);/);
 });

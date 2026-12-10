@@ -106,7 +106,9 @@ function initializeRadar(root) {
     for (const chip of chips) chip.setAttribute('aria-pressed', String(filters.issue === chip.dataset.radarChip));
   }
 
+  let searchTimer;
   function syncFromUrl() {
+    clearTimeout(searchTimer);
     const filters = readRadarQuery(location.search);
     for (const key of ['q', 'type', 'issue', 'tier', 'sort']) form.elements.namedItem(key).value = filters[key];
     form.elements.namedItem('stubs').checked = filters.stubs;
@@ -114,6 +116,7 @@ function initializeRadar(root) {
   }
 
   function updateFilters(filters, historyMethod = 'pushState') {
+    clearTimeout(searchTimer);
     const url = new URL(location.href);
     url.search = writeRadarQuery(url.search, filters).toString();
     if (url.href !== location.href) history[historyMethod](history.state, '', url);
@@ -158,9 +161,17 @@ function initializeRadar(root) {
   mobile.addEventListener('change', event => setDetailsOpen(panel, !event.matches));
   find('retry').addEventListener('click', () => load(true));
   more.addEventListener('click', () => appendBatch(true));
-  form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('input', event => {
-    if (event.target.name === 'q' && !event.isComposing) updateFilters(readForm(), 'replaceState');
+  const search = form.elements.namedItem('q');
+  const applySearch = () => updateFilters(readForm(), 'replaceState');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+  });
+  search.addEventListener('compositionstart', () => clearTimeout(searchTimer));
+  search.addEventListener('compositionend', applySearch);
+  search.addEventListener('input', event => {
+    if (event.isComposing) return;
+    clearTimeout(searchTimer);
+    if (search.value !== readRadarQuery(location.search).q) searchTimer = setTimeout(applySearch, 180);
   });
   form.addEventListener('change', event => {
     if (event.target.name !== 'q') updateFilters(readForm());

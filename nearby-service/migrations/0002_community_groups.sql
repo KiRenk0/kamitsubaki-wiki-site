@@ -29,6 +29,15 @@ CREATE INDEX IF NOT EXISTS community_groups_location ON community_groups(status,
 CREATE UNIQUE INDEX IF NOT EXISTS community_groups_credentials
   ON community_groups(platform, COALESCE(group_code, ''), COALESCE(invite_url, '')) WHERE status <> 'archived';
 
+CREATE UNIQUE INDEX IF NOT EXISTS community_groups_platform_code
+  ON community_groups(platform, group_code) WHERE status <> 'archived' AND group_code <> '';
+CREATE TABLE IF NOT EXISTS community_group_write_limits (
+  bucket TEXT PRIMARY KEY,
+  window_start INTEGER NOT NULL,
+  count INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS community_group_write_limits_window ON community_group_write_limits(window_start);
+
 CREATE TABLE IF NOT EXISTS community_group_revisions (
   id TEXT PRIMARY KEY,
   group_id TEXT REFERENCES community_groups(id),

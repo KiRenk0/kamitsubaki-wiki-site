@@ -98,10 +98,14 @@ export async function load(options = {}) {
     let timer = null;
     const callbackName = `__nearbyGoogleMapsReady${Date.now().toString(36)}${callbackCounter++}`;
 
-    const cleanup = () => {
+    const cleanup = (removeScript = true) => {
       if (timer) clearTimeout(timer);
       timer = null;
-      if (script && script.parentNode) script.parentNode.removeChild(script);
+      if (script) {
+        script.onload = null;
+        script.onerror = null;
+        if (removeScript && script.parentNode) script.parentNode.removeChild(script);
+      }
       try {
         delete win[callbackName];
       } catch {
@@ -119,12 +123,9 @@ export async function load(options = {}) {
 
     const succeed = () => {
       if (settled) return;
-      if (!isSdkReady(win)) {
-        fail('invalid_sdk', 'Google Maps script loaded but google.maps.Map is missing.');
-        return;
-      }
+      if (!isSdkReady(win)) return;
       settled = true;
-      cleanup();
+      cleanup(false);
       inflightLoad = null;
       resolve(win.google);
     };
@@ -308,6 +309,8 @@ export async function mount(options = {}) {
     applyFallbackFilter();
     mapListeners.push(map.addListener('idle', notifyView));
     mapListeners.push(map.addListener('zoom_changed', notifyView));
+    mapListeners.push(map.addListener('bounds_changed', notifyView));
+    mapListeners.push(map.addListener('drag', notifyView));
     mapListeners.push(map.addListener('dragend', notifyView));
 
     if (typeof maps.OverlayView === 'function') {

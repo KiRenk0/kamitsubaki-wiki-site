@@ -1,5 +1,5 @@
 import {applyGalleryPreview} from './galleryPreviewImage.mjs';
-import {scheduleText,formatActivityTimeForDay} from './activityPresentation.mjs';
+import {scheduleText,formatActivityTimeForDay,safeActivityUrl} from './activityPresentation.mjs';
 export {scheduleText} from './activityPresentation.mjs';
 import {formatCommunityLocation} from './communityLocationFormat.mjs';
 import {contentText} from './communityClient.js';
@@ -8,7 +8,7 @@ import {iconMarkup} from './icons.mjs';
 import {isGroupSubdivision} from './communityGroupsSchema.mjs';
 
 export const activityBase=value=>String(value||'https://api.kamitsubaki.wiki').replace(/\/$/,'');
-export const activityHref=(item,locale,entry='')=>item.source==='official'?item.sourceUrl:`/${locale}/community/activities/${encodeURIComponent(item.id)}/`+(entry?'?entry='+encodeURIComponent(entry):'');
+export const activityHref=(item,locale,entry='')=>item.source==='official'?safeActivityUrl(item.sourceUrl):`/${locale}/community/activities/${encodeURIComponent(item.id)}/`+(entry?'?entry='+encodeURIComponent(entry):'');
 export const element=(tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;return n;};
 export function nextDeadline(item,locale,copy,now=Date.now()){
  const dayInZone=zone=>new Intl.DateTimeFormat('en-CA',{timeZone:zone||'UTC',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
@@ -18,18 +18,45 @@ export function nextDeadline(item,locale,copy,now=Date.now()){
 export const activityLocationParams=params=>params.country&&isGroupSubdivision(params.subdivisionCode,params.country)
  ? {...params,subdivisionCode:params.subdivisionCode.slice(3)} : params;
 const activityQuery=(base,params)=>{const url=new URL(activityBase(base)+'/api/activity-center');for(const [key,value]of Object.entries(activityLocationParams(params)))if(value)url.searchParams.set(key,value);return url;};
+const activityCachePrefix='activity-center:v1:';
+const activityCacheMaxAge=86400000;
+const activityCacheMaxEntries=24;
+function readActivityCache(key,maxAge){
+ try {
+  const saved=JSON.parse(localStorage.getItem(key));
+  const age=Date.now()-Date.parse(saved?.at);
+  if(Array.isArray(saved?.data?.items)&&age>=0&&age<Math.min(maxAge,activityCacheMaxAge))return saved;
+  if(saved&&!(age>=0&&age<activityCacheMaxAge))localStorage.removeItem(key);
+ }catch{}
+ return null;
+}
+function writeActivityCache(key,data){
+ try {
+  const entries=[];
+  for(const name of Object.keys(localStorage)){
+   if(!name.startsWith(activityCachePrefix)||name===key)continue;
+   const saved=readActivityCache(name,activityCacheMaxAge);
+   if(saved)entries.push([name,Date.parse(saved.at)]);
+   else localStorage.removeItem(name);
+  }
+  entries.sort((a,b)=>b[1]-a[1]);
+  for(const [name] of entries.slice(activityCacheMaxEntries-1))localStorage.removeItem(name);
+  localStorage.setItem(key,JSON.stringify({data,at:new Date().toISOString()}));
+ }catch{}
+}
 export function cachedActivities(base,params,maxAge=300000){
- try{const saved=JSON.parse(localStorage.getItem('activity-center:v1:'+activityQuery(base,params)));if(Array.isArray(saved?.data?.items)&&Date.now()-Date.parse(saved.at)<maxAge)return {...saved.data,cache:{...saved.data.cache,fetchedAt:saved.at}};}catch{}return null;
+ const saved=readActivityCache(activityCachePrefix+activityQuery(base,params),maxAge);
+ return saved?{...saved.data,cache:{...saved.data.cache,fetchedAt:saved.at}}:null;
 }
 export async function getActivities(base,params,{signal}={}){
  const url=activityQuery(base,params);
- const key='activity-center:v1:'+url;
+ const key=activityCachePrefix+url;
  try{
   const r=await fetch(url,{headers:{Accept:'application/json'},credentials:'omit',signal:signal||AbortSignal.timeout(12000)});if(!r.ok)throw Error('unavailable');const data=await r.json();
   if(data.cache?.stale&&!data.cache?.available)throw Error('unavailable');
-  try{if(!data.cache?.stale)localStorage.setItem(key,JSON.stringify({data,at:new Date().toISOString()}));}catch{}
+  if(!data.cache?.stale)writeActivityCache(key,data);
   return data;
- }catch(e){if(e.name==='AbortError')throw e;try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.data&&Date.now()-Date.parse(saved.at)<86400000)return {...saved.data,cache:{stale:true,available:true,fetchedAt:saved.at}};}catch{}throw e;}
+ }catch(e){if(e.name==='AbortError')throw e;const saved=readActivityCache(key,activityCacheMaxAge);if(saved)return {...saved.data,cache:{stale:true,available:true,fetchedAt:saved.at}};throw e;}
 }
 const activityMetricPlacements = new Set(['home', 'center', 'floating', 'dashboard', 'detail']);
 export function trackActivity(base,item,placement,event){
@@ -49,7 +76,8 @@ export function activityCard(item,{locale,copy,base,placement='center',compact=f
  const card=element('article',null,'activity-card'+(compact?' activity-card--compact':'')+(placement==='dashboard'?' activity-card--dashboard':''));card.dataset.activityId=item.id;card.dataset.activitySource=item.source||'community';
  const href=activityHref(item,locale,placement),link=element('a',null,'activity-card__link');if(href)link.href=href;
  if(item.source==='official'){link.target='_blank';link.rel='noopener noreferrer';}
- if(item.poster){const art=element('div',null,'activity-card__art dui-skeleton'),img=element('img');img.alt=contentText(item.title,item,locale);img.loading='lazy';img.decoding='async';applyGalleryPreview(img,{src:item.poster},{api:activityBase(base),sizes:'(max-width:700px) 90vw, 400px'});adaptActivityPoster(img,{onError:()=>{art.remove();card.classList.remove('activity-card--poster');}});img.addEventListener('load',()=>{art.classList.remove('dui-skeleton');img.classList.add('is-loaded');});art.append(img);link.append(art);card.classList.add('activity-card--poster');}
+ const poster=item.source==='official'?safeActivityUrl(item.poster):item.poster;
+ if(poster){const art=element('div',null,'activity-card__art dui-skeleton'),img=element('img');img.alt=contentText(item.title,item,locale);img.loading='lazy';img.decoding='async';applyGalleryPreview(img,{src:poster},{api:activityBase(base),sizes:'(max-width:700px) 90vw, 400px'});adaptActivityPoster(img,{onError:()=>{art.remove();card.classList.remove('activity-card--poster');}});img.addEventListener('load',()=>{art.classList.remove('dui-skeleton');img.classList.add('is-loaded');});art.append(img);link.append(art);card.classList.add('activity-card--poster');}
  const body=element('div',null,'activity-card__body');
  const title=element('h3',contentText(item.title,item,locale)),date=element('p',dayKey&&item.schedule?.kind==='allDay'&&item.schedule.startDate===dayKey&&(item.schedule.endDate||dayKey)===dayKey?'':dayKey?formatActivityTimeForDay(item,dayKey,locale,undefined,copy):scheduleText(item,locale,copy,{compact:true}),'activity-date');
  body.append(title);if(date.textContent)body.append(date);

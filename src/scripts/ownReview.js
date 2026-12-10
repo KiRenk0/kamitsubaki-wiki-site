@@ -1,3 +1,5 @@
+import {communityGroupCard} from '../lib/communityGroupCard.js';
+import {confirmDialog} from '../lib/confirmDialog.mjs';
 import {setLoadingStatus} from '../lib/loadingStatus.mjs';
 import {reviewEditorPath} from '../lib/reviewEditor.mjs';
 import {communityGroupsCopy} from '../lib/communityGroupsCopy.mjs';
@@ -36,7 +38,7 @@ if(root){
   if(!(response.headers.get('content-type')||'').includes('application/json'))throw Error(c.failure);
   const result=await response.json();
   if(epoch!==generation||state.viewer?.userId!==actor)throw Error(c.change);
-  if(!response.ok)throw Error((groupsView&&({account_changed:c.change,version_conflict:g.conflict,duplicate_group:g.duplicate,note_required:g.requireNote})[result.error?.code])||result.error?.message||c.failure);
+  if(!response.ok)throw Error((groupsView&&({account_changed:c.change,version_conflict:g.conflict,duplicate_group:g.duplicate,note_required:g.requireNote,rate_limited:g.reviewRateLimited})[result.error?.code])||result.error?.message||c.failure);
   return result.data;
  }
  async function perform(task){
@@ -59,8 +61,9 @@ if(root){
     history.replaceState(history.state,'','?id='+encodeURIComponent(resolved.id));await open(resolved.id);
    }else{
     const records=await call(''),seen=new Set();view.replaceChildren();
-    const append=rows=>{for(const q of rows){if(seen.has(q.id))continue;seen.add(q.id);const card=el('article');el('h2',q.title,card);el('p',c.status+'：'+statusLabel(q),card);const a=el('a',c.open,card);a.href=`?${groupsView?'kind=groups&':''}id=${encodeURIComponent(q.id)}`;}};
-    if(!records.items.length)el('p',c.empty);append(records.items);
+    const list=el('div');
+    const append=rows=>{for(const q of rows){if(seen.has(q.id))continue;seen.add(q.id);const card=el('article',undefined,list);el('h2',q.title,card);el('p',c.status+'：'+statusLabel(q),card);const a=el('a',c.open,card);a.href=`?${groupsView?'kind=groups&':''}id=${encodeURIComponent(q.id)}`;}};
+    if(!records.items.length)el('p',c.empty,list);append(records.items);
     if(records.nextOffset!==null){let offset=records.nextOffset;const more=action(c.more||c.retry,()=>void perform(async()=>{const next=await call('?offset='+offset);append(next.items);offset=next.nextOffset;more.disabled=offset===null;}));}
    }
   });
@@ -72,6 +75,23 @@ if(root){
   view.replaceChildren();el('h2',q.title);el('p',c.status+'：'+statusLabel(q));el('p',c.note);
   const editorPath=reviewEditorPath(root.dataset.locale,q.kind,data.editor);
   if(editorPath&&(q.kind!=='articles'||['rejected','withdrawn'].includes(q.status))){const needsChanges=['rejected','withdrawn','changes','closed','conflict'].includes(q.status);const a=el('a',needsChanges?c.draft:c.source);a.href=editorPath;}
+  if(groupsView){
+   const labels={create:g.reviewKindCreate,update:g.reviewKindUpdate,archive:g.reviewKindArchive};
+   if(labels[q.submissionKind]){
+    const badge=el('strong',labels[q.submissionKind]);
+    badge.className='nearby-group-chip';
+    badge.dataset.reviewSubmissionKind=q.submissionKind;
+   }
+   if(data.currentGroup){
+    el('h3',g.reviewCurrent);
+    view.append(communityGroupCard(data.currentGroup,{locale:root.dataset.locale}));
+   }
+   const preview=data.revisions[0]?.snapshot?.content;
+   if(preview&&q.submissionKind!=='archive'){
+    el('h3',g.reviewSubmitted);
+    view.append(communityGroupCard(preview,{locale:root.dataset.locale}));
+   }
+  }
   if(groupsView&&data.moderation){
    const panel=el('article');el('h3',g.sectionProof,panel);
    el('strong',g.reviewContact,panel);el('p',data.moderation.reviewContact,panel);
@@ -82,6 +102,12 @@ if(root){
     input.addEventListener('input',()=>{drafts.set(key,input.value);updateDirty();});
     for(const decision of ['changes','approved','rejected'])action(g[decision],()=>void perform(async()=>{
      if(decision!=='approved'&&!input.value.trim())return g.requireNote;
+     const epoch=generation;
+     const accepted=await confirmDialog(
+      q.submissionKind==='archive'&&decision==='approved'?g.reviewArchiveConfirm:g.reviewDecisionConfirm,
+      {title:g[decision],accept:g[decision],cancel:g.reviewCancel},
+     );
+     if(!accepted||epoch!==generation)return '';
      await call('/'+encodeURIComponent(id)+'/decision',{version:data.moderation.version,status:decision,note:input.value});
      drafts.delete(key);updateDirty();await open(id);return g[decision];
     }),panel);

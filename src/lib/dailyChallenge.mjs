@@ -231,10 +231,20 @@ export function saveChallengeState(getStorage, state) {
 
 export function saveChallengeRound(getStorage, snapshot, { date, game, practice, round }) {
   const { state: stored } = loadChallengeState(getStorage);
-  const state = mergeChallengeStates(stored, snapshot);
+  const state = syncChallengeStates(stored, snapshot);
   if (practice) state.practice[game] = round;
   else state.days[date] = { ...state.days[date], [game]: round };
   return { state, saved: saveChallengeState(getStorage, state) };
+}
+
+// Storage contains the latest round, including intentional undo and hint changes.
+// Keep local rounds that are absent from storage, for example after a failed write.
+export function syncChallengeStates(stored, local) {
+  const days = { ...local.days };
+  for (const [date, rounds] of Object.entries(stored.days)) {
+    days[date] = { ...days[date], ...rounds };
+  }
+  return { version: CHALLENGE_VERSION, days, practice: { ...local.practice, ...stored.practice } };
 }
 
 export function mergeChallengeStates(current, backup) {

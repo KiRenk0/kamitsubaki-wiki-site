@@ -1,5 +1,4 @@
 ---
-import WorkspaceButton from './WorkspaceButton.astro';
 import Icon from './Icon.astro';
 
 interface Heading {
@@ -26,9 +25,9 @@ const visibleHeadings = headings.filter((heading) => heading.depth === 2 || head
       <span class="wiki-toc__count text-[10px] font-mono text-white/25">{visibleHeadings.length}</span>
     </div>
     {collapsible && (
-      <WorkspaceButton type="button" class="wiki-toc__collapse" data-toc-collapse aria-label={title} title={title}>
+      <button data-ui-custom type="button" class="wiki-toc__collapse" data-toc-collapse aria-label={title} title={title}>
         <Icon name="panel-left" />
-      </WorkspaceButton>
+      </button>
     )}
   </div>
   {visibleHeadings.length > 0 && (

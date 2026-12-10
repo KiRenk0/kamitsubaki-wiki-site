@@ -89,10 +89,9 @@ function bodyAt(point, source = 'device', accuracyM = 80) {
 
 async function share(service, userId, point, options = {}) {
   await service.saveConsent(ctx(userId), { granted: true, consentVersion: 'v1' });
-  return service.updateShare(ctx(userId), {
-    ...bodyAt(point, options.source, options.accuracyM),
-    profile: { displayName: options.name || userId, avatarUrl: options.avatarUrl ?? null },
-  });
+  const actor=ctx(userId);
+  Object.assign(actor.viewer,{displayName:options.name||userId,avatarUrl:options.avatarUrl??null});
+  return service.updateShare(actor,bodyAt(point,options.source,options.accuracyM));
 }
 
 function request(user, path, init = {}) {
@@ -449,7 +448,7 @@ test('HTTP heartbeat/end flows preserve the share and drop the online session', 
     body: JSON.stringify({ ...bodyAt(BASE), profile: { displayName: 'HTTP QA' } }),
   }));
   assert.equal(saved.status, 200);
-  assert.equal((await saved.json()).share.profile.displayName, 'HTTP QA');
+  assert.equal((await saved.json()).share.profile.displayName, 'DEV self');
   const sessionId = 'qa-http-flow-0123456789';
   assert.equal((await handler(request('self', '/api/nearby/presence/heartbeat', {
     method: 'POST',

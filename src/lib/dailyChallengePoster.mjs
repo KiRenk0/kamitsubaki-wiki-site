@@ -1,9 +1,43 @@
 const squares = { '🟩': '#8bd9b2', '🟨': '#e8bb67', '⬜': '#aeb7c8', '🟦': '#8dbaf8' };
-const serif = '"Noto Serif SC Variable", "Yu Mincho", "Songti SC", Georgia, serif';
-const sans = '"Noto Sans SC Variable", "Microsoft YaHei", "Yu Gothic", system-ui, sans-serif';
 const mono = 'Consolas, monospace';
+const fonts = {
+  zh: {
+    serif: '"Noto Serif SC Variable", "Songti SC", serif',
+    sans: '"Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei", sans-serif',
+  },
+  'zh-tw': {
+    serif: '"Noto Serif TC Variable", "Songti TC", serif',
+    sans: '"Noto Sans TC Variable", "PingFang TC", "Microsoft JhengHei", sans-serif',
+  },
+  'zh-hk': {
+    serif: '"Songti HK", "Noto Serif TC Variable", "Songti TC", serif',
+    sans: '"PingFang HK", "Noto Sans TC Variable", "Microsoft JhengHei", sans-serif',
+  },
+  ja: {
+    serif: '"Noto Serif JP Variable", "Hiragino Mincho ProN", "Yu Mincho", serif',
+    sans: '"Noto Sans JP Variable", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif',
+  },
+  en: {
+    serif: '"Iowan Old Style", Georgia, serif',
+    sans: '"Montserrat Variable", system-ui, sans-serif',
+  },
+};
 
-export function drawChallengeReport(canvas, report, copy, url) {
+export async function drawChallengeReportForExport(canvas, report, copy, url, locale) {
+  const { fonts: fontSet } = canvas.ownerDocument;
+  if (fontSet) {
+    const { serif, sans } = fonts[locale] ?? fonts.en;
+    await Promise.allSettled([
+      fontSet.load(`54px ${serif}`, copy.report),
+      fontSet.load(`32px ${sans}`, `${challengeReportDate(report, copy)} · JST ${copy.mode} ${challengeReportScore(report, copy)}`),
+    ]);
+    await fontSet.ready;
+  }
+  drawChallengeReport(canvas, report, copy, url, locale);
+}
+
+export function drawChallengeReport(canvas, report, copy, url, locale) {
+  const { serif, sans } = fonts[locale] ?? fonts.en;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D unavailable');
   const { width, height } = canvas;

@@ -72,17 +72,17 @@ test('the whole-site presence client is mounted in BaseLayout and never reads lo
   assert.match(baseLayout, /<NearbyPresence \/>/);
   assert.doesNotMatch(presence, /geolocation|latitude|longitude/i);
   assert.match(presence, /presence\/heartbeat/);
-  assert.match(presence, /presence\/end/);
+  assert.doesNotMatch(presence, /presence\/end|nearby\/me/);
   assert.match(presence, /kamitsubaki-account-state/);
   assert.match(presence, /pagehide/);
 });
 
 test('the nearby routes enable geolocation only where the feature lives', () => {
   const global = headers.split(/\n(?=\S)/).find((block) => block.startsWith('/*'));
-  assert.doesNotMatch(global, /geolocation=/);
+  assert.match(global, /geolocation=\(\)/);
   for (const locale of ['zh', 'zh-tw', 'zh-hk', 'ja', 'en']) {
     assert.ok(headers.includes(`/${locale}/nearby`), `${locale} nearby header rule missing`);
-    assert.match(headers, new RegExp(`/${locale}/nearby/\\*\\r?\\n\\s+Permissions-Policy:[^\\n]*geolocation=\\(self\\)`));
+    assert.match(headers, new RegExp(`/${locale}/nearby/\\*\\r?\\n\\s+! Permissions-Policy\\r?\\n\\s+Permissions-Policy:[^\\n]*geolocation=\\(self\\)`));
   }
 });
 
@@ -104,9 +104,8 @@ test('map providers are only instantiated with configured public keys and follow
   assert.match(page, /PUBLIC_AMAP_KEY/);
   assert.doesNotMatch(page, /PUBLIC_AMAP_SECURITY_CODE|data-amap-security-code/);
   assert.match(script, /country === 'CN' \? \['amap', 'google', 'tianditu'\] : \['google', 'amap', 'tianditu'\]/);
-  assert.match(script, /amapKey \? \{ id: 'amap'/);
-  assert.match(script, /googleKey \? \{ id: 'google'/);
-  assert.match(script, /if \(!providers\.length\)/);
+  assert.match(script, /order\.filter\(id => keys\[id\]\)/);
+  assert.match(page, /data-ui-custom data-map-source-toggle/);
   assert.doesNotMatch(script, /apple|mapkit/i);
 });
 
@@ -121,4 +120,18 @@ test('LABs renders Observer map in the same numbered card list as the other feat
   assert.match(labs, /const labs=featuresFor\(locale,'labs'\)/);
   assert.match(labs, /labs\.map\(\(item,i\)=><WorkspaceLinkCard href={item\.href}[^>]+index={String\(i\+1\)\.padStart\(2,'0'\)}/);
   assert.doesNotMatch(labs, /labs-nearby|otherLabs/);
+});
+
+test('the community group dev mock is a separate plugin that loads node:sqlite per dev server', () => {
+  const pagefind = readFileSync(new URL('../scripts/local-pagefind-plugin.mjs', import.meta.url), 'utf8');
+  const observerMap = readFileSync(new URL('../scripts/local-observer-map-plugin.mjs', import.meta.url), 'utf8');
+  const config = readFileSync(new URL('../astro.config.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(pagefind, /node:sqlite|community-groups|nearby\/me/);
+  assert.match(config, /import localObserverMap from '\.\/scripts\/local-observer-map-plugin\.mjs';/);
+  assert.match(config, /plugins: \[[^\]\n]*localPagefind\(\), localObserverMap\(\),/);
+  assert.match(observerMap, /apply: 'serve'/);
+  const [moduleScope, ...hooks] = observerMap.split('configureServer(server) {');
+  assert.doesNotMatch(moduleScope, /node:sqlite/);
+  assert.equal(hooks.length, 1);
+  assert.match(hooks[0], /const \{DatabaseSync\} = await import\('node:sqlite'\)/);
 });

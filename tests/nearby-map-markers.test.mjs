@@ -10,7 +10,6 @@ import { createMapController } from '../src/lib/nearby/map/index.mjs';import {
 } from './nearby-map-support.mjs';
 
 const FIXED_NOW = () => new Date(2026, 10, 15, 12, 30, 0);
-const TODAY = '2026-11-15';
 const VIEW = { center: { lat: 31.2304, lng: 121.4737 }, zoom: 11 };
 
 const POINTS = [
@@ -432,7 +431,7 @@ test('a runtime auth failure switches provider and preserves view/theme/markers/
     assert.equal(overlay.querySelector('[data-marker-kind="cluster"]').classList.contains('nearby-map-cluster--active'), true);
     assert.equal(sandbox.container.getAttribute('data-map-theme'), 'dark');
     assert.match(tiandituFake.instances[0].panes.tilePane.style.filter, /invert\(1\)/);
-    assert.equal(storage.getItem(`nearby-map-provider-failed:google:${TODAY}`), '1');
+    assert.deepEqual(storage.dump(), {});
     controller.destroy();
   } finally {
     sandbox.close();

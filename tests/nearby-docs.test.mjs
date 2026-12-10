@@ -52,7 +52,7 @@ test('.env.example documents nearby variables without real secrets', async () =>
     'NEARBY_ACCOUNT_API_BASE',
     'NEARBY_DEV_AUTH',
     'NEARBY_DB',
-    'NEARBY_ALLOWED_ORIGIN',
+    'NEARBY_ALLOWED_ORIGINS',
   ];
   for (const name of names) assert.ok(env.includes(name), `.env.example must mention ${name}`);
   assert.match(env, /生产[^\n]*false|false[^\n]*生产/);

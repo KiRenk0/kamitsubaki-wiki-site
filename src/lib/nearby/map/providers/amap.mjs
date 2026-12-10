@@ -126,10 +126,14 @@ export async function load(options = {}) {
     let timer = null;
     const callbackName = `__nearbyAmapReady${Date.now().toString(36)}${callbackCounter++}`;
 
-    const cleanup = () => {
+    const cleanup = (removeScript = true) => {
       if (timer) clearTimeout(timer);
       timer = null;
-      if (script && script.parentNode) script.parentNode.removeChild(script);
+      if (script) {
+        script.onload = null;
+        script.onerror = null;
+        if (removeScript && script.parentNode) script.parentNode.removeChild(script);
+      }
       try {
         delete win[callbackName];
       } catch {
@@ -147,12 +151,9 @@ export async function load(options = {}) {
 
     const succeed = () => {
       if (settled) return;
-      if (!isSdkReady(win)) {
-        fail('invalid_sdk', 'AMap script loaded but window.AMap.Map is missing.');
-        return;
-      }
+      if (!isSdkReady(win)) return;
       settled = true;
-      cleanup();
+      cleanup(false);
       inflightLoad = null;
       resolve(win.AMap);
     };
@@ -278,6 +279,9 @@ export async function mount(options = {}) {
     throw new MapControllerError(MAP_ERROR_CODES.MAP_UNAVAILABLE, 'AMap map instance was not created.', { provider: id, reason: 'mount_failed' });
   }
 
+  on('move', notifyView);
+  on('drag', notifyView);
+  on('zoom', notifyView);
   on('moveend', notifyView);
   on('zoomend', notifyView);
   on('resize', notifyView);
@@ -323,7 +327,7 @@ export async function mount(options = {}) {
         if (!map) return;
         if (typeof map.setZoomAndCenter === 'function') {
           // Official signature: setZoomAndCenter(zoom, center, immediately, duration).
-          map.setZoomAndCenter(zoom, toSdkLngLat(center), !animate, 0);
+          map.setZoomAndCenter(zoom, toSdkLngLat(center), !animate, animate ? 300 : 0);
         } else {
           map.setCenter(toSdkLngLat(center));
           map.setZoom(zoom);

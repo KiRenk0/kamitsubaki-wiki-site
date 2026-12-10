@@ -138,11 +138,11 @@ const metadata = {
         <div class="license-panel license-card sticky top-28 reveal-up">
           <p class="license-panel__label font-mono text-[10px] uppercase tracking-[0.2em]">LICENSES</p>
           <div class="license-card__links">
-            <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" class="license-panel__link license-panel__link--primary">
+            <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" class="license-panel__link license-panel__link--primary">
               <span>{content.officialDeed}</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/" target="_blank" rel="noopener noreferrer" class="license-panel__link">
+            <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/" target="_blank" class="license-panel__link">
               <span>{content.oldDeed}</span>
               <span aria-hidden="true">↗</span>
             </a>
@@ -157,6 +157,8 @@ const metadata = {
         <li><a href="https://github.com/dr5hn/countries-states-cities-database" target="_blank" rel="noopener noreferrer">Countries States Cities · ODbL ↗</a></li>
         <li><a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames · CC BY ↗</a></li>
         <li><a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata · CC0 ↗</a></li>
+        <li><a href="https://github.com/JayMuShui/chinese-global-compliant-geodata" target="_blank" rel="noopener noreferrer">{localeCode==='en'?'China vector map · JayMuShui / Tianditu (MIT source repository)':localeCode==='ja'?'中国ベクター地図 · JayMuShui / 天地図（配布リポジトリ MIT）':'中国矢量地图 · JayMuShui / 天地图（分发仓库 MIT）'} ↗</a></li>
+        <li><a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener noreferrer">{localeCode==='en'?'Japan vector map · GSI Global Map Japan, via dataofjapan/land':localeCode==='ja'?'日本ベクター地図 · 国土地理院「地球地図日本」（dataofjapan/land 経由）':'日本矢量地图 · 国土地理院「地球地図日本」（经 dataofjapan/land 转换）'} ↗</a></li>
         <li><a href="https://github.com/youzan/vant/tree/main/packages/vant-area-data" target="_blank" rel="noopener noreferrer">Vant · MIT ↗</a></li>
       </ul>
     </section>

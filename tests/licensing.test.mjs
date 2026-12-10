@@ -74,7 +74,7 @@ test('localized copyright page documents reuse, attribution, exclusions, and mix
 
   assert.match(page, /CC BY-NC-SA 4\.0/);
   assert.match(page, /CC BY-NC-SA 3\.0/);
-  assert.match(page, /rel="license"/);
+  assert.equal((page.match(/rel="license noopener noreferrer"/g)||[]).length,2);
   assert.match(page, /Recommended attribution/);
   assert.match(page, /Excluded from the default 4\.0 license/);
   assert.match(page, /does not currently obtain a blanket CC license/);

@@ -4,13 +4,15 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { assertNodeVersion, requiredNodeVersion } from '../scripts/check-node-version.mjs';
 
-test('pnpm runtime selection matches the repository security patch', () => {
+test('the manifest uses standard pnpm and the pinned Node.js release line', () => {
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-  assert.deepEqual(manifest.devEngines.runtime, {
-    name: 'node',
-    version: requiredNodeVersion,
-    onFail: 'download',
-  });
+  const novel = JSON.parse(readFileSync(new URL('../prototypes/novel-editor/package.json', import.meta.url), 'utf8'));
+  assert.equal(manifest.packageManager, 'pnpm@11.1.1');
+  assert.equal(novel.packageManager, manifest.packageManager);
+  assert.equal(manifest.devEngines, undefined);
+  assert.equal(manifest.engines.node, `>=${requiredNodeVersion} <25`);
+  assert.doesNotMatch(manifest.scripts.predev, /dev:sync/);
+  assert.ok(manifest.scripts['dev:sync']);
 });
 
 test('the selected runtime matches the repository security patch', () => {

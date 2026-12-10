@@ -6,11 +6,15 @@ import { formatNearbyCopy } from '../lib/nearbyCopy.mjs';
 import { getLanguageTag } from '../lib/i18n.mjs';
 import { confirmDialog } from '../lib/confirmDialog.mjs';
 
-const root = document.querySelector('[data-nearby]');
-if (root && root.dataset.nearbyReady !== 'true') {
+function bootNearbyPage() {
+  const root = document.querySelector('[data-nearby]');
+  if (!root || root.dataset.nearbyReady === 'true') return;
   root.dataset.nearbyReady = 'true';
   initNearbyPage(root);
 }
+
+bootNearbyPage();
+document.addEventListener('astro:page-load', bootNearbyPage);
 
 function initNearbyPage(root) {
   const $ = (selector, scope = root) => scope.querySelector(selector);
@@ -29,6 +33,18 @@ function initNearbyPage(root) {
     }
   })();
   const CONSENT_KEY = 'kamitsubaki-nearby-consent-v1';
+  const MAP_SOURCE_KEY = 'kamitsubaki.nearby.map-provider';
+  const mapSources = { auto: copy.mapAuto, amap: 'AMap', google: 'Google Maps', tianditu: copy.mapTianditu };
+  const pageEvents = new window.AbortController();
+  let mapInit;
+  let listRequest;
+  let announceTimer;
+  let mapPreference = 'auto';
+  try {
+    const saved = window.localStorage.getItem(MAP_SOURCE_KEY);
+    if (Object.hasOwn(mapSources, saved)) mapPreference = saved;
+  } catch { /* storage is optional */ }
+  const usersActive = () => !pageEvents.signal.aborted && root.dataset.nearbyMode !== 'groups';
 
   const elements = {
     radiusButtons: $$('[data-radius]'),
@@ -43,6 +59,11 @@ function initNearbyPage(root) {
     mapRetry: $('[data-map-retry]'),
     mapRetryInline: $('[data-map-retry-inline]'),
     mapAttribution: $('[data-map-attribution]'),
+    mapSource: $('[data-map-source]'),
+    mapSourceToggle: $('[data-map-source-toggle]'),
+    mapSourceLabel: $('[data-map-source-label]'),
+    mapSourceOptions: $('[data-map-source-options]'),
+    providerButtons: $$('[data-provider-option]'),
     mapUnavailable: $('[data-map-unavailable]'),
     mapUnavailableTitle: $('[data-map-unavailable-title]'),
     mapUnavailableNote: $('[data-map-unavailable-note]'),
@@ -145,7 +166,8 @@ function initNearbyPage(root) {
   function announce(message) {
     if (!elements.live || !message) return;
     elements.live.textContent = '';
-    window.setTimeout(() => {
+    window.clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => {
       if (elements.live) elements.live.textContent = message;
     }, 30);
   }
@@ -253,9 +275,13 @@ function initNearbyPage(root) {
     return `${apiBase}/api/nearby${path}`;
   }
 
-  async function request(path, { method = 'GET', body, timeout = 15000 } = {}) {
+  async function request(path, { method = 'GET', body, timeout = 15000, signal } = {}) {
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), timeout);
+    const cancel = () => controller.abort();
+    if (pageEvents.signal.aborted || signal?.aborted) cancel();
+    pageEvents.signal.addEventListener('abort', cancel, {once:true});
+    signal?.addEventListener('abort', cancel, {once:true});
+    const timer = window.setTimeout(cancel, timeout);
     try {
       const response = await fetch(apiUrl(path), {
         method,
@@ -279,6 +305,8 @@ function initNearbyPage(root) {
       return data;
     } finally {
       window.clearTimeout(timer);
+      pageEvents.signal.removeEventListener('abort', cancel);
+      signal?.removeEventListener('abort', cancel);
     }
   }
 
@@ -637,7 +665,8 @@ function initNearbyPage(root) {
     for (const button of $$('[data-user-id]')) {
       const selected = button.dataset.userId === item.id;
       button.dataset.selected = String(selected);
-      button.setAttribute('aria-selected', selected ? 'true' : 'false');
+      button.setAttribute('aria-selected', String(selected));
+      button.setAttribute('aria-pressed', String(selected));
     }
     if (state.map && state.mapReady) {
       if (center) {
@@ -865,6 +894,7 @@ function initNearbyPage(root) {
   }
 
   function checkSyncAge() {
+    if (!usersActive()) return;
     if (!state.lastSync) return;
     if (state.syncTimer) return;
     state.syncTimer = window.setInterval(() => {
@@ -883,7 +913,7 @@ function initNearbyPage(root) {
 
   function applyMe(me) {
     const nextRegion = String(me?.region?.country || '');
-    const regionChanged = state.mapReady && state.mapRegion !== nextRegion;
+    const regionChanged = mapPreference === 'auto' && state.mapReady && state.mapRegion !== nextRegion;
     state.mapRegion = nextRegion;
     state.me = me;
     state.viewer = me.viewer || null;
@@ -903,7 +933,7 @@ function initNearbyPage(root) {
   }
 
   async function loadPage() {
-    if (root.dataset.nearbyMode === 'groups') return;
+    if (!usersActive()) return;
     const revision = state.locationRevision;
     state.loading = true;
     setSync('syncing');
@@ -950,6 +980,7 @@ function initNearbyPage(root) {
   }
 
   async function refreshList({ quiet = false } = {}) {
+    if (!usersActive()) return;
     if (!state.share) {
       renderNoLocation();
       return;
@@ -961,9 +992,10 @@ function initNearbyPage(root) {
     state.listLoading = true;
     setSync('syncing');
     const sequence = ++state.refreshSeq;
+    const controller = listRequest = new AbortController();
     try {
-      const data = await request(`/list?radius=${state.radius}&onlineOnly=${state.onlineOnly ? 1 : 0}`);
-      if (sequence !== state.refreshSeq || state.destroyed) return;
+      const data = await request(`/list?radius=${state.radius}&onlineOnly=${state.onlineOnly ? 1 : 0}`, {signal:controller.signal});
+      if (controller.signal.aborted || sequence !== state.refreshSeq || !usersActive()) return;
       state.items = Array.isArray(data.items) ? data.items : [];
       if (state.focusedOutside && state.items.some((item) => item.id === state.focusedOutside.id)) state.focusedOutside = null;
       state.total = Number(data.total) || 0;
@@ -980,7 +1012,7 @@ function initNearbyPage(root) {
       announce(formatNearbyCopy(t('listAnnounce'), { count: state.total }));
       announce(formatNearbyCopy(t('onlineCountAnnounce'), { count: state.onlineCount }));
     } catch (error) {
-      if (sequence !== state.refreshSeq || state.destroyed) return;
+      if (controller.signal.aborted || sequence !== state.refreshSeq || !usersActive()) return;
       if (error.status === 401) {
         renderLogin();
         return;
@@ -988,6 +1020,7 @@ function initNearbyPage(root) {
       setSync('error');
       if (!quiet || !state.items.length) renderError(error, { retry: () => void refreshList() });
     } finally {
+      if (listRequest === controller) listRequest = undefined;
       state.listLoading = false;
       if (state.pendingRefresh && state.share) {
         state.pendingRefresh = false;
@@ -998,6 +1031,7 @@ function initNearbyPage(root) {
   }
 
   function scheduleRefresh() {
+    if (!usersActive()) return;
     if (state.refreshTimer) {
       window.clearTimeout(state.refreshTimer);
       state.refreshTimer = null;
@@ -1035,125 +1069,108 @@ function initNearbyPage(root) {
     if (elements.mapRetry) setHidden(elements.mapRetry, true);
   }
 
-  function clearProviderFailureMarks() {
-    try {
-      for (const key of Object.keys(window.sessionStorage)) {
-        if (key.startsWith('nearby-map-provider-failed:')) window.sessionStorage.removeItem(key);
-      }
-    } catch {
-      /* storage is optional */
+  function updateMapSource(map = state.map) {
+    state.mapProvider = map?.provider || null;
+    state.mapReady = Boolean(map?.ready);
+    const current = state.mapProvider || mapPreference;
+    const label = mapSources[current];
+    if (elements.mapSourceLabel) elements.mapSourceLabel.textContent = label;
+    elements.mapSourceToggle?.setAttribute('aria-label', `${t('mapSource')} · ${label}`);
+    for (const button of elements.providerButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.providerOption === mapPreference));
+      button.toggleAttribute('data-active-provider', button.dataset.providerOption === state.mapProvider);
+    }
+    if (elements.mapAttribution) {
+      elements.mapAttribution.textContent = map?.attribution || '';
+      elements.mapAttribution.hidden = !map?.attribution;
     }
   }
 
+  function handleMapError(error) {
+    if (!usersActive() || error?.code === 'provider_failed') return;
+    const message = mapPreference === 'auto'
+      ? t(error?.code === 'not_configured' ? 'mapNoKey' : 'mapFallback')
+      : t('mapSourceFailed', { name: mapSources[mapPreference] });
+    setMapStatus(error?.code === 'not_configured' ? 'unavailable' : 'error', message);
+    if (!state.map?.ready) showMapUnavailable(message);
+    announce(message);
+  }
+
   async function initMap(force = false) {
-    if (!elements.mapContainer) return;
-    if (state.mapLoading) return;
+    if (!usersActive() || !elements.mapContainer || state.mapLoading) return;
     if (state.mapReady && !force) return;
-    if (state.map && force) {
-      try {
-        state.map.destroy();
-      } catch {
-        /* teardown is best effort */
-      }
-      state.map = null;
-      state.mapReady = false;
-    }
-    // Country comes from the edge request hint (never the browser language).
-    // CN uses AMap first; everywhere else Google first. Both keep the other as
-    // an automatic fallback, and Tianditu remains an optional third fallback.
     const country = String(state.me?.region?.country || '').toUpperCase();
     const order = country === 'CN' ? ['amap', 'google', 'tianditu'] : ['google', 'amap', 'tianditu'];
-    const configured = {
-      amap: amapKey ? { id: 'amap', key: amapKey } : null,
-      google: googleKey ? { id: 'google', key: googleKey } : null,
-      tianditu: tiandituKey ? { id: 'tianditu', key: tiandituKey } : null,
-    };
-    const providers = order.map((id) => configured[id]).filter(Boolean);
-    if (!providers.length) {
-      state.mapUnavailableReason = 'no_key';
-      setMapStatus('unavailable', t('mapNoKey'));
-      showMapUnavailable(t('mapNoKey'));
-      announce(t('mapSkipped'));
-      return;
-    }
+    const keys = { amap: amapKey, google: googleKey, tianditu: tiandituKey };
+    const providers = order.filter(id => keys[id]).map(id => ({id, key: keys[id]}));
     state.mapLoading = true;
-    state.mapUnavailableReason = null;
+    for (const button of elements.providerButtons) button.disabled = true;
     setMapStatus('loading', t('mapLoading'));
     hideMapUnavailable();
+    const init = mapInit = new AbortController();
     try {
-      const { createMapController } = await import('../lib/nearby/map/index.mjs');
-      let storage = null;
-      try {
-        storage = window.sessionStorage;
-      } catch {
-        storage = null;
-      }
-      const map = await createMapController({
-        container: elements.mapContainer,
-        theme: currentTheme(),
-        view: mapView(),
-        providers,
-        timeoutMs: 8000,
-        storage,
-        language: locale,
-        labels: {
-          offline: t('offline'),
-          online: t('online'),
-          self: t('self'),
-          cluster: (count) => formatNearbyCopy(copy.clusterLabel, { count }),
-        },
-        onProviderChange: (change) => {
-          if (change?.reason === 'fallback' || change?.reason === 'runtime_error') {
-            announce(t('mapProviderSwitched'));
-            setMapStatus('ready', t('mapProviderSwitched'));
-          }
-        },
-        onMapError: (error) => {
-          if (error?.code === 'map_unavailable') {
-            setMapStatus('error', t('mapFailed'));
-            showMapUnavailable(t('mapUnavailableNote'));
-            announce(t('mapAllFailed'));
-          }
-        },
-      });
-      state.map = map;
-      state.mapReady = true;
-      state.mapProvider = map.provider;
-      if (elements.mapAttribution) {
-        elements.mapAttribution.textContent = map.attribution || '';
-        elements.mapAttribution.hidden = !map.attribution;
+      if (state.map) {
+        const switched = await state.map.switchProvider(mapPreference, {order});
+        if (init.signal.aborted || !usersActive()) return;
+        updateMapSource();
+        if (!switched) return;
+      } else {
+        const { createMapController } = await import('../lib/nearby/map/index.mjs');
+        if (init.signal.aborted) return;
+        const map = await createMapController({
+          container: elements.mapContainer,
+          theme: currentTheme(),
+          view: mapView(),
+          providers,
+          provider: mapPreference,
+          signal: init.signal,
+          timeoutMs: 8000,
+          language: locale,
+          labels: {
+            offline: t('offline'),
+            online: t('online'),
+            self: t('self'),
+            cluster: count => formatNearbyCopy(copy.clusterLabel, {count}),
+          },
+          onProviderChange: ({id, reason}) => {
+            if (!state.map || !usersActive()) return;
+            updateMapSource();
+            if (!id) return;
+            hideMapUnavailable();
+            const message = reason === 'manual' ? t('mapReady') : t('mapProviderSwitched');
+            setMapStatus('ready', message);
+            announce(message);
+          },
+          onMapError: handleMapError,
+        });
+        if (init.signal.aborted || !usersActive()) { map.destroy(); return; }
+        state.map = map;
+        updateMapSource(map);
+        if (state.manualPicking) map.setManualPickMode(true, onManualPick);
       }
       setMapStatus('ready', t('mapReady'));
-      hideMapUnavailable();
-      if (state.share) {
-        try {
-          map.setView({ center: { ...state.share.center }, zoom: zoomForRadius(state.radius) }, { animate: false });
-        } catch {
-          /* initial view is best effort */
-        }
-      }
       updateMarkers();
-      if (state.manualPicking) map.setManualPickMode(true, onManualPick);
     } catch (error) {
-      state.mapReady = false;
-      state.mapUnavailableReason = error?.code === 'not_configured' ? 'no_key' : 'failed';
-      if (error?.code === 'not_configured') {
-        setMapStatus('unavailable', t('mapNoKey'));
-        showMapUnavailable(t('mapNoKey'));
-        announce(t('mapSkipped'));
-      } else {
-        setMapStatus('error', t('mapFailed'));
-        showMapUnavailable(t('mapFallback'));
-        announce(t('mapAllFailed'));
+      if (!init.signal.aborted) {
+        updateMapSource();
+        handleMapError(error);
       }
     } finally {
-      state.mapLoading = false;
+      if (mapInit === init) {
+        state.mapLoading = false;
+        for (const button of elements.providerButtons) button.disabled = false;
+      }
     }
   }
 
   function retryMap() {
-    clearProviderFailureMarks();
     void initMap(true);
+  }
+
+  function showSourceOptions(open) {
+    if (!elements.mapSourceOptions) return;
+    elements.mapSourceOptions.hidden = !open;
+    elements.mapSourceToggle.setAttribute('aria-expanded', String(open));
   }
 
   function onManualPick({ lat, lng }) {
@@ -1332,11 +1349,6 @@ function initNearbyPage(root) {
     if (!state.viewer || !state.consent?.granted || state.stoppingShare) return;
     const revision = state.locationRevision;
     try {
-      const profile = {};
-      const displayName = state.me?.viewer?.displayName || state.share?.profile?.displayName || '';
-      const avatarUrl = state.me?.viewer?.avatarUrl || state.share?.profile?.avatarUrl || null;
-      if (displayName) profile.displayName = displayName;
-      if (avatarUrl) profile.avatarUrl = avatarUrl;
       const result = await request('/share', {
         method: 'PUT',
         body: {
@@ -1344,7 +1356,6 @@ function initNearbyPage(root) {
           accuracyM,
           source,
           consentVersion: state.config?.consentVersion || 'v1',
-          profile,
         },
       });
       if (revision !== state.locationRevision) return;
@@ -1512,9 +1523,10 @@ function initNearbyPage(root) {
     if (elements.manualPicker) elements.manualPicker.dataset.state = '';
     if (state.map && state.mapReady) {
       state.map.setManualPickMode(false, null);
-      state.map.setActiveCell(null);
+      state.map.setActiveCell(state.share?.cell || null);
     }
-    renderNoLocation();
+    if (!state.share) renderNoLocation();
+    else updateMarkers();
   }
 
   async function confirmManualPick() {
@@ -1588,12 +1600,33 @@ function initNearbyPage(root) {
       state.map.setActiveCell(null);
       state.selectedId = null;
       state.focusedOutside = null;
-      for (const button of $('[data-user-id]')) {
+      for (const button of $$('[data-user-id]')) {
         button.dataset.selected = 'false';
         button.setAttribute('aria-selected', 'false');
+        button.setAttribute('aria-pressed', 'false');
       }
       updateMarkers();
     });
+    elements.mapSourceToggle?.addEventListener('click', () => {
+      showSourceOptions(elements.mapSourceOptions.hidden);
+    });
+    elements.mapSource?.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || elements.mapSourceOptions.hidden) return;
+      showSourceOptions(false);
+      elements.mapSourceToggle.focus();
+    });
+    document.addEventListener('click', event => {
+      if (elements.mapSource && !elements.mapSource.contains(event.target)) showSourceOptions(false);
+    }, {signal: pageEvents.signal});
+    for (const button of elements.providerButtons) {
+      button.addEventListener('click', () => {
+        mapPreference = button.dataset.providerOption;
+        try { window.localStorage.setItem(MAP_SOURCE_KEY, mapPreference); } catch { /* optional */ }
+        showSourceOptions(false);
+        elements.mapSourceToggle?.focus();
+        retryMap();
+      });
+    }
     elements.shareManagerOpen?.addEventListener('click', () => openShareManager());
     elements.mapRetry?.addEventListener('click', () => retryMap());
     elements.mapRetryInline?.addEventListener('click', () => retryMap());
@@ -1674,18 +1707,18 @@ function initNearbyPage(root) {
     window.addEventListener('kamitsubaki-account-state', (event) => {
       const viewer = event.detail?.viewer;
       if (!viewer) {
-        renderLogin();
+        if (event.detail && event.detail.auth !== 'checking' && usersActive()) renderLogin();
       } else if (state.viewer?.id && viewer.userId !== state.viewer.id) {
         renderLogin();
         window.location.reload();
       }
-    });
+    }, {signal: pageEvents.signal});
     window.addEventListener('kamitsubaki-auth-changed', () => {
-      if (!state.viewer) void loadPage();
-    });
+      if (!state.viewer && usersActive()) void loadPage();
+    }, {signal: pageEvents.signal});
 
     document.addEventListener('visibilitychange', () => {
-      if (!state.viewer) return;
+      if (!state.viewer || !usersActive()) return;
       if (document.hidden) {
         if (state.refreshTimer) {
           window.clearTimeout(state.refreshTimer);
@@ -1700,7 +1733,7 @@ function initNearbyPage(root) {
         setSync('ok');
       }
       scheduleRefresh();
-    });
+    }, {signal: pageEvents.signal});
 
     const observer = new MutationObserver(() => {
       if (state.map && state.mapReady) {
@@ -1713,18 +1746,32 @@ function initNearbyPage(root) {
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-    window.addEventListener('pagehide', () => {
-      if (state.refreshTimer) window.clearTimeout(state.refreshTimer);
-      if (state.syncTimer) window.clearInterval(state.syncTimer);
+    const pause = () => {
+      listRequest?.abort();
+      state.pendingRefresh = false;
+      window.clearTimeout(announceTimer);
+      window.clearTimeout(state.refreshTimer);
+      window.clearInterval(state.syncTimer);
       state.refreshTimer = null;
       state.syncTimer = null;
-    });
-    window.addEventListener('pageshow', (event) => {
-      if (!event.persisted) return;
-      state.destroyed = false;
-      checkSyncAge();
-      if (state.share) void refreshList({ quiet: true });
-    });
+    };
+    window.addEventListener('pagehide', pause, {signal: pageEvents.signal});
+    window.addEventListener('pageshow', event => {
+      if (event.persisted && usersActive()) {
+        checkSyncAge();
+        if (state.share) void refreshList({quiet:true});
+      }
+    }, {signal: pageEvents.signal});
+    document.addEventListener('astro:before-swap', () => {
+      state.destroyed = true;
+      invalidateLocationActions();
+      state.refreshSeq++;
+      pause();
+      pageEvents.abort();
+      mapInit?.abort();
+      observer.disconnect();
+      state.map?.destroy();
+    }, {once:true, signal:pageEvents.signal});
   }
 
   /* ---------------------------------------------------------------- */
@@ -1734,9 +1781,11 @@ function initNearbyPage(root) {
   syncRadiusButtons();
   if (elements.onlineOnly) elements.onlineOnly.checked = state.onlineOnly;
   setPanelExpanded(false);
+  updateMapSource();
   bindEvents();
   root.addEventListener('nearby-mode-change', () => {
     if (root.dataset.nearbyMode === 'users') {
+      updateMapSource();
       void loadPage();
       return;
     }
@@ -1746,7 +1795,18 @@ function initNearbyPage(root) {
       if (dialog?.open) closeDialog(dialog);
     }
     window.clearTimeout(state.refreshTimer);
+    window.clearInterval(state.syncTimer);
+    listRequest?.abort();
+    state.pendingRefresh = false;
+    state.refreshSeq++;
     state.refreshTimer = null;
+    state.syncTimer = null;
+    if (state.mapLoading && !state.map) {
+      mapInit?.abort();
+      state.mapLoading = false;
+      for (const button of elements.providerButtons) button.disabled = false;
+    }
+    showSourceOptions(false);
   });
   renderCounts();
   void loadPage();

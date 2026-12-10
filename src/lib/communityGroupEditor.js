@@ -125,7 +125,7 @@ export function initCommunityGroupEditor(root) {
     const headers = {Accept: 'application/json'};
     if (body) headers['content-type'] = 'application/json';
     if (auth && owner) headers['x-community-group-account'] = owner;
-    const response = await fetch(groupsApi + path, {headers, credentials: auth ? 'include' : 'omit',
+    const response = await fetch(groupsApi + path, {headers, credentials: 'include',
       signal: AbortSignal.timeout(15000), ...(body ? {method: 'POST', body: JSON.stringify(body)} : {})});
     if (token !== epoch || auth && owner !== (state.viewer?.userId || '')) throw Error('account_changed');
     const result = await response.json();

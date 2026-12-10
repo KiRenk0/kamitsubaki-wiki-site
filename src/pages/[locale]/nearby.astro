@@ -19,7 +19,7 @@ const c = nearbyCopy(locale);
 const g = communityGroupsCopy(locale);
 const applyHref = `/${locale}/community/groups/apply/`;
 const activityApi = import.meta.env.PUBLIC_COMMUNITY_API_URL || import.meta.env.PUBLIC_GALLERY_API_URL || 'https://api.kamitsubaki.wiki';
-const apiBase = import.meta.env.PUBLIC_NEARBY_API_BASE || '';
+const apiBase = import.meta.env.PUBLIC_NEARBY_API_BASE || (import.meta.env.DEV ? '' : 'https://api.kamitsubaki.wiki');
 const tiandituKey = import.meta.env.PUBLIC_TIANDITU_KEY || '';
 const googleKey = import.meta.env.PUBLIC_GOOGLE_MAPS_KEY || '';
 const amapKey = import.meta.env.PUBLIC_AMAP_KEY || '';
@@ -43,7 +43,7 @@ const radiusLabels: Record<number, string> = { 100: c.radius100, 500: c.radius50
     data-nearby
     data-nearby-mode="groups"
     data-activity-api={activityApi}
-    data-groups-api-base={import.meta.env.PUBLIC_COMMUNITY_GROUPS_API_BASE || ''}
+    data-groups-api-base={import.meta.env.PUBLIC_COMMUNITY_GROUPS_API_BASE || (import.meta.env.DEV ? '' : 'https://api.kamitsubaki.wiki')}
     data-locale={locale}
     data-api-base={apiBase}
     data-tianditu-key={tiandituKey}
@@ -141,6 +141,16 @@ const radiusLabels: Record<number, string> = { 100: c.radius100, 500: c.radius50
         <WorkspaceButton type="button" data-recenter aria-label={c.locateAgain} title={c.locateAgain}>
           <span aria-hidden="true">◎</span>
         </WorkspaceButton>
+        <div class="nearby-map-source" data-map-source>
+          <button type="button" data-ui-custom data-map-source-toggle aria-label={c.mapSource} aria-expanded="false" aria-controls="nearby-map-source-options">
+            <span data-map-source-label>{c.mapAuto}</span><span aria-hidden="true">▾</span>
+          </button>
+          <div id="nearby-map-source-options" data-map-source-options role="group" aria-label={c.mapSource} hidden>
+            {Object.entries({auto:c.mapAuto, amap:'AMap', google:'Google Maps', tianditu:c.mapTianditu}).map(([id, label]) => (
+              <button type="button" data-ui-custom data-provider-option={id} aria-pressed={id === 'auto' ? 'true' : 'false'}>{label}</button>
+            ))}
+          </div>
+        </div>
         <label data-nearby-online-only>
           <WorkspaceControl type="checkbox" data-online-only />
           <span>{c.onlineOnly}</span>

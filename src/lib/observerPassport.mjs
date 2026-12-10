@@ -86,15 +86,15 @@ export function buildPassportCatalog(registry, locale, sources = {}) {
       const key = `${subject}:${live ? 'live' : 'cover'}`;
       if ((coversPerSubject.get(key) ?? 0) >= (live ? 1 : 2)) continue;
       coversPerSubject.set(key, (coversPerSubject.get(key) ?? 0) + 1);
-      add({ ...metadata, id, src, mediaType: live ? 'live' : 'cover' });
+      add({ ...metadata, id, src, mediaType: live ? 'event' : 'cover' });
     } else if (['portrait', 'promo', 'live'].includes(mediaType)) {
-      add({ ...metadata, id, src });
+      add({ ...metadata, id, src, mediaType: mediaType === 'live' ? 'event' : mediaType });
     }
   }
   for (const { id, image: src, name, labels } of galleryEntities) {
     add({ id: `entity-${id}`, src, title: labels?.[locale] ?? name, mediaType: 'portrait', entityIds: [id], sourceTitle: name });
   }
-  const visualOrder = ['portrait', 'promo', 'live', 'cover'];
+  const visualOrder = ['portrait', 'promo', 'event', 'cover'];
   catalog.backgrounds = [...backgrounds.values()].sort((a, b) =>
     visualOrder.indexOf(a.mediaType) - visualOrder.indexOf(b.mediaType) || a.title.localeCompare(b.title, locale));
   return catalog;

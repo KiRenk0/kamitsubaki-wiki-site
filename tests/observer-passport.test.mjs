@@ -11,7 +11,7 @@ import {
   PASSPORT_BACKUP_LIMIT, PASSPORT_DEFAULT_ACCENT, buildPassportCatalog, emptyPassport, exportPassport, formatPassportCard,
   importPassport, isPassportDate, passportMonths, passportStats, validatePassport,
 } from '../src/lib/observerPassport.mjs';
-import { renderPassportPoster } from '../src/lib/observerPassportPoster.mjs';
+import { renderPassportPng, renderPassportPoster } from '../src/lib/observerPassportPoster.mjs';
 import {
   PASSPORT_LOCAL_IMAGE_LIMIT, loadPassportBackground, mountPassportBackground, validateLocalPassportImage,
 } from '../src/scripts/observerPassportBackground.js';
@@ -81,7 +81,8 @@ test('all five localized catalogs use real registry IDs and provide a LABs entry
     const json = JSON.stringify(localized);
     assert.ok(Buffer.byteLength(json) < 448 * 1024, `${locale}: ${Buffer.byteLength(json)} bytes`);
     assert.doesNotMatch(json, /"(?:body|notes|credits|performers|tracks|sourceUrl)"\s*:/);
-    assert.deepEqual(new Set(localized.backgrounds.map(({ mediaType }) => mediaType)), new Set(['portrait', 'promo', 'live', 'cover']));
+    assert.deepEqual(new Set(localized.backgrounds.map(({ mediaType }) => mediaType)), new Set(['portrait', 'promo', 'event', 'cover']));
+    assert.deepEqual(Object.keys(observerPassportCopy(locale).imageTypes).sort(), ['cover', 'event', 'portrait', 'promo', 'setting']);
     assert.equal(new Set(localized.backgrounds.map(({ src }) => src)).size, localized.backgrounds.length);
     assert.ok(localized.backgrounds.every(({ src, credit }) => src.startsWith('/images/') && credit));
     assert.equal(featuresFor(locale, 'labs').find(({ id }) => id === 'passport').href, `/${locale}/labs/passport/`);
@@ -275,7 +276,7 @@ function recordPoster({ blur = false } = {}) {
     fillText: (...args) => drawn.push(args),
     fillRect: (...args) => fills.push([ctx.fillStyle, ...args]),
     drawImage: (...args) => images.push([ctx.globalAlpha, ...args]),
-    save() {}, restore() { ctx.globalAlpha = 1; },
+    clearRect() {}, save() {}, restore() { ctx.globalAlpha = 1; },
     strokeRect() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, arc() {},
     createLinearGradient: () => {
       const stops = [];
@@ -350,6 +351,54 @@ test('both 1600 × 900 sides use their own image, composition, credit and transl
     assert.ok(local.fills.some(([style]) => style === `rgba(250, 247, 242, ${side === 'front' ? .95 : .8075})`));
     assert.ok(local.drawn.every(([value]) => !/BG:|private-photo/.test(value)));
   }
+});
+
+test('passport export retries a tainted composite on fresh canvases and returns one full-size PNG', async () => {
+  const copy = observerPassportCopy('en');
+  const stats = passportStats(passport, catalog);
+  const encoded = [];
+  const document = {
+    createElement() {
+      const { canvas, ctx } = recordPoster();
+      canvas.tainted = false;
+      ctx.drawImage = (source) => { canvas.tainted ||= source.tainted; };
+      canvas.toBlob = (done, type) => {
+        encoded.push(canvas);
+        if (canvas.tainted) throw new DOMException('Canvas is tainted', 'SecurityError');
+        done(new Blob(['png'], { type }));
+      };
+      return canvas;
+    },
+  };
+  const image = { naturalWidth: 1600, naturalHeight: 900, tainted: true };
+  const { blob, usedFallback } = await renderPassportPng(document, passport, stats, copy,
+    ['front', 'back'], 'en', [{ image }, {}]);
+  assert.equal(usedFallback, true);
+  assert.equal(blob.type, 'image/png');
+  assert.equal(encoded.length, 2);
+  assert.notEqual(encoded[0], encoded[1]);
+  assert.deepEqual(encoded.map(({ width, height }) => [width, height]), [[1600, 1800], [1600, 1800]]);
+  assert.deepEqual(encoded.map(({ tainted }) => tainted), [true, false]);
+});
+
+test('front redraws reuse the blur canvas and give long name and faction labels distinct space', () => {
+  const front = recordPoster({ blur: true });
+  let created = 0;
+  front.canvas.ownerDocument.createElement = () => {
+    created++;
+    return front.offscreen.canvas;
+  };
+  const copy = { ...observerPassportCopy('en'), nickname: 'Nickname'.repeat(10) };
+  const profile = { ...passport, faction: 'Faction'.repeat(10) };
+  const stats = passportStats(profile, catalog);
+  const art = { image: { naturalWidth: 1600, naturalHeight: 900 } };
+  renderPassportPoster(front.canvas, profile, stats, copy, 'front', 'en', art);
+  renderPassportPoster(front.canvas, profile, stats, copy, 'front', 'en', art);
+  assert.equal(created, 1);
+  const [name, faction] = front.drawn.filter(([, , y]) => y === 121);
+  assert.match(name[0], /^NAME \/\/ .*…$/);
+  assert.match(faction[0], /^Faction.*…$/);
+  assert.ok(name[1] + front.ctx.measureText(name[0]).width < faction[1] - front.ctx.measureText(faction[0]).width);
 });
 
 test('remote backgrounds request the 960px transform anonymously and fail closed to the grid', async () => {

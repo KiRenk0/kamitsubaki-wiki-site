@@ -83,7 +83,7 @@ test('consent, share, list and nearest round-trip through the HTTP router', asyn
   assert.equal(shared.status, 200);
   const saved = await shared.json();
   assert.equal(saved.share.cell, 'wtw3sjq');
-  assert.equal(saved.share.profile.displayName, 'HTTP user');
+  assert.equal(saved.share.profile.displayName, 'DEV dev-a');
 
   const list = await handle(request('/api/nearby/list?radius=1000', { headers: dev() }));
   assert.equal(list.status, 200);
@@ -194,4 +194,16 @@ test('presence heartbeat and end work through the router', async () => {
   const summary = await handle(request('/api/nearby/presence/summary', { headers: dev() }));
   assert.equal(summary.status, 200);
   assert.equal((await summary.json()).globalOnline, 0);
+});
+
+test('credentialed callers can read a validation error and its CORS headers', async () => {
+  const origin='https://wiki.example';
+  const handle=await handler({NEARBY_ALLOWED_ORIGINS:origin});
+  const response=await handle(request('/api/nearby/presence/heartbeat',{
+    method:'POST',body:{sessionId:'bad'},headers:dev({origin}),
+  }));
+  assert.equal(response.status,400);
+  assert.equal(response.headers.get('access-control-allow-origin'),origin);
+  assert.equal(response.headers.get('access-control-allow-credentials'),'true');
+  assert.equal((await response.json()).error.code,'invalid_session');
 });

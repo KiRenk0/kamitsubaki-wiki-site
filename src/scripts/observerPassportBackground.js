@@ -106,8 +106,8 @@ export function mountPassportBackground(root, { api, catalog, artists, copy, get
     if (previous && previous !== art && previous !== localArt[otherSide(side)]) URL.revokeObjectURL(previous.url);
   }
 
-  function setBackground(side, background) {
-    update({ ...getPassport().backgrounds, [side]: background });
+  function setBackground(side, background, options) {
+    update({ ...getPassport().backgrounds, [side]: background }, options);
     sync();
   }
 
@@ -235,7 +235,7 @@ export function mountPassportBackground(root, { api, catalog, artists, copy, get
     return eligible.map((id) => {
       const params = new URLSearchParams({ offset: String(offsets.get(id) ?? 0) });
       if (id) params.set('entity', id);
-      if (type.value) params.set('type', type.value === 'live' ? 'event' : type.value);
+      if (type.value) params.set('type', type.value);
       if (query.value.trim()) params.set('q', query.value.trim());
       return { id, params };
     });
@@ -263,7 +263,6 @@ export function mountPassportBackground(root, { api, catalog, artists, copy, get
       for (const item of Array.isArray(items) ? items : []) {
         const record = passportGalleryItem(item, api);
         if (!record) continue;
-        if (record.mediaType === 'event') record.mediaType = 'live';
         if (!known.has(record.src)) known.set(record.src, record);
         remote.push(record);
       }
@@ -346,7 +345,7 @@ export function mountPassportBackground(root, { api, catalog, artists, copy, get
   });
   for (const slider of sliders) {
     slider.addEventListener('input', () => {
-      setBackground(activeSide, { ...current(), [slider.dataset.backgroundField]: Number(slider.value) });
+      setBackground(activeSide, { ...current(), [slider.dataset.backgroundField]: Number(slider.value) }, { deferSave: true });
     });
   }
 

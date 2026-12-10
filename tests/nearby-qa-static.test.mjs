@@ -61,38 +61,35 @@ test('geolocation permissions are opened only for the five localized nearby rout
   assert.deepEqual(scoped.map((block) => block.path).sort(), expectedPaths, 'geolocation=(self) must exist only for nearby routes');
   const globalRule = parsed.find((block) => block.path === '/*');
   assert.ok(globalRule, 'global header block is missing');
-  assert.doesNotMatch(globalRule.lines, /geolocation=/, 'the site-wide default must not conflict with the nearby geolocation allowlist (multiple Permissions-Policy headers intersect)');
-  for (const block of scoped) assert.match(block.lines, /camera=\(\), microphone=\(\), geolocation=\(self\)/, `${block.path} keeps the other permissions denied`);
+  assert.match(globalRule.lines, /Permissions-Policy: camera=\(\), microphone=\(\), geolocation=\(\), payment=\(\), usb=\(\)/);
+  for (const block of scoped) {
+    assert.ok(parsed.indexOf(block) > parsed.indexOf(globalRule));
+    assert.match(block.lines, /! Permissions-Policy\r?\n\s+Permissions-Policy: camera=\(\), microphone=\(\), geolocation=\(self\), payment=\(\), usb=\(\)/);
+  }
 });
 
 test('the site-wide presence heartbeat is mounted once per BaseLayout page and covers every layout', () => {
   assert.equal((baseLayout.match(/import NearbyPresence from/g) || []).length, 1);
   assert.equal((baseLayout.match(/<NearbyPresence \/>/g) || []).length, 1);
   assert.match(presenceComponent, /data-nearby-presence/);
-  assert.match(presenceComponent, /import '\.\.\/scripts\/nearbyPresence\.js'/);
+  assert.match(presenceComponent, /startNearbyPresence\(\{apiBase:/);
   assert.match(workspaceLayout, /import BaseLayout from '\.\/BaseLayout\.astro'/);
   assert.match(docsLayout, /import BaseLayout from '\.\/BaseLayout\.astro'/);
   assert.match(workspaceLayout, /<BaseLayout/);
   assert.match(docsLayout, /<BaseLayout/);
 });
 
-test('the presence client boots once per page, probes login once, and never reads location', () => {
-  assert.doesNotMatch(presence, /geolocation|navigator\.geolocation|latitude|longitude|coords/i);
-  assert.match(presence, /fetchJson\('me'/);
-  assert.equal((presence.match(/^ {2}void boot\(\);$/gm) || []).length, 1, 'boot must be scheduled once at module start');
-  assert.equal((presence.match(/'me'/g) || []).length, 1, 'there must be a single viewer probe implementation');
-  assert.match(presence, /scheduleRetry/, 'a transient 503 must have a retry path');
-  assert.match(presence, /determineViewer[\s\S]*?startHeartbeat\(viewerId\)/);
-  for (const call of ['presence/heartbeat', 'presence/end']) {
-    assert.ok(presence.includes(call), `missing ${call}`);
-  }
-  assert.match(presence, /body: JSON\.stringify\(\{ sessionId: sendingSession \}\)/);
-  assert.doesNotMatch(presence, /body: JSON\.stringify\(\{[^}]*latitude/, 'heartbeat body must not include coordinates');
+test('presence starts after verified account state and its heartbeat body has no location', () => {
+  assert.doesNotMatch(presence, /geolocation|latitude|longitude|coords/);
+  assert.match(presence, /kamitsubaki-account-state/);
+  assert.match(presence, /presence\/heartbeat/);
+  assert.doesNotMatch(presence, /nearby\/me|presence\/end/);
+  assert.match(presence, /JSON\.stringify\(\{sessionId: currentSession\}\)/);
 });
 
 test('client uses the shared default interval and validates updates from the service', () => {
   assert.match(presence, /DEFAULT_PRESENCE_TIMING\.heartbeatSeconds \* 1000/);
-  assert.match(presence, /isValidPresenceTiming\(intervalSeconds, timeoutSeconds\)/);
+  assert.match(presence, /isValidPresenceTiming\(data\?\.intervalSeconds, data\?\.timeoutSeconds\)/);
   assert.ok(NEARBY_DEFAULTS.presenceTimeoutSeconds >= 2 * NEARBY_DEFAULTS.heartbeatSeconds);
 });
 
@@ -120,7 +117,8 @@ test('map failure never blocks the list or filters (degraded mode ordering)', ()
   assert.match(script, /await Promise\.all\(\[initMap\(\), refreshList\(\)\]\)/);
   const initMap = script.slice(script.indexOf('async function initMap'), script.indexOf('function retryMap'));
   assert.match(initMap, /catch \(error\)/);
-  assert.match(initMap, /showMapUnavailable/);
+  assert.match(initMap, /handleMapError/);
+  assert.match(script, /function handleMapError[\s\S]*?showMapUnavailable/);
   const refreshList = script.slice(script.indexOf('async function refreshList'), script.indexOf('function scheduleRefresh'));
   assert.doesNotMatch(refreshList, /state\.map|state\.mapReady/, 'list refresh must not depend on the map being ready');
   const renderListState = script.slice(script.indexOf('function renderListState'), script.indexOf('function selfCardItem'));
@@ -160,7 +158,7 @@ test('every DOM hook queried by the page script exists in the page markup', () =
 });
 
 test('the page script is idempotent under duplicate script evaluation', () => {
-  assert.match(script, /root\.dataset\.nearbyReady !== 'true'/);
+  assert.match(script, /if \(!root \|\| root\.dataset\.nearbyReady === 'true'\) return/);
   assert.match(script, /root\.dataset\.nearbyReady = 'true'/);
 });
 

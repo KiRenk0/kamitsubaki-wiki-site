@@ -1774,3 +1774,36 @@ html body .nearby-page .nearby-groups-vector :is([data-subdivision], [data-subdi
     min-height: 44px;
   }
 }
+
+.nearby-map-source { position: relative; align-self: center; }
+.nearby-map-source button[data-ui-custom] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.875rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--obs-border);
+  border-radius: 999px;
+  background: var(--obs-surface-1);
+  color: var(--theme-fg);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+[data-map-source-options]:not([hidden]) {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 0.25rem);
+  inset-inline-start: 0;
+  display: grid;
+  min-width: max-content;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border: 1px solid var(--obs-border);
+  border-radius: 0.75rem;
+  background: var(--obs-surface-1);
+  box-shadow: var(--obs-card-shadow);
+}
+.nearby-map-source button:is(:hover, [aria-pressed='true'], [data-active-provider]) {
+  border-color: var(--ui-color-accent);
+}
+.nearby-map-source button:focus-visible { outline: 2px solid var(--ui-color-accent); }

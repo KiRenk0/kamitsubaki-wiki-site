@@ -4,6 +4,7 @@ import { loadEnv } from 'vite';
 import searchIndex from './scripts/search-index-integration.mjs';
 import pagefind from './scripts/pagefind-integration.mjs';
 import localPagefind from './scripts/local-pagefind-plugin.mjs';
+import localObserverMap from './scripts/local-observer-map-plugin.mjs';
 import {visualExplorerProxy} from './scripts/visual-explorer-proxy.mjs';
 import { productionOrigin } from './src/lib/searchMetadata.mjs';
 
@@ -16,8 +17,8 @@ const { PUBLIC_SITE_URL } = loadEnv(process.env.NODE_ENV || 'production', proces
 const nearbyDevProxy = process.env.NEARBY_DEV_SERVER === '1'
   ? {
       '/api/nearby': {target: process.env.NEARBY_DEV_API || 'http://127.0.0.1:8788', changeOrigin: true},
-      '/api/community-groups': {target: process.env.NEARBY_DEV_API || 'http://127.0.0.1:8788'},
-      '/_AMapService': {target: process.env.NEARBY_DEV_API || 'http://127.0.0.1:8788'},
+      '/api/community-groups': {target: process.env.NEARBY_DEV_API || 'http://127.0.0.1:8788', changeOrigin: true},
+      '/_AMapService': {target: process.env.NEARBY_DEV_API || 'http://127.0.0.1:8788', changeOrigin: true},
     }
   : {};
 const excludeLegacyMapSecret = {
@@ -65,7 +66,7 @@ export default defineConfig({
       watch: { ignored: ['**/.local/**', '**/.pnpm-store/**', '**/.wrangler/**', '**/dist/**'] },
       proxy: {...visualExplorerProxy(), ...nearbyDevProxy},
     },
-    plugins: [excludeLegacyMapSecret, workspaceBoundary(), localPagefind(), fallbackFontDisplay(), tailwindcss()],
+    plugins: [excludeLegacyMapSecret, workspaceBoundary(), localPagefind(), localObserverMap(), fallbackFontDisplay(), tailwindcss()],
   },
   markdown: {
     syntaxHighlight: false,

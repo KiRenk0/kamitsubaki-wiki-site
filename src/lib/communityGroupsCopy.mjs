@@ -1,3 +1,4 @@
+import {safeDisplayName} from './communityLocationFormat.mjs';
 import { GROUP_LOCALES } from './communityGroupsSchema.mjs';
 import { convertChineseValue, isTraditionalChineseLocale } from './traditionalChinese.mjs';
 
@@ -66,6 +67,16 @@ const phrases = {
   sectionType: ['提交类型与平台', '申請の種類とプラットフォーム', 'Submission type and platform'],
   sectionDetails: ['群聊资料与多语言', 'グループ情報と翻訳', 'Group details and translations'],
   sectionLocation: ['地域与主题范围', '地域とテーマ', 'Location and topics'],
+  eventsPartial: ['部分活动暂时无法同步。','一部のイベントを取得できませんでした。','Some events could not be loaded.'],
+  reviewKindCreate: ['新建','新規','New'],
+  reviewKindUpdate: ['更新','更新','Update'],
+  reviewKindArchive: ['下架','掲載終了','Removal'],
+  reviewCurrent: ['当前已收录的群组','現在掲載中のグループ','Current listing'],
+  reviewSubmitted: ['申请预览','申請のプレビュー','Submission preview'],
+  reviewDecisionConfirm: ['确认提交这项审核决定？','この審査結果を確定しますか？','Submit this review decision?'],
+  reviewArchiveConfirm: ['批准后，此群组会从公开目录下架。','承認すると、このグループは公開一覧から削除されます。','Approval will remove this group from the public directory.'],
+  reviewCancel: ['取消','キャンセル','Cancel'],
+  reviewRateLimited: ['操作过于频繁，请稍后重试。','操作が多すぎます。しばらくしてから再試行してください。','Too many requests. Try again shortly.'],
   sectionProof: ['核验依据（仅管理员可见）', '確認資料（管理者のみ閲覧可）', 'Verification details (reviewers only)'],
   kind: ['提交类型', '申請の種類', 'Submission type'],
   create: ['登记新同好群', '新規グループの登録', 'Register a new group'],
@@ -133,9 +144,8 @@ export const communityGroupsDictionaries = Object.freeze(Object.fromEntries(GROU
 export const communityGroupsCopy = locale => communityGroupsDictionaries[locale] || communityGroupsDictionaries.zh;
 
 export function communityGroupRegionNames(locale) {
-  const names = new Intl.DisplayNames([locale], {type: 'region'});
   const {taiwan} = communityGroupsCopy(locale);
-  return code => code === 'TW' ? taiwan : names.of(code);
+  return code => code === 'TW' ? taiwan : safeDisplayName(code, locale, 'region');
 }
 
 export function groupUsesOriginal(field, group, locale) {

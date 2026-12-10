@@ -4,8 +4,7 @@
 #   npx wrangler d1 create kamitsubaki-wiki-nearby
 # Apply migrations with:
 #   npx wrangler d1 migrations apply NEARBY_DB --remote --config nearby-service/wrangler.toml
-# The production Pages project binds the same database as NEARBY_DB in the
-# Cloudflare dashboard (Settings -> Functions -> D1 database bindings).
+# Bind NEARBY_DB on the backend serving the Nearby API.
 name = "kamitsubaki-wiki"
 pages_build_output_dir = "../dist"
 compatibility_date = "2025-01-01"
@@ -19,13 +18,7 @@ migrations_dir = "migrations"
 # COMMUNITY_GROUPS_DB: optional D1 binding for the fan group directory.
 # It falls back to NEARBY_DB. Apply migrations/0002_community_groups.sql to the database used by the directory.
 # COMMUNITY_GROUPS_REVIEWERS: comma-separated account IDs in the server environment.
-# PUBLIC_COMMUNITY_GROUPS_API_BASE: optional frontend build-time API base, blank for same-origin.
-# COMMUNITY_GROUPS_UPSTREAM_URL: optional HTTPS Pages proxy upstream, falling back to NEARBY_UPSTREAM_URL.
+# PUBLIC_COMMUNITY_GROUPS_API_BASE: frontend build-time API base, defaults to https://api.kamitsubaki.wiki in production.
 # Set NEARBY_ALLOWED_ORIGINS on the API for browser calls from other origins.
-# COMMUNITY_GROUPS_PROXY_SECRET: use the same server-side secret on Pages and the upstream
-# when proxying reports across Cloudflare zones, so visitor hashes survive the proxy hop.
-
-# Optional local browser validation of the Pages Function:
-#   npx wrangler pages dev ../dist --d1=NEARBY_DB --config nearby-service/wrangler.toml
 # Local Node verification does not need this file:
 #   node scripts/nearby-dev-server.mjs --seed

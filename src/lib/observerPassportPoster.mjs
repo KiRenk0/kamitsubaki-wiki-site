@@ -4,6 +4,7 @@ import {
 
 const width = 1600;
 const height = 900;
+const blurCanvases = new WeakMap();
 const palettes = {
   obsidian: { base: '#111216', overlay: '17, 18, 22', panelRgb: '16, 18, 23', text: '#faf8f5', muted: '#d4d2df', line: '#858590', grid: '#23242b' },
   paper: { base: '#f4f0e8', overlay: '244, 240, 232', panelRgb: '250, 247, 242', text: '#222027', muted: '#46414c', line: '#8a828c', grid: '#e4ddd1' },
@@ -17,6 +18,37 @@ export function passportPosterFonts(locale) {
     sans: `"Noto Sans ${language} Variable", ${cjk}, sans-serif`,
     mono: `"JetBrains Mono", Consolas, "Noto Sans ${language} Variable", monospace`,
   };
+}
+
+export async function renderPassportPng(document, passport, stats, copy, sides, locale, backgrounds) {
+  function paint(arts) {
+    const panels = sides.map((side, index) => {
+      const canvas = document.createElement('canvas');
+      renderPassportPoster(canvas, passport, stats, copy, side, locale, arts[index]);
+      return canvas;
+    });
+    if (panels.length === 1) return panels[0];
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height * panels.length;
+    const context = canvas.getContext('2d');
+    panels.forEach((panel, index) => context.drawImage(panel, 0, index * height));
+    return canvas;
+  }
+
+  function encode(canvas) {
+    return new Promise((resolve, reject) => canvas.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error('Empty PNG'));
+    }, 'image/png'));
+  }
+
+  try {
+    return { blob: await encode(paint(backgrounds)), usedFallback: false };
+  } catch (error) {
+    if (error.name !== 'SecurityError' || !backgrounds.some(art => art.image)) throw error;
+    return { blob: await encode(paint([])), usedFallback: true };
+  }
 }
 
 function drawCover(ctx, image, { zoom = 100, focusX, focusY }, bleed = 0) {
@@ -55,14 +87,20 @@ export function renderPassportPoster(canvas, passport, stats, copy, side = 'fron
   const alpha = passport.panelOpacity / 100;
   const dim = sideBg.dim / 100;
   const image = background.image?.naturalWidth && background.image?.naturalHeight ? background.image : null;
-  const blurCanvas = front && image && 'filter' in ctx ? canvas.ownerDocument?.createElement('canvas') : null;
-  if (blurCanvas) {
-    blurCanvas.width = width;
-    blurCanvas.height = height;
+  let blurCanvas = null;
+  if (front && image && 'filter' in ctx && canvas.ownerDocument) {
+    blurCanvas = blurCanvases.get(canvas);
+    if (!blurCanvas) {
+      blurCanvas = canvas.ownerDocument.createElement('canvas');
+      blurCanvas.width = width;
+      blurCanvas.height = height;
+      blurCanvases.set(canvas, blurCanvas);
+    }
   }
   const blurContext = blurCanvas?.getContext('2d');
   const blurred = blurContext && 'filter' in blurContext ? blurCanvas : null;
   if (blurred) {
+    blurContext.clearRect(0, 0, width, height);
     blurContext.filter = 'blur(14px)';
     drawCover(blurContext, image, sideBg, 28);
   }
@@ -136,7 +174,7 @@ export function renderPassportPoster(canvas, passport, stats, copy, side = 'fron
     label(value, x, y + 12, span);
   }
 
-  function panel(x, y, w, h, title) {
+  function panel(x, y, w, h, title, titleWidth = w - 32) {
     if (blurred) {
       ctx.save();
       ctx.globalAlpha = Math.min(1, alpha * 1.1);
@@ -146,7 +184,7 @@ export function renderPassportPoster(canvas, passport, stats, copy, side = 'fron
     fill(`rgba(${colors.panelRgb}, ${alpha})`, x, y, w, h);
     frame(x, y, w, h);
     fill(accent, x + 1, y, 28, 2);
-    text(title, x + 16, y + 13, w - 32, { size: 14.5, weight: 500, family: mono, color: colors.muted });
+    text(title, x + 16, y + 13, titleWidth, { size: 14.5, weight: 500, family: mono, color: colors.muted });
   }
 
   function paintBase() {
@@ -195,8 +233,11 @@ export function renderPassportPoster(canvas, passport, stats, copy, side = 'fron
       text(value, x + 16, y + 39, w - 32, style);
     }
 
-    panel(52, 108, 444, 118, `NAME // ${copy.nickname}`);
-    text(passport.faction, 480, 121, 238, { size: 14, color: colors.muted, align: 'right' });
+    const faction = passport.faction.trim() || '—';
+    ctx.font = `400 14px ${sans}`;
+    const factionWidth = Math.min(238, Math.ceil(ctx.measureText(faction).width));
+    panel(52, 108, 444, 118, `NAME // ${copy.nickname}`, 412 - factionWidth - 16);
+    text(faction, 480, 121, factionWidth, { size: 14, color: colors.muted, align: 'right' });
     text(name, 68, 148, 412, { family: serif, size: 34, min: 26, rows: 2 });
     field(52, 243, 216, 96, `TAG // ${copy.pronounsOrTag}`, passport.pronounsOrTag, { rows: 2, size: 19 });
     field(280, 243, 216, 96, `AGE // ${copy.ageGroup}`, passport.ageGroup, { rows: 2, size: 19 });

@@ -28,7 +28,7 @@ const copy=resolveLocaleCopy({
 <a id="visual-roam" class="visual-roam" href={explorerBase} data-visual-roam data-astro-reload aria-labelledby={`visual-roam-title-${locale}`}>
  <div class="visual-roam__art" aria-hidden="true">
   {Array.from({length:6},(_,column)=><div class="visual-roam__strip" style={`--roam-duration:${54+column*7}s;--roam-offset:${column%2?-70:-14}px`}>
-   <div class="visual-roam__track">{[0,1].map(()=> <div class="visual-roam__group">{[0,1].map(row=>{const idx=column*2+row;const fallback=fallbackArtworks[idx%fallbackArtworks.length];return <img src={entranceImages[idx]} data-roam-fallback={fallback} alt="" width="480" height="600" loading="lazy" decoding="async" draggable="false" onerror="if(this.dataset.roamFallback&&!this.dataset.roamFallbackApplied){this.dataset.roamFallbackApplied='true';this.src=this.dataset.roamFallback;}else{this.dataset.roamBroken='true';}"/>;})}</div>)}</div>
+   <div class="visual-roam__track">{[0,1].map(()=> <div class="visual-roam__group">{[0,1].map(row=>{const idx=column*2+row;const fallback=fallbackArtworks[idx%fallbackArtworks.length];return <img src={entranceImages[idx]} data-roam-fallback={fallback} alt="" width="480" height="600" loading="lazy" decoding="async" draggable="false"/>;})}</div>)}</div>
   </div>)}
  </div>
  <div class="visual-roam__copy"><h2 id={`visual-roam-title-${locale}`}>{copy.title}</h2><p>{copy.description}</p><span class="visual-roam__action">{copy.action}<Icon name="arrow-up-right"/></span></div>

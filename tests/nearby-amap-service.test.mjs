@@ -6,9 +6,9 @@ import { handleAmapService } from '../src/lib/nearby/amapService.mjs';
 const origin = 'https://wiki.example';
 const env = { AMAP_JS_KEY: 'public-map-key', AMAP_SECURITY_CODE: 'server-only-fixture' };
 
-test('Pages routes dispatch both the Nearby API and the same-origin map service', async () => {
+test('Pages keeps the same-origin map service without forwarding the Nearby API', async () => {
   const routes = JSON.parse(await readFile(new URL('../public/_routes.json', import.meta.url), 'utf8'));
-  assert.ok(routes.include.includes('/api/nearby/*'));
+  assert.ok(!routes.include.includes('/api/nearby/*'));
   assert.ok(routes.include.includes('/_AMapService/*'));
   const entry = await import('../functions/_AMapService/[[path]].js');
   const response = await entry.onRequest({

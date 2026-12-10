@@ -1,6 +1,4 @@
 ---
-import WorkspaceButton from './WorkspaceButton.astro';
-import WorkspaceControl from './WorkspaceControl.astro';
 import Icon from './Icon.astro';
 import { resolveLocaleCopy } from '../lib/i18n.mjs';
 import '../styles/homeCommandBar.css';
@@ -64,7 +62,7 @@ const copy = resolveLocaleCopy({
 >
   <div class="home-command-bar__modes" data-command-modes role="tablist" aria-label={copy.regionLabel}>
     <span class="home-command-bar__indicator" data-command-indicator aria-hidden="true"></span>
-    <WorkspaceButton
+    <button data-ui-custom
       type="button"
       role="tab"
       class="home-command-bar__mode is-active"
@@ -73,8 +71,8 @@ const copy = resolveLocaleCopy({
     >
       <Icon name="search" />
       <span>{copy.searchTab}</span>
-    </WorkspaceButton>
-    <WorkspaceButton
+    </button>
+    <button data-ui-custom
       type="button"
       role="tab"
       class="home-command-bar__mode"
@@ -84,7 +82,7 @@ const copy = resolveLocaleCopy({
       <Icon name="sparkles" />
       <span>{copy.aiTab}</span>
       <em class="home-command-bar__badge">{copy.aiBadge}</em>
-    </WorkspaceButton>
+    </button>
   </div>
 
   <form class="home-command-bar__form" data-command-form role="search">
@@ -92,7 +90,7 @@ const copy = resolveLocaleCopy({
       <span class="home-command-bar__icon-glyph home-command-bar__icon-glyph--search"><Icon name="search" /></span>
       <span class="home-command-bar__icon-glyph home-command-bar__icon-glyph--ai"><Icon name="sparkles" /></span>
     </span>
-    <WorkspaceControl
+    <input data-ui-custom
       type="search"
       class="home-command-bar__input"
       data-command-input
@@ -102,32 +100,32 @@ const copy = resolveLocaleCopy({
       spellcheck="false"
     />
     <kbd class="home-command-bar__shortcut" data-search-shortcut>Ctrl+K</kbd>
-    <WorkspaceButton type="submit" class="home-command-bar__submit" data-command-submit>
+    <button data-ui-custom type="submit" class="home-command-bar__submit" data-command-submit>
       <span>{copy.submitSearch}</span>
       <Icon name="arrow-right" />
-    </WorkspaceButton>
+    </button>
   </form>
 
   <div class="home-command-bar__footer">
     <div class="home-command-bar__suggestions-stage">
       <div class="home-command-bar__suggestions is-visible" data-command-chips="search">
         {copy.suggestions.map((term: string) => (
-          <WorkspaceButton type="button" class="home-command-bar__chip" data-command-chip={term}>
+          <button data-ui-custom type="button" class="home-command-bar__chip" data-command-chip={term}>
             {term}
-          </WorkspaceButton>
+          </button>
         ))}
       </div>
       <div class="home-command-bar__suggestions" data-command-chips="ai" aria-hidden="true">
         {copy.aiSuggestions.map((prompt: string) => (
-          <WorkspaceButton type="button" class="home-command-bar__chip home-command-bar__chip--ai" data-command-chip={prompt} tabindex="-1">
+          <button data-ui-custom type="button" class="home-command-bar__chip home-command-bar__chip--ai" data-command-chip={prompt} tabindex="-1">
             <Icon name="sparkles" />
             <span>{prompt}</span>
-          </WorkspaceButton>
+          </button>
         ))}
-        <WorkspaceButton type="button" class="home-command-bar__chip home-command-bar__chip--resume" data-command-resume hidden tabindex="-1">
+        <button data-ui-custom type="button" class="home-command-bar__chip home-command-bar__chip--resume" data-command-resume hidden tabindex="-1">
           <span>{copy.resumeChat}</span>
           <Icon name="arrow-up-right" />
-        </WorkspaceButton>
+        </button>
       </div>
     </div>
   </div>

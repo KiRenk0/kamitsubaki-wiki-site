@@ -1,211 +1,132 @@
-// Site-wide nearby presence heartbeat. Reuses the nearby service's session
-// heartbeat; it is deliberately separate from location sharing and sends only a
-// random per-tab session id.
 import { DEFAULT_PRESENCE_TIMING, isValidPresenceTiming } from '../lib/nearby/presenceConfig.mjs';
 
-const root = document.querySelector('[data-nearby-presence]');
-if (root) startPresence(root);
+const leasePrefix = 'kamitsubaki.nearby.presence-lease:';
 
-function startPresence(root) {
-  const apiBase = (root.dataset.apiBase || '').replace(/\/$/, '');
-  const SESSION_KEY = 'kamitsubaki-nearby-presence-session-v1';
-  let heartbeatMs = DEFAULT_PRESENCE_TIMING.heartbeatSeconds * 1000;
-  let timer = null;
-  let sessionId = null;
-  let activeUserId = null;
-  let stopped = false;
-  let pendingSession = null;
+export function startNearbyPresence({apiBase, getViewer, win = window, doc = document, fetchImpl = fetch}) {
+  const tabId = win.crypto.randomUUID().replaceAll('-', '');
+  const url = apiBase.replace(/\/+$/, '') + '/api/nearby/presence/heartbeat';
+  const listeners = new win.AbortController();
+  let owner = null;
+  let sessionId;
+  let heartbeatMs;
+  let timer;
+  let inFlight;
   let disabled = false;
-  let retryTimer = null;
+  let paused = false;
+  let nextDue = 0;
 
-  const url = (path) => `${apiBase}/api/nearby/${path}`;
-
-  function randomSession() {
-    try {
-      if (window.crypto?.randomUUID) return window.crypto.randomUUID().replace(/-/g, '');
-    } catch {
-      /* fall through */
-    }
-    const values = new Uint8Array(16);
-    try {
-      window.crypto.getRandomValues(values);
-    } catch {
-      for (let index = 0; index < values.length; index += 1) values[index] = Math.floor(Math.random() * 256);
-    }
-    return [...values].map((value) => value.toString(16).padStart(2, '0')).join('');
+  function readLease(key) {
+    try { return JSON.parse(win.localStorage.getItem(key)); } catch { return null; }
   }
 
-  function readSession() {
+  function claimLease(key) {
+    const previous = readLease(key);
+    if (previous?.tabId !== tabId && previous?.until > Date.now()) return false;
     try {
-      const saved = window.sessionStorage.getItem(SESSION_KEY);
-      return saved && /^[A-Za-z0-9_-]{16,64}$/.test(saved) ? saved : null;
+      win.localStorage.setItem(key, JSON.stringify({tabId, until: Date.now() + heartbeatMs + 5000}));
+      return readLease(key)?.tabId === tabId;
     } catch {
-      return null;
+      return true;
     }
   }
 
-  function storeSession(value) {
+  function releaseLease(userId) {
+    const key = leasePrefix + userId;
     try {
-      if (value) window.sessionStorage.setItem(SESSION_KEY, value);
-      else window.sessionStorage.removeItem(SESSION_KEY);
-    } catch {
-      /* sessionStorage is optional */
-    }
+      if (readLease(key)?.tabId === tabId) win.localStorage.removeItem(key);
+    } catch { /* storage is optional */ }
   }
 
-  async function fetchJson(path, options = {}) {
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 10000);
-    try {
-      const response = await fetch(url(path), {
-        credentials: 'include',
-        cache: 'no-store',
-        headers: { accept: 'application/json', ...(options.body ? { 'content-type': 'application/json' } : {}) },
-        ...options,
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        const error = new Error(`presence_${response.status}`);
-        error.status = response.status;
-        throw error;
+  function stop() {
+    win.clearTimeout(timer);
+    timer = undefined;
+    inFlight?.abort();
+    inFlight = undefined;
+    if (owner) releaseLease(owner);
+    owner = null;
+    sessionId = undefined;
+  }
+
+  function schedule(ms) {
+    win.clearTimeout(timer);
+    nextDue = Date.now() + ms;
+    if (owner && !disabled && !paused) timer = win.setTimeout(() => void tick(), ms);
+  }
+
+  async function tick() {
+    if (!owner || disabled || paused || listeners.signal.aborted || inFlight) return;
+    const userId = owner;
+    const currentSession = sessionId;
+    const key = leasePrefix + userId;
+    let next = heartbeatMs;
+    const send = async () => {
+      if (owner !== userId || sessionId !== currentSession || !claimLease(key)) return;
+      const request = inFlight = new win.AbortController();
+      const timeout = win.setTimeout(() => request.abort(), 10000);
+      try {
+        const response = await fetchImpl(url, {
+          method: 'POST',
+          credentials: 'include',
+          cache: 'no-store',
+          headers: {accept: 'application/json', 'content-type': 'application/json'},
+          body: JSON.stringify({sessionId: currentSession}),
+          signal: request.signal,
+        });
+        const data = await response.json().catch(() => null);
+        if (sessionId !== currentSession) return;
+        if (response.status === 404) {
+          disabled = true;
+          stop();
+        } else if (response.status === 401 || response.status === 403) {
+          // Wait for a verified account state change before trying again.
+          win.clearTimeout(timer);
+          releaseLease(userId);
+          paused = true;
+        } else if (response.status === 503 || response.status === 429) {
+          const retry = Number(data?.retryAfterSeconds ?? response.headers.get('retry-after'));
+          next = Math.max(60000, Number.isFinite(retry) ? retry * 1000 : 0);
+        } else if (response.ok && isValidPresenceTiming(data?.intervalSeconds, data?.timeoutSeconds)) {
+          heartbeatMs = next = data.intervalSeconds * 1000;
+          claimLease(key);
+        }
+      } catch { /* the next scheduled heartbeat can recover */ }
+      finally {
+        win.clearTimeout(timeout);
+        if (inFlight === request) inFlight = undefined;
       }
-      return response.status === 204 ? null : response.json().catch(() => null);
-    } finally {
-      window.clearTimeout(timeout);
-    }
-  }
-
-  async function determineViewer() {
+    };
     try {
-      const data = await fetchJson('me', { method: 'GET' });
-      updateTiming(data?.config?.heartbeatSeconds, data?.config?.presenceTimeoutSeconds);
-      return data?.viewer?.id || null;
-    } catch (error) {
-      // A missing endpoint is a permanent deployment condition; a 503 is
-      // transient, and 401/403 simply means no signed-in session yet.
-      if (error.status === 404) disabled = true;
-      if (error.status === 503) scheduleRetry();
-      return null;
-    }
-  }
-
-  async function sendHeartbeat() {
-    if (stopped || !sessionId || pendingSession === sessionId || !activeUserId) return;
-    const sendingSession = sessionId;
-    pendingSession = sendingSession;
-    try {
-      const data = await fetchJson('presence/heartbeat', { method: 'POST', body: JSON.stringify({ sessionId: sendingSession }) });
-      if (sessionId === sendingSession) updateTiming(data?.intervalSeconds, data?.timeoutSeconds);
-    } catch (error) {
-      if (sessionId !== sendingSession) return;
-      if (error.status === 404) disabled = true;
-      if (error.status === 503) scheduleRetry();
-      if (error.status === 401 || error.status === 403 || error.status === 404 || error.status === 503) {
-        stopHeartbeat();
+      if (win.navigator.locks?.request) {
+        await win.navigator.locks.request(key, {ifAvailable: true}, lock => lock && send());
+      } else {
+        await send();
       }
-    } finally {
-      if (pendingSession === sendingSession) pendingSession = null;
-    }
-  }
-
-  function scheduleRetry() {
-    if (retryTimer || stopped || disabled) return;
-    retryTimer = window.setTimeout(() => {
-      retryTimer = null;
-      void boot();
-    }, 60000);
-  }
-
-  function schedule() {
-    if (timer) window.clearInterval(timer);
-    timer = window.setInterval(() => void sendHeartbeat(), heartbeatMs);
-  }
-
-  function updateTiming(intervalSeconds, timeoutSeconds) {
-    if (!isValidPresenceTiming(intervalSeconds, timeoutSeconds)) return;
-    const next = intervalSeconds * 1000;
-    if (next === heartbeatMs) return;
-    heartbeatMs = next;
-    if (timer) schedule();
-  }
-
-  async function startHeartbeat(userId) {
-    if (stopped || disabled || !userId) return;
-    if (activeUserId === userId) return;
-    if (activeUserId) await stopHeartbeat();
-    activeUserId = userId;
-    sessionId = readSession() || randomSession();
-    storeSession(sessionId);
-    await sendHeartbeat();
-    if (activeUserId === userId) schedule();
-  }
-
-  async function stopHeartbeat() {
-    if (!activeUserId || !sessionId) {
-      activeUserId = null;
-      return;
-    }
-    const ending = { sessionId };
-    const currentUser = activeUserId;
-    activeUserId = null;
-    sessionId = null;
-    storeSession(null);
-    if (timer) {
-      window.clearInterval(timer);
-      timer = null;
-    }
-    try {
-      await fetch(url('presence/end'), {
-        method: 'POST',
-        credentials: 'include',
-        cache: 'no-store',
-        keepalive: true,
-        headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify(ending),
-      });
     } catch {
-      /* heartbeat timeout on the server is the fallback */
+      // Lock acquisition can fail in a restricted browsing context.
+    } finally {
+      if (sessionId === currentSession) schedule(next);
     }
-    return currentUser;
   }
 
   function onAccountState(event) {
-    const viewer = event.detail?.viewer;
-    if (viewer?.userId) {
-      disabled = false;
-      if (viewer.userId !== activeUserId) void startHeartbeat(viewer.userId);
-      return;
-    }
-    void stopHeartbeat();
+    const userId = (event?.detail ? event.detail.viewer : getViewer())?.userId || null;
+    if (userId === owner || disabled) return;
+    stop();
+    paused = false;
+    if (!userId) return;
+    owner = userId;
+    sessionId = win.crypto.randomUUID().replaceAll('-', '');
+    heartbeatMs = DEFAULT_PRESENCE_TIMING.heartbeatSeconds * 1000;
+    void tick();
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && activeUserId) void sendHeartbeat();
-  });
-
-  window.addEventListener('kamitsubaki-account-state', onAccountState);
-  window.addEventListener('kamitsubaki-auth-changed', () => {
-    if (!activeUserId) void boot();
-  });
-  window.addEventListener('pagehide', () => {
-    if (retryTimer) {
-      window.clearTimeout(retryTimer);
-      retryTimer = null;
-    }
-    void stopHeartbeat();
-  });
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted && !activeUserId) void boot();
-  });
-
-  async function boot() {
-    const viewerId = await determineViewer();
-    if (!viewerId) {
-      if (stopped || disabled) return;
-      return;
-    }
-    await startHeartbeat(viewerId);
-  }
-
-  void boot();
+  const options = {signal: listeners.signal};
+  win.addEventListener('kamitsubaki-account-state', onAccountState, options);
+  win.addEventListener('pagehide', stop, options);
+  win.addEventListener('pageshow', event => { if (event.persisted) onAccountState(); }, options);
+  doc.addEventListener('visibilitychange', () => {
+    if (!doc.hidden && owner && !paused && Date.now() >= nextDue) schedule(0);
+  }, options);
+  onAccountState();
+  return () => { listeners.abort(); stop(); };
 }

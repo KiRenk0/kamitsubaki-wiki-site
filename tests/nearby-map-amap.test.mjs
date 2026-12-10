@@ -7,7 +7,6 @@ import { gcj02ToWgs84, isInsideChina, wgs84ToGcj02 } from '../src/lib/nearby/map
 import { createAmapSdk, createDom, createGoogleSdk, createStorage } from './nearby-map-support.mjs';
 
 const FIXED_NOW = () => new Date(2026, 10, 15, 20, 30, 0);
-const TODAY = '2026-11-15';
 const WGS_BEIJING = { lat: 39.9087, lng: 116.3975 };
 const WGS_SHANGHAI = { lat: 31.2304, lng: 121.4737 };
 const WGS_VIEW = { center: { ...WGS_SHANGHAI }, zoom: 11 };
@@ -297,7 +296,7 @@ test('unavailable AMap service falls back to Google (CN order)', async () => {
     assert.equal(errors[0].code, 'provider_failed');
     assert.equal(errors[0].provider, 'amap');
     assert.equal(errors[0].reason, 'proxy_unavailable');
-    assert.equal(storage.getItem(`nearby-map-provider-failed:amap:${TODAY}`), '1');
+    assert.deepEqual(storage.dump(), {});
     assert.equal(googleFake.calls.maps[0].options.colorScheme, 'DARK', 'theme survives the fallback');
     approxPoint(controller.getView().center, WGS_SHANGHAI, 1e-6);
     controller.destroy();
@@ -317,8 +316,8 @@ test('unavailable AMap service falls back to Google (CN order)', async () => {
         { id: 'google', key: 'google-key', load: async () => createGoogleSdk(sandbox.window).google },
       ],
     });
-    assert.equal(amapLoadCalls, 0);
-    assert.equal(retry.provider, 'google');
+    assert.equal(amapLoadCalls, 1);
+    assert.equal(retry.provider, 'amap');
     retry.destroy();
   } finally {
     sandbox.close();
@@ -349,4 +348,20 @@ test('overseas preference order (Google first) never loads AMap', async () => {
   } finally {
     sandbox.close();
   }
+});
+
+test('AMap waits for the late SDK callback and retains the successfully loaded script', async () => {
+  const {window,document,close}=createDom();
+  try {
+    window.fetch=async()=>({status:204});
+    const loading=amap.load({key:'late',window,document,timeoutMs:150});
+    await new Promise(resolve=>setTimeout(resolve,0));
+    const script=document.querySelector('script[data-nearby-map-sdk="amap"]');
+    script.onload();
+    await new Promise(resolve=>setTimeout(resolve,5));
+    window.AMap={Map:function Map(){}};
+    window[new URL(script.src).searchParams.get('callback')]();
+    assert.equal(await loading,window.AMap);
+    assert.equal(script.isConnected,true);
+  } finally {close();}
 });

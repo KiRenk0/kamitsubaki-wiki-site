@@ -7,15 +7,11 @@ import {
   MAP_PROVIDERS,
   MapControllerError,
   createMapController,
-  failedProviderStorageKey,
-  localDateStamp,
 } from '../src/lib/nearby/map/index.mjs';
 import * as tianditu from '../src/lib/nearby/map/providers/tianditu.mjs';
 import * as google from '../src/lib/nearby/map/providers/google.mjs';
 import { createDom, createGoogleSdk, createStorage, createTiandituSdk } from './nearby-map-support.mjs';
 
-const FIXED_NOW = () => new Date(2026, 10, 15, 12, 30, 0); // 2026-11-15 local
-const TODAY = '2026-11-15';
 const VIEW = { center: { lat: 31.2304, lng: 121.4737 }, zoom: 11 };
 
 function baseOptions(sandbox, overrides = {}) {
@@ -25,19 +21,15 @@ function baseOptions(sandbox, overrides = {}) {
     window: sandbox.window,
     storage: createStorage(),
     timeoutMs: 200,
-    now: FIXED_NOW,
     view: VIEW,
     ...overrides,
   };
 }
 
-test('provider order, timeout constant and storage-key format are part of the contract', () => {
+test('provider order and timeout constant are part of the contract', () => {
   assert.deepEqual([...MAP_PROVIDERS], ['amap', 'google', 'tianditu']);
   assert.equal(Object.isFrozen(MAP_PROVIDERS), true);
   assert.equal(DEFAULT_TIMEOUT_MS, 8000);
-  assert.equal(localDateStamp(new Date(2026, 0, 2, 23, 59, 0)), '2026-01-02');
-  assert.equal(failedProviderStorageKey('tianditu', new Date(2026, 10, 15)), 'nearby-map-provider-failed:tianditu:2026-11-15');
-  assert.equal(failedProviderStorageKey('google', new Date(2026, 10, 15)), 'nearby-map-provider-failed:google:2026-11-15');
   assert.equal(DEFAULT_MARKER_LABELS.cluster(3), '3', 'cluster label is language-neutral unless the page overrides it');
 });
 
@@ -176,7 +168,7 @@ test('the configured provider order is respected (Google-first test configuratio
   }
 });
 
-test('a failing Tianditu load falls back to Google, reports the switch and records the failure', async () => {
+test('a failing Tianditu load falls back to Google, reports the switch without persisting a failure', async () => {
   const sandbox = createDom();
   try {
     const googleSdk = createGoogleSdk(sandbox.window);
@@ -206,52 +198,65 @@ test('a failing Tianditu load falls back to Google, reports the switch and recor
     assert.equal(errors[0].code, 'provider_failed', 'intermediate failures must not look terminal to the page');
     assert.equal(errors[0].provider, 'tianditu');
     assert.ok(errors.every((error) => error.code !== 'map_unavailable'));
-    assert.deepEqual(storage.dump(), { 'nearby-map-provider-failed:tianditu:2026-11-15': '1' });
+    assert.deepEqual(storage.dump(), {});
     controller.destroy();
   } finally {
     sandbox.close();
   }
 });
 
-test('a provider that failed earlier today is not retried on the same day', async () => {
+test('manual provider switching loads only the chosen SDK, preserves view and retries a failed provider', async () => {
   const sandbox = createDom();
   try {
     const googleSdk = createGoogleSdk(sandbox.window);
-    const storage = createStorage({ 'nearby-map-provider-failed:tianditu:2026-11-15': '1' });
-    let tiandituLoadCalls = 0;
+    const tiandituSdk = createTiandituSdk(sandbox.window);
+    const loads = [];
+    const switches = [];
+    let online = false;
     const controller = await createMapController(baseOptions(sandbox, {
-      storage,
-      providers: [
-        {
-          id: 'tianditu',
-          key: 'tdt-key',
-          load: async () => {
-            tiandituLoadCalls += 1;
-            return createTiandituSdk(sandbox.window).sdk;
-          },
-        },
-        { id: 'google', key: 'g-key', load: async () => googleSdk.google },
+      provider:'google',
+      providers:[
+        {id:'tianditu',key:'tdt',load:async()=>{
+          loads.push('tianditu');
+          if (!online) throw Error('temporary network failure');
+          return tiandituSdk.sdk;
+        }},
+        {id:'google',key:'google',load:async()=>{loads.push('google');return googleSdk.google;}},
       ],
+      onProviderChange:change=>switches.push(change),
     }));
-
-    assert.equal(tiandituLoadCalls, 0, 'sessionStorage failure memo must skip the provider for the rest of the day');
-    assert.equal(controller.provider, 'google');
+    assert.deepEqual(loads,['google']);
+    const view={center:{lat:35,lng:139},zoom:9};
+    controller.setView(view,{animate:false});
+    controller.renderMarkers({points:[{id:'point',center:view.center,displayName:'Observer'}]});
+    assert.equal(await controller.switchProvider('tianditu'),false);
+    assert.equal(controller.ready,false);
+    online=true;
+    assert.equal(await controller.switchProvider('tianditu'),true);
+    assert.deepEqual(loads,['google','tianditu','tianditu']);
+    assert.deepEqual(controller.getView(),view);
+    assert.equal(controller.attribution,'© 天地图');
+    assert.ok(sandbox.container.querySelector('[data-map-marker]'));
+    assert.equal(switches.at(-1).id,'tianditu');
     controller.destroy();
-
-    // A fresh controller later the same day (e.g. the page retry button) also
-    // skips Tianditu instead of flip-flopping between providers.
-    const retry = await createMapController(baseOptions(sandbox, {
-      storage,
-      providers: [
-        { id: 'tianditu', key: 'tdt-key', load: async () => { tiandituLoadCalls += 1; return createTiandituSdk(sandbox.window).sdk; } },
-        { id: 'google', key: 'g-key', load: async () => createGoogleSdk(sandbox.window).google },
-      ],
-    }));
-    assert.equal(tiandituLoadCalls, 0);
-    assert.equal(retry.provider, 'google');
-    retry.destroy();
   } finally {
     sandbox.close();
+  }
+});
+
+test('Google waits for the async callback after script onload and keeps the script', async () => {
+  const {window,document,close} = createDom();
+  try {
+    const loading=google.load({key:'test',window,document,timeoutMs:150});
+    const script=document.querySelector('script[data-nearby-map-sdk="google"]');
+    script.onload();
+    await new Promise(resolve=>setTimeout(resolve,5));
+    window.google=createGoogleSdk(window).google;
+    window[new URL(script.src).searchParams.get('callback')]();
+    await loading;
+    assert.equal(script.isConnected,true);
+  } finally {
+    close();
   }
 });
 

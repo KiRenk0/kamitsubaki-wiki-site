@@ -93,6 +93,34 @@ test('the sole initial group satisfies ordinary submission validation', () => {
 });
 
 const migrate = db => applySchema(db, migration);
+
+test('review details distinguish an update and show the currently published group', async t => {
+  const {call}=await fixture(t,migrate);
+  const original=INITIAL_COMMUNITY_GROUPS[0];
+  const result=await call('/submissions',{actor:'author',body:{
+    ...submitted, submissionKind:'update', groupId:original.id,
+    payload:{...original,name:'Proposed group name'},
+  }});
+  assert.ok(result.status===200||result.status===201);
+  const review=await call('/reviews/'+result.body.id,{actor:'staff'});
+  assert.equal(review.body.data.request.submissionKind,'update');
+  assert.equal(review.body.data.request.groupId,original.id);
+  assert.equal(review.body.data.currentGroup.name,original.name);
+  assert.equal(review.body.data.revisions[0].snapshot.content.name,'Proposed group name');
+});
+
+test('changing an invite URL cannot publish a second active group with the same QQ code', async t => {
+  const {call}=await fixture(t,migrate);
+  const original=INITIAL_COMMUNITY_GROUPS[0];
+  const result=await call('/submissions',{actor:'author',body:{
+    ...submitted, payload:{...sample,groupCode:original.groupCode,inviteUrl:'https://qm.qq.com/q/different'},
+  }});
+  assert.ok(result.status===200||result.status===201);
+  const revision=result.body;
+  const review=await call('/reviews/'+revision.id+'/decision',{actor:'staff',body:{version:revision.version,status:'approved'}});
+  assert.equal(review.status,409);
+  assert.equal(review.body.error.code,'duplicate_group');
+});
 for (const [name, initialize, repeat] of [
   ['D1 migration', migrate, migrate],
   ['local seed', async db => {

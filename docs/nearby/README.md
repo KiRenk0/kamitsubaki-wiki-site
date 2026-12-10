@@ -5,7 +5,7 @@
 功能入口为 `/{locale}/nearby/`，在 `src/lib/siteFeatures.mjs` 的 `labs` 组以 Beta 展示。访客默认浏览公开的地区同好群与活动。登录用户可以切换到附近观测者，使用四档范围筛选、最近用户、在线状态及位置共享。本文第 1 至 14 节介绍附近观测者，第 15 节说明公开地图与群投稿。
 
 - 状态：Beta，默认不宣传；功能失败不得影响站点其他页面。
-- 依赖：Cloudflare Pages Functions + D1；地图 SDK 由浏览器从服务商加载。
+- 依赖：主后端 API + D1；地图 SDK 由浏览器从服务商加载。
 - 身份：复用站点账号；本机演示身份与生产账号通路严格分离（见第 10 节）。
 - 原则：**精确坐标不离开浏览器内存**。服务端只接受 geohash 单元 id。
 
@@ -35,7 +35,7 @@
 | 坐标与隐私 | `src/lib/nearby/geohash.mjs`、`src/lib/nearby/privacy.mjs` |
 | 业务与数据 | `src/lib/nearby/service.mjs`、`src/lib/nearby/db.mjs` |
 | 地图适配层 | `src/lib/nearby/map/**` |
-| 后端接口 | `functions/api/nearby/[[path]].js` |
+| 后端接口 | `src/lib/nearby/http.mjs`（参考入口 `nearby-service/worker.mjs`） |
 | 本地开发服务 | `scripts/nearby-dev-server.mjs` |
 | 样式 | `src/styles/nearby.css` |
 
@@ -54,14 +54,9 @@
 
 ## 3. 自动回退与状态保留
 
-1. 先按地区顺序尝试已配置 key 的首选 provider；超时（默认 8 秒）或加载失败后记录当日失败标记并切换到下一个已配置 provider。
-2. 失败标记写入 `sessionStorage`，key 形如 `nearby-map-provider-failed:<provider>:<YYYY-MM-DD>`；**当天不再反复重试同一 provider**，跨天后自动重新尝试。
-3. 切换时由地图 controller 统一保存并在新 provider 上恢复视野（中心/缩放）、主题、标记、选中用户与面板状态；高德与 Google 之间的 GCJ-02/WGS84 转换在 provider 内完成，不改变页面状态。
-4. 用户手动选择的偏移、筛选、仅看在线等页面状态不因地图切换丢失。
-5. 全部已配置 provider 都失败（无 key、网络失败或 SDK 异常）时，地图区域显示不可用状态，**列表与最近用户仍可降级使用**，并提供重试入口；不得把失败伪装成加载中。
-6. 无任何地图 key 时按“地图未配置”处理，不请求第三方 SDK。
-
-自动切换只解决“底图不可达”，不改变隐私与坐标规则：标记位置始终是单元中心。
+- 地图工具栏可选自动、高德、Google Maps 或天地图。选择保存在 `kamitsubaki.nearby.map-provider`，浏览器仅按需加载所选 SDK。
+- 自动模式按地区依次尝试已配置的地图源。手动模式加载失败时可原地重试或切换，附近列表继续可用。
+- 切换时恢复中心、缩放、标记和选中状态，更新地图源指示和署名。
 
 ## 4. 坐标基准与 100m 级模糊化
 
@@ -84,7 +79,7 @@
 
 ## 5. 隐私边界
 
-- **原始坐标只存在于浏览器内存**：页面在获得定位后立即量化为单元，之后不再保留原始坐标；不写 `localStorage`/`sessionStorage`、不写 IndexedDB、不放进 URL、不上报分析、不打印日志。浏览器存储里只有同意标记、全站在线心跳的随机会话 id、地图失败标记等非位置状态。
+- **原始坐标只存在于浏览器内存**：页面在获得定位后立即量化为单元，之后不再保留原始坐标；不写 `localStorage`/`sessionStorage`、不写 IndexedDB、不放进 URL、不上报分析、不打印日志。浏览器存储里只有同意标记、全站在线心跳的随机会话 id、地图源偏好和心跳租约等非位置状态。
 - **网络请求只含单元 id 与快照**：请求体、查询参数、服务端日志都不含精确坐标；数据库表没有原始经纬度列（只有单元 id 与单元中心）。全站在线心跳只发送随机 session id，不读取也不发送位置。
 - **身份最小化**：服务端只把账号 id 用于会话与去重；列表返回显示名、头像快照与不透明展示 id（`n_...`），查看者只拿到自己的账号 id 以排除自己；不向其他用户返回账号 userId。
 - **第三方地图**：底图由高德/Google（可选天地图）加载，服务商可见请求的近似位置（单元中心）、IP 与常规浏览器信息；页面的 `Referrer-Policy` 与 CSP 由站点统一控制。切换 provider 不会额外发送精确坐标。高德只接收 GCJ-02 展示坐标，服务端与浏览器共享状态仍为 WGS84。
@@ -97,9 +92,9 @@
 
 心跳间隔与超时阈值：
 
-- 默认每 **30 秒**发送心跳，**90 秒**无心跳后视为离线。`NEARBY_HEARTBEAT_SECONDS` 和 `NEARBY_PRESENCE_TIMEOUT_SECONDS` 可在处理请求的 Pages Function 或独立 Worker 中覆盖，本机服务也读取这两个变量。
-- 两个值使用正整数秒。超时至少为间隔的两倍，最长为 7 天。单项空值取该项默认值，组合无效时两项一并回退为 30/90。客户端与服务端共享默认值。客户端读取 `/me` 的 `config`，之后以每次成功心跳返回的 `intervalSeconds` 和 `timeoutSeconds` 更新调度。
-- 页面回到前台时立即补发一次心跳；后台标签页的定时器受浏览器节流，超时阈值留有余量。
+- 默认每 **30 秒**发送心跳，**90 秒**无心跳后视为离线。主后端或参考 Worker 可配置 `NEARBY_HEARTBEAT_SECONDS` 和 `NEARBY_PRESENCE_TIMEOUT_SECONDS`，本机服务也读取这两个变量。
+- 两个值使用正整数秒。超时至少为间隔的两倍，最长为 7 天。单项空值取该项默认值，组合无效时两项一并回退为 30/90。前端确认登录后启动心跳，根据成功响应的 `intervalSeconds` 和 `timeoutSeconds` 更新调度。
+- 同一浏览器的标签页通过带期限的租约协调心跳。页面回到前台时，如果已到发送时间，可补发心跳。
 - 网络失败显示同步失败状态并在恢复后重试，不把失败当成已停止共享。
 
 两种人数口径，界面必须分开显示：
@@ -111,7 +106,7 @@
 
 其他状态转换：
 
-- **登出 / 切换账号 / 关闭页面**：全站心跳组件调用结束会话接口，当前在线会话结束；共享位置保留但显示为离线。他人列表可继续看到该用户（若其位置仍有效），但不算在线。
+- **登出 / 切换账号 / 关闭页面**：客户端停止旧会话心跳。服务端在超时后将其计为离线，已共享的模糊位置仍可显示。
 - **停止共享**：删除服务端共享位置，立即从他人结果中消失；同意记录默认保留，再次共享只需重新定位/选择位置（`?revokeConsent=1` 时同时撤回同意）。
 - **撤销授权（consent）**：服务端记录未授权状态（`POST /api/nearby/consent`，`consentVersion=v1`），不再接受该账号的位置更新。
 - **账号删除**：账号删除流程调用清理接口 `DELETE /api/nearby/account`，删除该账号的共享、同意与在线会话记录；限流计数只含匿名化 bucket，按过期清理。清理接口需要有效账号会话，不属于公开 API。
@@ -161,7 +156,7 @@ npx wrangler d1 migrations apply NEARBY_DB --local --config nearby-service/wrang
 
 - 首次创建 D1 数据库：`npx wrangler d1 create kamitsubaki-wiki-nearby`（示例名，可换成团队实际名称），把返回的 `database_id` 填入 `nearby-service/wrangler.toml` 的 `database_id`。
 - 示例配置中 `binding = "NEARBY_DB"`、`database_name = "kamitsubaki-wiki-nearby"`、`migrations_dir = "migrations"`（相对 `nearby-service/`）。命令里的 `NEARBY_DB` 是按绑定名定位；如果当前 Wrangler 版本要求数据库名，改用 `database_name`（示例为 `kamitsubaki-wiki-nearby`）或 `wrangler d1 list` 显示的实际名称。
-- 生产 Pages 项目在 Dashboard 配置 D1 绑定（Settings → Functions → D1 database bindings），变量名必须是 `NEARBY_DB`，Functions 通过 `env.NEARBY_DB` 读取；不要把数据库 id、token 写进任何 `PUBLIC_` 变量或提交到仓库。
+- 在处理 Nearby API 的主后端配置 D1 绑定。参考 Worker 使用 `env.NEARBY_DB`。数据库 ID 和凭据由服务端配置。
 - 迁移是幂等建表（`CREATE TABLE IF NOT EXISTS`），但生产变更仍应先备份/在预览库验证。
 - **账号删除清理**：账号删除流程调用 `DELETE /api/nearby/account`，删除该账号的 `nearby_shares`、`nearby_consents`、`nearby_presence` 记录；限流计数（`nearby_rate_limits`）只含匿名化 bucket 与时间窗，按过期清理。清理失败要记录并重试，不能只删账号主体而留下位置行。
 
@@ -169,7 +164,7 @@ npx wrangler d1 migrations apply NEARBY_DB --local --config nearby-service/wrang
 
 | 变量 | 作用域 | 说明 |
 | --- | --- | --- |
-| `PUBLIC_NEARBY_API_BASE` | 构建期（浏览器可见） | 同源 API 基地址；留空 = 使用 `/api/nearby`。只填基地址，不带末尾 `/`，不含 `/api/nearby`。 |
+| `PUBLIC_NEARBY_API_BASE` | 构建期（浏览器可见） | 生产默认 `https://api.kamitsubaki.wiki`，开发可留空使用本地代理。只填基地址，不带末尾 `/`，不含 `/api/nearby`。 |
 | `PUBLIC_GOOGLE_MAPS_KEY` | 构建期（浏览器可见） | Google Maps JS API 浏览器端 key（海外默认）；必须配置 HTTP referrer 与 API 限制。 |
 | `PUBLIC_AMAP_KEY` | 构建期（浏览器可见） | 高德 JS API 2.0 浏览器端 key（中国大陆默认）；必须绑定域名白名单。 |
 | `AMAP_JS_KEY` | 服务端运行时 | 对应环境的高德 JS API key，必须和构建使用的 `PUBLIC_AMAP_KEY` 一致。 |
@@ -180,11 +175,10 @@ npx wrangler d1 migrations apply NEARBY_DB --local --config nearby-service/wrang
 | `NEARBY_PRESENCE_TIMEOUT_SECONDS` | 服务端运行时 | 在线超时，默认 90 秒。 |
 | `NEARBY_DEV_AUTH` | 本地开发（服务端） | 仅在本机开发服务下启用演示身份；**生产必须为 `false` 或不设置**。 |
 | `NEARBY_DB` | D1 绑定 | Pages/Workers 运行时注入的绑定名，不是连接串，也不是普通 env 字符串。 |
-| `NEARBY_ALLOWED_ORIGIN` | 服务端运行时（可选） | 跨域部署时的 CORS 允许来源；同源部署（默认 `/api/nearby`）无需设置。多个来源的写法以 Functions 实现为准。 |
-| `NEARBY_UPSTREAM_URL` | 服务端运行时（可选） | 让 Pages Function 以同源代理方式把 `/api/nearby/*` 转发到独立 Worker；转发浏览器 Cookie。设置后不再要求 Pages 侧 `NEARBY_DB`。 |
+| `NEARBY_ALLOWED_ORIGINS` | 服务端运行时 | 允许携带凭据的站点来源，以逗号分隔。 |
 | `NEARBY_HANDLE_SECRET` | 服务端秘密（可选） | 为其他用户生成公开展示 id（`n_...`）的加盐哈希盐；未配置时使用代码内置固定盐。**不得放进 `PUBLIC_` 变量或提交真实值。** |
 
-服务端路由（`functions/api/nearby/[[path]].js`，本地服务复用同一 router）：
+服务端路由（参考 Worker 和本地开发复用同一 handler）：
 
 | 方法与路径 | 作用 |
 | --- | --- |
@@ -194,7 +188,7 @@ npx wrangler d1 migrations apply NEARBY_DB --local --config nearby-service/wrang
 | `DELETE /api/nearby/share` | 停止共享；`?revokeConsent=1` 同时撤回同意 |
 | `DELETE /api/nearby/account` | 账号删除清理（共享、同意、在线会话） |
 | `GET /api/nearby/list?radius=&onlineOnly=` | 当前范围内的共享用户 |
-| `GET /api/nearby/nearest?radius=&onlineOnly=` | 最近用户（不受范围限制） |
+| `GET /api/nearby/nearest?radius=&onlineOnly=` | 搜索附近 Geohash 邻域中的最近用户，可返回当前筛选半径之外的结果 |
 | `GET /api/nearby/presence/summary` | 全站/范围在线人数 |
 | `POST /api/nearby/presence/heartbeat` | 会话心跳，返回生效的 `intervalSeconds` 和 `timeoutSeconds` |
 | `POST /api/nearby/presence/end` | 结束当前在线会话（登出） |
@@ -203,15 +197,9 @@ npx wrangler d1 migrations apply NEARBY_DB --local --config nearby-service/wrang
 
 账号 API 边界：
 
-- Pages Function 收到浏览器请求后，把浏览器 Cookie（以及必要的 Origin/Referer 校验）转发到 `NEARBY_ACCOUNT_API_BASE` 的账号校验接口，只取账号 id 与显示资料（显示名、头像）。
-- 共享/在线数据属于本站 D1；账号资料不落库（只保存共享时的显示名/头像快照）。
-- 账号 API 不可用、返回未登录或结构异常时：未登录返回 `401 unauthorized`；上游不可用返回 `503`（`not_configured`/`service_unavailable`），页面显示账号服务不可用，不降级为匿名。
-- **未验证（生产身份桥）**：页面在 `kamitsubaki.wiki`、账号 API 在 `api.kamitsubaki.wiki`。如果账号服务的会话 Cookie 是 **host-only（仅 `api.kamitsubaki.wiki` 可读）**，Pages Function 收到的浏览器请求里就不会带这个 Cookie，身份校验会失败。上线前必须确认账号服务 `Set-Cookie` 的 `Domain`/`SameSite`，或者把 `/api/nearby/*` 挂到账号 API 同域、或提供同域代理。不能因为本地 DEV 身份通过就认为生产可用。
-- **可选的同域后端入口**：`nearby-service/worker.mjs` 与 `nearby-service/wrangler.worker.example.toml` 复用同一套 handler，可把 `/api/nearby/*` 部署到账号 API 同域（或独立 hostname，再把 `PUBLIC_NEARBY_API_BASE` 指向它）。这只是后端入口，不新建站点；路由拆分前必须确认账号 Worker 的 custom domain/route 允许该路径。
-- **已部署的独立 Worker（本机账号，2026-11-15）**：Worker `kamitsubaki-nearby-api`，地址 `https://kamitsubaki-nearby-api.apikatsuwiki.workers.dev`；D1 `kamitsubaki-wiki-nearby`，已应用 `nearby-service/migrations/0001_nearby.sql`（4 张表）；已设置 `NEARBY_ACCOUNT_API_BASE`、`NEARBY_ALLOWED_ORIGINS` 与 `NEARBY_HANDLE_SECRET`。CORS 预检和 401 身份保护已实测。
-  - **限制**：workers.dev 与 `kamitsubaki.wiki` 跨站，浏览器不会把 `api.kamitsubaki.wiki` 的账号 Cookie 发给该 Worker，因此直接跨域调用会返回 401。要使用它，站点账号应通过 **Pages Function 同源代理**（设置 `NEARBY_UPSTREAM_URL=https://kamitsubaki-nearby-api.apikatsuwiki.workers.dev`，仓库的 `functions/api/nearby/[[path]].js` 已支持转发 Cookie），或在账号 API 同域添加 Worker route。
-  - 当前账号还可作为**预览站**：同一 Worker 已绑定 `ASSETS` 并部署 `dist`，URL 为 `https://kamitsubaki-nearby-api.apikatsuwiki.workers.dev`；静态页面可用，但 `workers.dev` 与账号 API 跨站/CORS 不兼容，附近登录与共享会返回 401。生产域名仍需站点账号的 Pages 项目或同域代理。
-  - 独立 Worker 的部署只完成了后端/预览；当前账号没有站点 Pages 项目和 `kamitsubaki.wiki` Zone，无法代替站点账号设置构建变量或重新部署静态站。站点账号应设置 `NEARBY_UPSTREAM_URL`（同源代理，推荐）或把 Worker 挂到账号 API 同域；直接设置 `PUBLIC_NEARBY_API_BASE` 跨域调用会因 Cookie 不可用而返回 401。设置后需要重新构建/部署静态站。
+- `/api/nearby/*` 和 `/api/community-groups*` 由 `api.kamitsubaki.wiki` 承接。浏览器跨源请求携带凭据，账号的 Host-Only Cookie 可随发往主后端的请求发送。
+- Pages 在本功能中仅保留 `/_AMapService/*`。独立 Worker 是参考服务，账号和两个业务入口需在主后端完成集成。
+- 确认登录后才启动全站在线心跳。多个标签页使用带有效期的浏览器租约，退出时停止心跳，在线状态通过服务端超时回收。
 
 ## 10. 地图 Key 申请与配置
 
@@ -244,7 +232,7 @@ Google Maps（海外默认 / 高德失败回退）：
 | 通路 | 组成 | 用途 |
 | --- | --- | --- |
 | 本地演示 | `scripts/nearby-dev-server.mjs`（`node:sqlite`）+ Astro dev | 本机调试页面与接口，演示数据、DEV 身份 |
-| 生产 | Cloudflare Pages Functions + D1 + 账号 API | 真实部署，浏览器 Cookie 校验 |
+| 生产 | 主后端 API + D1 | 浏览器向账号 API 域名发送会话 Cookie |
 
 启动（两个终端）：
 
@@ -311,7 +299,7 @@ pnpm docs:check
 以下内容**尚未在真实环境验证**，发布前必须复核：
 
 - **中国大陆 / 海外真实网络**：本机测试经代理（127.0.0.1:7897），不是中国大陆或海外真实网络；高德/Google/天地图的实际可达性、加载耗时、SDK 版本行为以真实网络为准。高德底图 GCJ-02 与 WGS84 的展示转换已做单元测试，但未用真实底图/已知地标复核。
-- **生产账号 Cookie 作用域（身份桥）**：页面在 `kamitsubaki.wiki`、账号 API 在 `api.kamitsubaki.wiki`。若账号服务的会话 Cookie 为 host-only（仅 `api.kamitsubaki.wiki` 可读），Pages Function 无法从浏览器请求里读到该 Cookie，身份校验会失败。上线前必须确认账号服务 `Set-Cookie` 的 `Domain`/`SameSite`，或把 `/api/nearby/*` 挂到账号 API 同域、或提供同域代理；不能因本地 DEV 身份通过就认为生产可用。
+- **生产账号会话**：浏览器向 `api.kamitsubaki.wiki` 发送带凭据的请求。真实账号的 Host-Only Cookie、两个 API 的路由及 CORS 配置需在主后端联调。
 - **地图 Key**：本机 Chrome 已试载真实高德底图，正式域名的高德白名单、配额与超限表现，Google 的 referrer/API 限制与计费告警，以及天地图的域名白名单仍待生产核对。
 - **D1 部署**：预览与生产的 `NEARBY_DB` 绑定、账号删除清理接线及真实账号数据仍待生产联调。
 - **浏览器/设备**：Geolocation 授权流程、iOS/Android 真机、深色模式与地图底图适配、第三方 Script 被 CSP 拦截等需真机验收。
@@ -321,11 +309,11 @@ pnpm docs:check
 
 "Nearby users" is a LABs beta feature at `/{locale}/nearby/`. After consent, the browser turns a WGS84 position into a geohash-7 cell (about 153 m × 153 m) and uploads only the cell id; the server decodes the fixed cell centre, so raw coordinates never reach requests, the database, logs, URLs or storage. Distances are shown as approximate buckets, and the same cell always maps to the same centre (no jitter).
 
-The map provider follows the Cloudflare edge country hint: mainland China (`request.cf.country === 'CN'`) prefers AMap, everywhere else prefers Google Maps. AMap display coordinates are converted from the site's WGS84 centre to GCJ-02 inside the adapter only; requests, storage, distance math and page state stay WGS84. If the preferred provider fails or times out (8 s), the page automatically falls back to the other configured provider (Tianditu remains an optional third fallback); map view, zoom, filters, selection and panel state are preserved, and a failed provider is not retried again on the same day. All providers failing downgrades to a usable list. Apple MapKit JS is intentionally not implemented.
+The map provider follows the Cloudflare edge country hint: mainland China (`request.cf.country === 'CN'`) prefers AMap, everywhere else prefers Google Maps. AMap display coordinates are converted from the site's WGS84 centre to GCJ-02 inside the adapter only; requests, storage, distance math and page state stay WGS84. If the preferred provider fails or times out (8 s), the page automatically falls back to the other configured provider (Tianditu remains an optional third fallback); map view, zoom, filters, selection and panel state are preserved, and users can retry failed providers or select a specific source. All providers failing downgrades to a usable list. Apple MapKit JS is intentionally not implemented.
 
-Presence is account-based: a site-wide heartbeat every 30 s (configurable) keeps the session alive, and a session counts as offline after the 90 s timeout (default, configurable). `globalOnline` is the site-wide deduplicated count, while `onlineCount` is the number of online sharing users within the selected radius. Logging out (or closing the page) ends the current presence session but keeps the blurred share; withdrawing deletes the share; account deletion cleans the nearby rows.
+Presence is account-based: a site-wide heartbeat every 30 s (configurable) keeps the session alive, and a session counts as offline after the 90 s timeout (default, configurable). `globalOnline` is the site-wide deduplicated count, while `onlineCount` is the number of online sharing users within the selected radius. Logging out (or closing the page) stops the heartbeat and keeps the blurred share; the server expires the presence session; withdrawing deletes the share; account deletion cleans the nearby rows.
 
-Deployment uses Cloudflare Pages Functions with the D1 binding `NEARBY_DB` and the migration in `nearby-service/migrations/0001_nearby.sql`; copy `nearby-service/wrangler.example.toml`, fill the real database details locally, then apply with Wrangler (see section 8). Local development runs `scripts/nearby-dev-server.mjs` (Node `node:sqlite`) plus `NEARBY_DEV_SERVER=1 pnpm dev`, with a dev-only identity and demo seeds kept strictly separate from the production account-Cookie path. All real-network, production-Cookie, map-key and D1 deployment behaviour is unverified; see section 13.
+The production browser API targets `api.kamitsubaki.wiki`. The reference Worker uses the D1 binding `NEARBY_DB` and the migration in `nearby-service/migrations/0001_nearby.sql`; copy `nearby-service/wrangler.example.toml`, fill the real database details locally, then apply with Wrangler (see section 8). Local development runs `scripts/nearby-dev-server.mjs` (Node `node:sqlite`) plus `NEARBY_DEV_SERVER=1 pnpm dev`, with a dev-only identity and demo seeds kept strictly separate from the production account-Cookie path. All real-network, production-Cookie, map-key and D1 deployment behaviour is unverified; see section 13.
 
 ## 15. 地区同好群地图与审核
 
@@ -333,10 +321,9 @@ Deployment uses Cloudflare Pages Functions with the D1 binding `NEARBY_DB` and t
 - 线下活动由地图页从 `PUBLIC_COMMUNITY_API_URL`（缺省 `https://api.kamitsubaki.wiki`）的 `/api/activity-center` 拉取，本地开发与线上读取同一真实数据源。时间窗口为当天起 180 天，排除已取消与已结束条目。活动区接口失败时，地图与群目录照常渲染。
 - 同人企划按 `source=community` 逐国拉取并缓存。缺少一级行政区代码时，地图按活动所属国家匹配地点文字，或用内置城市映射和地点目录反查。无法确定行政区的活动仍可在国家级侧栏查看。
 - 官方活动按 `source=official` 全局拉取一次。纯线上、广播及无法唯一匹配省份的地点会跳过。已定位的同名同地活动按场馆时区的自然日合并，日程间隔不超过 7 天时可跨越休馆日。跨日合并结果在地图与侧栏计为一场。
-- Pages Functions 使用 `COMMUNITY_GROUPS_DB`，也可以复用已有的 `NEARBY_DB`。在该绑定指向的 D1 应用 `nearby-service/migrations/0002_community_groups.sql`。当两个功能共用 D1 时，可用第 8 节的 Wrangler 命令应用待执行的迁移。该迁移创建同好群表并发布首个真实群「神椿观测站wiki交流群」，重复执行会保留已有群及其审核更新或归档状态。
+- 参考 Worker 使用 `COMMUNITY_GROUPS_DB`，也可以复用已有的 `NEARBY_DB`。在该绑定指向的 D1 应用 `nearby-service/migrations/0002_community_groups.sql`。当两个功能共用 D1 时，可用第 8 节的 Wrangler 命令应用待执行的迁移。已有数据库还需应用 `0003_community_group_write_guards.sql`，先核对活动索引范围内是否有重复的平台与群号。初始迁移创建同好群表并发布首个真实群「神椿观测站wiki交流群」，重复执行会保留已有群及其审核更新或归档状态。
 - `src/lib/communityGroups/schema.sql` 定义同好群表结构。本地 `pnpm dev` 和 `scripts/nearby-dev-server.mjs` 建表后自动写入同一个真实群。`--seed` 另为附近观测者添加演示账号。
-- `PUBLIC_COMMUNITY_GROUPS_API_BASE` 留空走同源。Pages 可用 `COMMUNITY_GROUPS_UPSTREAM_URL` 代理到 HTTPS Worker，缺省时尝试 `NEARBY_UPSTREAM_URL`。上游须部署同好群入口并在 `NEARBY_ALLOWED_ORIGINS` 配置站点来源。若登录 Cookie 只发送给账号 API 域名，可将前端 API 基地址指向该域名上的同好群 Worker，由浏览器直接携带 Cookie。
-- 跨 Cloudflare zone 代理会替换来访 IP。用同一 `COMMUNITY_GROUPS_PROXY_SECRET` 分别配置 Pages 与上游，将短时签名的 IP 哈希传给举报接口，保留按来访 IP 的限流。直连 D1 或同 zone 代理可使用边缘提供的 IP。
-- 在 Pages 的 `COMMUNITY_GROUPS_REVIEWERS` 设置允许审核的站点账号 ID，以逗号分隔。投稿人在 `/{locale}/community/groups/apply/` 保存或提交。在 `/{locale}/contribute/review/?kind=groups` 讨论和追踪版本。审核员从同一入口查看待审核队列、核验依据并作出决定。
+- `PUBLIC_COMMUNITY_GROUPS_API_BASE` 生产默认指向主后端。本地开发可留空并使用 Astro 代理。
+- 在服务端的 `COMMUNITY_GROUPS_REVIEWERS` 设置允许审核的站点账号 ID，以逗号分隔。投稿人在 `/{locale}/community/groups/apply/` 保存或提交。在 `/{locale}/contribute/review/?kind=groups` 讨论和追踪版本。审核员从同一入口查看待审核队列、核验依据并作出决定。
 - 群目录和活动跳转使用完整 ISO 地区码。现有活动 API 与地点目录使用短码时，前端在调用边界转换。群投稿沿用站点 Cookie 身份桥，联系方式和身份凭据只显示给审核员。
 - 中国大陆及附图矢量根据[天地图行政区划数据的分发版本](https://github.com/JayMuShui/chinese-global-compliant-geodata/tree/main/src/geojson/countries/as/chn/global)简化。日本矢量源自[地球地図日本，经 Data of Japan 转换](https://github.com/dataofjapan/land)。中国地图同时链接带审图号的标准地图参考件。

@@ -1,3 +1,4 @@
+import { sanitizeAvatarUrl } from '../privacy.mjs';
 /**
  * Nearby map adapter layer — public contract (see .local/nearby-team/CONTRACT.md §5).
  *
@@ -42,9 +43,6 @@ export const MAP_PROVIDERS = Object.freeze(['amap', 'google', 'tianditu']);
 /** SDK load / mount timeout (contract: 8s). */
 export const DEFAULT_TIMEOUT_MS = 8000;
 
-/** sessionStorage key prefix; actual key: `${prefix}:${provider}:${YYYY-MM-DD}`. */
-export const FAILED_PROVIDER_STORAGE_PREFIX = 'nearby-map-provider-failed';
-
 export const DEFAULT_MAP_VIEW = Object.freeze({
   center: Object.freeze({ lat: 39.9042, lng: 116.4074 }),
   zoom: 4,
@@ -71,45 +69,6 @@ const PALETTE = ['#6366f1', '#0ea5e9', '#14b8a6', '#f59e0b', '#ec4899', '#8b5cf6
 /* ------------------------------------------------------------------ */
 /* small helpers                                                       */
 /* ------------------------------------------------------------------ */
-
-/** Local calendar date (the "failed today" rule is local, not UTC). */
-export function localDateStamp(date = new Date()) {
-  const value = date instanceof Date ? date : new Date(date);
-  const year = value.getFullYear();
-  const month = String(value.getMonth() + 1).padStart(2, '0');
-  const day = String(value.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-export function failedProviderStorageKey(providerId, date = new Date()) {
-  return `${FAILED_PROVIDER_STORAGE_PREFIX}:${providerId}:${localDateStamp(date)}`;
-}
-
-function defaultStorage() {
-  try {
-    const storage = globalThis.sessionStorage;
-    if (storage && typeof storage.getItem === 'function') return storage;
-  } catch {
-    /* privacy mode / non-browser: degrade to in-memory only */
-  }
-  return null;
-}
-
-function safeRead(store, key) {
-  try {
-    return store && typeof store.getItem === 'function' ? store.getItem(key) : null;
-  } catch {
-    return null;
-  }
-}
-
-function safeWrite(store, key, value) {
-  try {
-    if (store && typeof store.setItem === 'function') store.setItem(key, value);
-  } catch {
-    /* quota / privacy mode: failure memo is best effort */
-  }
-}
 
 function normalizeView(view) {
   const center = view && view.center && Number.isFinite(Number(view.center.lat)) && Number.isFinite(Number(view.center.lng))
@@ -176,10 +135,9 @@ function withTimeout(promise, ms, providerId, phase) {
   });
 }
 
-function isSafeAvatarUrl(value) {
-  if (typeof value !== 'string' || value.length === 0 || value.length > 500) return false;
-  if (value.startsWith('/')) return true;
-  return /^https:\/\//i.test(value);
+function safeAvatarUrl(value) {
+  try { return sanitizeAvatarUrl(value); }
+  catch { return null; }
 }
 
 function initialsOf(displayName) {
@@ -254,8 +212,6 @@ export async function createMapController(options = {}) {
   }
 
   const timeoutMs = Number.isFinite(options.timeoutMs) ? Math.max(1, options.timeoutMs) : DEFAULT_TIMEOUT_MS;
-  const storage = options.storage === undefined ? defaultStorage() : options.storage;
-  const now = typeof options.now === 'function' ? options.now : () => new Date();
   const labels = { ...DEFAULT_MARKER_LABELS, ...(options.labels || {}) };
   const configured = normalizeProviders(options.providers);
 
@@ -324,12 +280,6 @@ export async function createMapController(options = {}) {
     } catch {
       /* page callback errors must not break the map layer */
     }
-  };
-
-  const isFailedToday = (providerId) => Boolean(safeRead(storage, failedProviderStorageKey(providerId, now())));
-
-  const markFailedToday = (providerId) => {
-    safeWrite(storage, failedProviderStorageKey(providerId, now()), '1');
   };
 
   /* --- DOM scaffolding ------------------------------------------- */
@@ -456,17 +406,23 @@ export async function createMapController(options = {}) {
     record.selfBadge.hidden = !isSelf;
     record.selfBadge.textContent = String(labels.self);
 
-    const avatarUrl = isSafeAvatarUrl(point.avatarUrl) ? point.avatarUrl : '';
+    const avatarUrl = safeAvatarUrl(point.avatarUrl);
+    record.initials.textContent = initialsOf(name);
+    record.avatar.style.background = paletteColor(point.id ?? name);
     if (avatarUrl) {
-      if (record.image.getAttribute('src') !== avatarUrl) record.image.setAttribute('src', avatarUrl);
-      record.image.hidden = false;
-      record.initials.hidden = true;
+      if (record.image.getAttribute('src') !== avatarUrl) {
+        record.image.onerror = () => {
+          record.image.hidden = true;
+          record.initials.hidden = false;
+        };
+        record.image.hidden = false;
+        record.image.setAttribute('src', avatarUrl);
+      }
+      record.initials.hidden = !record.image.hidden;
     } else {
       record.image.hidden = true;
       record.image.removeAttribute('src');
       record.initials.hidden = false;
-      record.initials.textContent = initialsOf(name);
-      record.avatar.style.background = paletteColor(point.id ?? name);
     }
 
     // Offline = CSS grayscale on the avatar only (the "离线" text badge carries
@@ -636,14 +592,19 @@ export async function createMapController(options = {}) {
 
   /* --- provider lifecycle ---------------------------------------- */
 
-  const callbacks = {
-    onViewChange: () => positionMarkers(),
-    onRuntimeError: (error) => {
-      void handleRuntimeError(error);
-    },
+  let frame = null;
+  let mountSerial = 0;
+  const schedulePositions = () => {
+    if (frame !== null) return;
+    if (!windowLike.requestAnimationFrame) { positionMarkers(); return; }
+    frame = windowLike.requestAnimationFrame(() => {
+      frame = null;
+      positionMarkers();
+    });
   };
 
   const mountProvider = async (config) => {
+    const serial = ++mountSerial;
     const module = PROVIDER_MODULES[config.id];
     const loadSdk = config.load || module.load;
     const sdk = await withTimeout(
@@ -666,7 +627,12 @@ export async function createMapController(options = {}) {
         container: canvas,
         theme: state.theme,
         view: state.view,
-        callbacks,
+        callbacks: {
+          onViewChange: schedulePositions,
+          onRuntimeError: error => {
+            if (serial === mountSerial && adapter && !switching) void handleRuntimeError(error);
+          },
+        },
         document: documentLike,
         window: windowLike,
       })),
@@ -688,109 +654,94 @@ export async function createMapController(options = {}) {
     adapter = nextAdapter;
     state.provider = config.id;
     container.setAttribute('data-map-provider', config.id);
-    if (adapter && adapter.attribution) container.setAttribute('data-map-attribution', adapter.attribution);
+    if (adapter.attribution) container.setAttribute('data-map-attribution', adapter.attribution);
+    else container.removeAttribute('data-map-attribution');
     // mount() already received theme/view; manual pick and active cell are
     // app-level state that must be replayed on the fresh adapter.
     if (typeof adapter.setManualPickMode === 'function') adapter.setManualPickMode(Boolean(state.manualPick), state.manualPick);
     if (typeof adapter.setActiveCell === 'function') adapter.setActiveCell(state.activeCell);
   };
 
-  const switchToNextProvider = async (previousId, reason, cause) => {
-    if (switching || destroyed) return;
+  let preference = options.provider || 'auto';
+  const candidatesFor = (choice) => choice === 'auto'
+    ? configured
+    : configured.filter(config => config.id === choice);
+
+  const detachAdapter = () => {
+    if (adapter) {
+      try { state.view = normalizeView(adapter.getView()); } catch { /* use cached view */ }
+      try { adapter.destroy(); } catch { /* teardown races */ }
+      adapter = null;
+    }
+    state.provider = null;
+    container.removeAttribute('data-map-provider');
+    container.removeAttribute('data-map-attribution');
+  };
+
+  const tryProviders = async (candidates) => {
+    let cause;
+    for (const config of candidates) {
+      try {
+        const next = await mountProvider(config);
+        if (destroyed || options.signal?.aborted) {
+          next.destroy();
+          break;
+        }
+        activateProvider(config, next);
+        return;
+      } catch (error) {
+        cause = toMapControllerError(error, {provider: config.id, reason: 'load_failed'});
+        if (destroyed || options.signal?.aborted) break;
+        reportProviderFailure(cause);
+      }
+    }
+    throw new MapControllerError(
+      candidates.length ? MAP_ERROR_CODES.MAP_UNAVAILABLE : MAP_ERROR_CODES.NOT_CONFIGURED,
+      'The selected map provider could not be loaded.',
+      {providersTried: candidates.map(config => config.id), provider: preference, skippedProviders: [], cause},
+    );
+  };
+
+  const switchProvider = async (choice, reason = 'manual', previousId = state.provider) => {
+    if (destroyed || switching) return false;
+    const candidates = candidatesFor(choice).filter(config => reason !== 'runtime_error' || config.id !== previousId);
+    preference = choice;
     switching = true;
     try {
-      const candidates = configured.filter((config) => config.id !== previousId && !isFailedToday(config.id));
-      for (const config of candidates) {
-        try {
-          const nextAdapter = await mountProvider(config);
-          if (destroyed) {
-            try {
-              nextAdapter.destroy && nextAdapter.destroy();
-            } catch {
-              /* ignore */
-            }
-            return;
-          }
-          activateProvider(config, nextAdapter);
-          applyControllerState();
-          positionMarkers();
-          notifyProviderChange({ id: config.id, previousId, reason: reason === 'runtime_error' ? 'runtime_error' : 'fallback' });
-          return;
-        } catch (error) {
-          const failure = toMapControllerError(error, { provider: config.id, reason: 'load_failed' });
-          markFailedToday(config.id);
-          reportProviderFailure(failure);
-          cause = failure;
-          void cause;
-        }
+      if (!candidates.length && reason !== 'runtime_error') {
+        await tryProviders(candidates);
+        return false;
       }
-      // Nothing left to switch to: keep the controller object but mark it not
-      // ready so the page can show the degraded list + retry entry.
+      detachAdapter();
       controller.ready = false;
-      reportError(new MapControllerError(
-        MAP_ERROR_CODES.MAP_UNAVAILABLE,
-        'Every configured map provider failed; the page should degrade to the list.',
-        { provider: previousId, reason: 'all_providers_failed', cause },
-      ));
+      await tryProviders(candidates);
+      controller.ready = true;
+      applyControllerState();
+      positionMarkers();
+      notifyProviderChange({id: state.provider, previousId, reason});
+      return true;
+    } catch (error) {
+      if (!destroyed) {
+        reportError(error);
+        if (!adapter) notifyProviderChange({id: null, previousId, reason});
+      }
+      return false;
     } finally {
       switching = false;
     }
   };
 
-  const handleRuntimeError = async (rawError) => {
-    if (destroyed) return;
-    const failure = toMapControllerError(rawError, { provider: state.provider, reason: 'runtime_error' });
-    if (state.provider) markFailedToday(state.provider);
+  const handleRuntimeError = async (error) => {
+    const failure = toMapControllerError(error, {provider: state.provider, reason: 'runtime_error'});
     reportProviderFailure(failure);
-    const badAdapter = adapter;
-    adapter = null;
-    try {
-      badAdapter && badAdapter.destroy && badAdapter.destroy();
-    } catch {
-      /* ignore teardown races */
-    }
-    await switchToNextProvider(state.provider, 'runtime_error', failure);
+    await switchProvider(preference, 'runtime_error');
   };
 
-  /* --- provider selection at creation ---------------------------- */
-
-  const tried = [];
-  const skipped = [];
-  let lastError = null;
   try {
-    for (const config of configured) {
-      if (destroyed) break;
-      if (isFailedToday(config.id)) {
-        skipped.push(config.id);
-        continue;
-      }
-      tried.push(config.id);
-      try {
-        const nextAdapter = await mountProvider(config);
-        activateProvider(config, nextAdapter);
-        break;
-      } catch (error) {
-        const failure = toMapControllerError(error, { provider: config.id, reason: 'load_failed' });
-        lastError = failure;
-        markFailedToday(config.id);
-        reportProviderFailure(failure);
-      }
-    }
+    await tryProviders(candidatesFor(preference));
   } catch (error) {
-    lastError = toMapControllerError(error, { reason: 'load_failed' });
-  }
-
-  if (!adapter) {
-    try {
-      root.parentNode && root.parentNode.removeChild(root);
-    } catch {
-      /* ignore */
-    }
-    throw new MapControllerError(
-      MAP_ERROR_CODES.MAP_UNAVAILABLE,
-      'No configured map provider could be loaded; the page should degrade to the list.',
-      { providersTried: tried, skippedProviders: skipped, cause: lastError },
-    );
+    root.remove();
+    throw error;
   }
 
   /* --- controller facade ----------------------------------------- */
@@ -803,6 +754,12 @@ export async function createMapController(options = {}) {
       return adapter && adapter.attribution ? adapter.attribution : '';
     },
     ready: true,
+    switchProvider(choice, {order} = {}) {
+      if (Array.isArray(order) && !switching) {
+        configured.sort((left,right) => order.indexOf(left.id) - order.indexOf(right.id));
+      }
+      return switchProvider(choice);
+    },
     getView() {
       if (adapter && typeof adapter.getView === 'function') {
         try {
@@ -855,6 +812,7 @@ export async function createMapController(options = {}) {
     destroy() {
       if (destroyed) return;
       destroyed = true;
+      if (frame !== null) windowLike.cancelAnimationFrame?.(frame);
       controller.ready = false;
       if (resizeObserver) {
         try {
@@ -881,6 +839,7 @@ export async function createMapController(options = {}) {
       }
       container.removeAttribute('data-map-provider');
       container.removeAttribute('data-map-picking');
+      container.removeAttribute('data-map-attribution');
     },
   };
 
