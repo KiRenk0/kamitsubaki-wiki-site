@@ -105,6 +105,12 @@ const liveEventsCopy = siteContent?.liveEvents;
   <head>
     <meta charset="UTF-8" />
     <script is:inline>
+      if (typeof crypto !== 'undefined' && typeof crypto.randomUUID !== 'function') {
+        crypto.randomUUID = () =>
+          '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c =>
+            (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (+c / 4)))).toString(16)
+          );
+      }
       if ('onpagereveal' in window) {
         window.addEventListener('pagereveal', event => {
           if (!event.viewTransition) return;
@@ -165,6 +171,14 @@ const liveEventsCopy = siteContent?.liveEvents;
 
         if (!shouldPlayIntro) document.documentElement.classList.add('site-page-transition-enabled');
         document.documentElement.classList.add('has-js');
+        window.setTimeout(() => {
+          const root = document.documentElement;
+          if (root.hasAttribute('data-site-motion-ready')) return;
+          const introEnabled = root.classList.contains('site-intro-enabled');
+          root.classList.remove('site-intro-enabled', 'site-page-transition-enabled');
+          document.querySelectorAll('.reveal-up').forEach(element => element.classList.add('active'));
+          if (introEnabled) window.dispatchEvent(new CustomEvent('wiki-site-intro-complete'));
+        }, 10000);
       })();
     </script>
     <link rel="stylesheet" href={`/ui-tokens.css?v=${uiTokensVersion}`} />
@@ -179,12 +193,6 @@ const liveEventsCopy = siteContent?.liveEvents;
       <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
     ))}
     {defaultAlternate && <link rel="alternate" hreflang="x-default" href={defaultAlternate.href} />}
-    {isLocalizedHome && (
-      <>
-        <link rel="preload" href="/brand/main-logo-dark.svg" as="image" type="image/svg+xml" />
-        <link rel="preload" href="/brand/main-logo-light.svg" as="image" type="image/svg+xml" />
-      </>
-    )}
     <meta property="og:site_name" content={localizedSiteName} />
     <meta property="og:type" content={pageType} />
     <meta property="og:title" content={pageTitle} />
@@ -208,7 +216,6 @@ const liveEventsCopy = siteContent?.liveEvents;
     {(lang === 'zh-tw' || lang === 'zh-hk') && <link rel="stylesheet" href={fontZhHantUrl} />}
     {lang === 'ja' && <link rel="stylesheet" href={fontJaUrl} />}
     {reading && <link rel="stylesheet" href={katexCssUrl} />}
-
   </head>
   <body class:list={['antialiased font-sans selection:bg-white selection:text-black', { 'wiki-reading-page': reading, 'site-home': isLocalizedHome }]} id="body-wrap" data-locale={lang} data-katex-css={katexCssUrl}>
     {isLocalizedHome && <SiteIntro locale={lang} />}
