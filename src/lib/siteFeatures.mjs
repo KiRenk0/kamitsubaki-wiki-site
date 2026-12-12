@@ -1,4 +1,6 @@
 import {cipherLab} from './labsCatalog.mjs';
+import {pathfinderPath} from './pathfinderFlow.mjs';
+import {pathfinderTitle,pathfinderSummary} from './pathfinderCopy.mjs';
 import {resolveLocaleCopy} from './i18n.mjs';
 import {passportFeatureTitle,passportFeatureSummary} from './observerPassportCopy.mjs';
 import {dailyChallengeTitle,dailyChallengeSummary} from './dailyChallengeCopy.mjs';
@@ -19,6 +21,7 @@ export const siteFeatures=[
  {id:'gallery',group:'explore',section:'archive',path:'/gallery/',title:text('图片档案','Image archive','画像アーカイブ'),summary:text('公开照片、设定图与视觉资料','Public photos, setting art and visual sources','公開写真・設定画・ビジュアル資料')},
  {id:'relations',group:'explore',section:'connections',path:'/explore/relations/',title:text('关联网络','Connections','関係図'),summary:text('人物、作品与项目之间的联系','People, works and projects connected','人物・作品・企画のつながり')},
  {id:'world',group:'explore',section:'connections',path:'/explore/world/',title:text('世界观导览','World guide','世界観ガイド'),summary:text('故事与世界的阅读入口','Find your way through stories and worlds','物語と世界を読む')},
+ {id:'pathfinder',group:'explore',section:'connections',path:pathfinderPath,title:pathfinderTitle,summary:pathfinderSummary},
  {id:'music-atlas',group:'explore',section:'connections',path:musicAtlasPath,title:musicAtlasTitle,summary:musicAtlasSummary},
  {id:'game',group:'labs',path:'/games/memory-corridor',beta:true,title:text('记忆回廊','Memory Corridor','記憶回廊'),summary:text('在像素世界里探索神椿','Explore Kamitsubaki in pixels','ピクセルの神椿を探索')},
  {id:'chat',group:'labs',path:'https://chat.kamitsubaki.wiki/',beta:true,title:text('角色对话','Character chat','キャラクター対話'),summary:text('与角色展开 AI 对话','AI conversations with characters','キャラクターとの AI 対話')},

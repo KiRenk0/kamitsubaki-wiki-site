@@ -1,0 +1,38 @@
+---
+import { getLanguageTag, supportedLocales } from '../../../lib/i18n.mjs';
+import { liveCompanionCopy } from '../../../lib/liveCompanionCopy.mjs';
+import { companionDatabaseName, companionStore, companionPackLimit } from '../../../lib/liveCompanion.mjs';
+export function getStaticPaths() { return supportedLocales.map(locale => ({params:{locale}})); }
+const { locale = 'zh' } = Astro.params;
+const c = liveCompanionCopy(locale);
+---
+<!doctype html>
+<html lang={getLanguageTag(locale)}>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="robots" content="noindex"/>
+    <meta name="theme-color" content="#000"/>
+    <title>{c.title}</title>
+    <link rel="stylesheet" href="/live-companion/reader.css"/>
+    <script is:inline src="/live-companion/reader.js" defer></script>
+  </head>
+  <body>
+    <main data-reader data-locale={locale} data-db={companionDatabaseName} data-store={companionStore} data-limit={companionPackLimit} data-copy={JSON.stringify(c)}>
+      <header><h1>{c.title}</h1><a href={`/${locale}/account/#library`}>{c.close}</a></header>
+      <p role="status" data-reader-status></p>
+      <ul data-packs></ul>
+      <dialog aria-labelledby="pack-title" data-pack>
+        <header><h2 id="pack-title" data-pack-title></h2><form method="dialog"><button data-ui-custom>{c.close}</button></form></header>
+        <p data-pack-meta></p>
+        <div class="buttons">
+          <button type="button" data-ui-custom data-pack-update>{c.update}</button>
+          <button type="button" data-ui-custom data-pack-clear>{c.clear}</button>
+          <label>{c.lyrics} <select data-ui-custom data-reading><option value="plain">{c.plain}</option><option value="kana">{c.kana}</option><option value="romaji">{c.romaji}</option></select></label>
+        </div>
+        <p role="status" data-pack-status></p>
+        <div data-pack-content></div>
+      </dialog>
+    </main>
+  </body>
+</html>

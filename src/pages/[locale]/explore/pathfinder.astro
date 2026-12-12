@@ -1,0 +1,48 @@
+---
+import WorkspaceLayout from '../../../layouts/WorkspaceLayout.astro';
+import WorkspaceControl from '../../../components/WorkspaceControl.astro';
+import WorkspaceButton from '../../../components/WorkspaceButton.astro';
+import SharePopover from '../../../components/SharePopover.astro';
+import { supportedLocales } from '../../../lib/i18n.mjs';
+import { pathfinderPath, pathfinderQuestions } from '../../../lib/pathfinderFlow.mjs';
+import { pathfinderCopy } from '../../../lib/pathfinderCopy.mjs';
+export function getStaticPaths() { return supportedLocales.map(locale=>({params:{locale}})); }
+const {locale='zh'} = Astro.params;
+const c = pathfinderCopy(locale);
+---
+<WorkspaceLayout locale={locale} title={c.title} intro={c.intro} path={pathfinderPath} backHref={`/${locale}/explore/`} backLabel={c.explore}>
+  <section data-pathfinder data-endpoint={`/${locale}/explore/pathfinder-index.json`} data-copy={JSON.stringify(c)}>
+    <form>
+      {Object.entries(pathfinderQuestions).map(([key,options],index) => <fieldset data-pathfinder-step hidden={index!==0}>
+        <legend tabindex="-1">{c[key as keyof typeof c]}</legend>
+        {options.map(option => <label><WorkspaceControl type="radio" name={key} value={option}/> {c[option as keyof typeof c]}</label>)}
+      </fieldset>)}
+      <div class="actions">
+        <WorkspaceButton data-pathfinder-prev hidden>{c.previous}</WorkspaceButton>
+        <WorkspaceButton type="submit" tone="primary" data-pathfinder-next data-next={c.next} data-generate={c.generate}>{c.next}</WorkspaceButton>
+      </div>
+    </form>
+    <p role="status" data-pathfinder-status></p>
+    <section data-pathfinder-result hidden>
+      <h2 tabindex="-1">{c.route}</h2>
+      <h3>{c.songs}</h3><ol data-pathfinder-songs></ol>
+      <h3>{c.show}</h3><p data-pathfinder-live></p>
+      <h3>{c.read}</h3><p data-pathfinder-reading></p>
+      <div class="actions">
+        <WorkspaceButton data-pathfinder-save tone="primary">{c.save}</WorkspaceButton>
+        <SharePopover locale={locale} includeQuery/>
+        <WorkspaceButton data-pathfinder-reset>{c.reset}</WorkspaceButton>
+      </div>
+    </section>
+  </section>
+</WorkspaceLayout>
+<script>
+  import '../../../scripts/pathfinder.js';
+</script>
+<style>
+  fieldset {border:1px solid var(--workspace-line);padding:1rem;border-radius:.6rem}
+  legend {font-weight:700}
+  fieldset label {display:block;margin:.4rem 0;padding:.4rem;cursor:pointer}
+  input {margin-inline-end:.35rem}
+  .actions {display:flex;flex-wrap:wrap;gap:.65rem;margin-block:1rem}
+</style>

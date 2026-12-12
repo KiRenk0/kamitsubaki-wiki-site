@@ -48,6 +48,45 @@ export function cachedActivities(base,params,maxAge=300000){
  const saved=readActivityCache(activityCachePrefix+activityQuery(base,params),maxAge);
  return saved?{...saved.data,cache:{...saved.data.cache,fetchedAt:saved.at}}:null;
 }
+/** Reuse public community items already held by the activity center. */
+export function cachedActivitiesForVenue({city,date,locale}, storage) {
+ if(!city || !/^\d{4}-\d{2}-\d{2}$/.test(date || ''))return [];
+ const normalize=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[\p{P}\s]+/gu,'');
+ const venueCity=normalize(city);
+ const matches=new Map();
+ try {
+  storage ??= globalThis.localStorage;
+  for(let i=0;i<storage.length && matches.size<12;i++){
+   const key=storage.key(i);
+   if(!key?.startsWith(activityCachePrefix))continue;
+   let saved;
+   try{saved=JSON.parse(storage.getItem(key));}catch{continue;}
+   const age=Date.now()-Date.parse(saved?.at);
+   if(!(age>=0 && age<activityCacheMaxAge)||!Array.isArray(saved?.data?.items))continue;
+   for(const item of saved.data.items){
+    if(item.source!=='community'||!item.id||item.mode==='online')continue;
+    const places=[item.city,item.locationLabels?.city,...Object.values(item.locationTranslations?.city||{})];
+    if(!places.some(place=>venueCity===normalize(place)))continue;
+    const {schedule}=item;
+    if(!schedule)continue;
+    const eventDay=value=>{
+     if(!value)return '';
+     if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
+     try{return new Intl.DateTimeFormat('sv-SE',{timeZone:schedule.timeZone||'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));}
+     catch{return '';}
+    };
+    const start=eventDay(schedule.startDate||schedule.startAt);
+    const end=eventDay(schedule.endDate||schedule.endAt)||start;
+    if(!start||date<start||date>end)continue;
+    const title=contentText(item.title,item,locale).trim();
+    if(title)matches.set(item.id,{title:title.slice(0,300),summary:contentText(item.summary,item,locale).slice(0,500),url:activityHref(item,locale)});
+    if(matches.size>=12)break;
+   }
+  }
+ }catch{/* A storage-restricted page can still save the static show pack. */}
+ return [...matches.values()];
+}
+
 export async function getActivities(base,params,{signal}={}){
  const url=activityQuery(base,params);
  const key=activityCachePrefix+url;

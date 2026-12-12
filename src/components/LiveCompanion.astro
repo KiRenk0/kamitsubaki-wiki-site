@@ -1,0 +1,35 @@
+---
+import WorkspaceButton from './WorkspaceButton.astro';
+import { liveCompanionCopy } from '../lib/liveCompanionCopy.mjs';
+import { companionPath, companionEndpoint } from '../lib/liveCompanion.mjs';
+const { locale, id } = Astro.props;
+const c = liveCompanionCopy(locale);
+const reader = companionPath(locale)+(id ? '?live='+encodeURIComponent(id) : '');
+---
+<section data-live-companion data-locale={locale} data-id={id} data-source={id && companionEndpoint(locale,id)} data-copy={JSON.stringify(c)}>
+  {id && <WorkspaceButton data-companion-cache disabled>{c.save}</WorkspaceButton>}
+  <WorkspaceButton href={reader} tone="quiet">{id ? c.open : c.title}</WorkspaceButton>
+  {id && <p role="status" data-companion-status></p>}
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-live-companion][data-source]')) {
+    const button = root.querySelector<HTMLButtonElement>('[data-companion-cache]')!;
+    const status = root.querySelector<HTMLElement>('[data-companion-status]')!;
+    const c = JSON.parse(root.dataset.copy || '{}');
+    button.disabled = false;
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = c.caching;
+      try {
+        const { saveCompanionPack } = await import('../lib/liveCompanion.mjs');
+        await saveCompanionPack(root.dataset.source,root.dataset.locale,root.dataset.id);
+        status.textContent = c.saved;
+        button.textContent = c.update;
+      } catch {
+        status.textContent = c.error;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

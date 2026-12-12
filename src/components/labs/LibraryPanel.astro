@@ -4,11 +4,13 @@ import WorkspaceButton from '../WorkspaceButton.astro';
 import Icon from '../Icon.astro';
 import WorkspaceToolbar from '../WorkspaceToolbar.astro';
 import '../../styles/personalTools.css';
+import LiveCompanion from '../LiveCompanion.astro';
 import AccountSync from '../AccountSync.astro';
 const { copy: c, locale } = Astro.props;
 const kindGroups=Object.entries(c.entryKinds as Record<string,string>).reduce((groups,[key,label])=>{const found=groups.find(group=>group.label===label);if(found)found.keys.push(key);else groups.push({label,keys:[key]});return groups;},[] as {label:string;keys:string[]}[]);
 ---
 <AccountSync locale={locale}/>
+<LiveCompanion locale={locale}/>
 <div class="personal-tools library-workspace">
   <aside class="library-sidebar">
     <div class="personal-heading"><h2>{c.collections}</h2><WorkspaceButton type="button" data-create-open><span aria-hidden="true"><Icon name="plus" /></span>{c.create}</WorkspaceButton></div>

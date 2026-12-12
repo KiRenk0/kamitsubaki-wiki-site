@@ -23,6 +23,7 @@ import MorphingSwitcher from './MorphingSwitcher.astro';
 import Reader from './Reader.astro';
 import SetlistMatrix from './SetlistMatrix.astro';
 import FormGenealogy from './FormGenealogy.astro';
+import LiveCompanion from './LiveCompanion.astro';
 import EntityEgoGraph from './EntityEgoGraph.astro';
 import { getEgoGraphs } from '../lib/egoGraphRegistry.mjs';
 import {loadFormSources,resolveFormGenealogy} from '../lib/formGenealogy.mjs';
@@ -103,6 +104,7 @@ const atlasCopy=atlasLinks.length?musicAtlasCopy(locale):null;
    </Fragment>
   <div class="entity-related">{isArticle&&<p class="article-review-note">{locale==='en'?'Anyone can suggest an edit. Changes are published after review by the site owner.':locale==='ja'?'誰でも修正を提案できます。管理者の審査後に公開されます。':'人人可参与编辑。提交的修改经站长审核后发布。'}</p>}<h2 class="entity-related-kicker">{locale==='en'?'ABOUT THIS ENTRY':locale==='ja'?'この記事について':'关于本条目'}</h2>
   {forms.length>0&&<FormGenealogy forms={forms} locale={locale}/>}
+  {d.entityType==='live-event'&&<LiveCompanion locale={locale} id={d.id}/>}
   {liveIndex&&<SetlistMatrix locale={locale} rows={liveIndex.byLive.get(d.id)} history={liveIndex.bySong.get(d.id)}/>}
   {hasGallery&&<GalleryEntityPreview entityId={d.id} locale={locale}/>}
   {atlasCopy&&<div class="entity-related__list-actions">{atlasLinks.map(({href,label})=><ContextAction href={href} tone="quiet">{atlasCopy[label]}</ContextAction>)}</div>}

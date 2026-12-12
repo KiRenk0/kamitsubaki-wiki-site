@@ -3,6 +3,8 @@ import Icon from './Icon.astro';
 import {featuresFor} from '../lib/siteFeatures.mjs';
 import WorkspaceLinkCard from './WorkspaceLinkCard.astro';
 const {locale='zh'}=Astro.props;
+const paths=featuresFor(locale,'explore');
+const pathfinder=paths.find(item=>item.id==='pathfinder');
 const section=featuresFor(locale,'main').find(item=>item.id==='explore')!;
 ---
 <section id="explore" class="home-explore relative mx-auto max-w-7xl border-b border-[rgb(var(--theme-fg-rgb)/0.1)] px-4 py-20 ui-crosshair bl br sm:px-6 sm:py-28">
@@ -11,7 +13,7 @@ const section=featuresFor(locale,'main').find(item=>item.id==='explore')!;
   <p>{section.title}</p>
   <a class="home-explore__action" href={section.href}><span>{section.title}</span><Icon name="arrow-right" /></a>
  </header>
- <div class="home-explore-grid">{featuresFor(locale,'explore').map((item,i)=><WorkspaceLinkCard href={item.href} title={item.title} description={item.summary} index={String(i+1).padStart(2,'0')}/>)}</div>
+ <div class="home-explore-grid">{(pathfinder?[pathfinder,...paths.filter(item=>item!==pathfinder)]:paths).map((item,i)=><WorkspaceLinkCard href={item.href} title={item.title} description={item.summary} index={String(i+1).padStart(2,'0')}/>)}</div>
 </section>
 <style>
 .home-explore{display:grid;grid-template-columns:minmax(220px,260px) minmax(0,1fr);gap:clamp(48px,5vw,72px);align-items:start}
