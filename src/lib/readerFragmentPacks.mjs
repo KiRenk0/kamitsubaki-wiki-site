@@ -2,6 +2,8 @@ import { gzipSync } from 'node:zlib';
 import { renderMarkdownDocument } from './markdown.mjs';
 import { prepareResearchMarkdown } from './researchMarkdown.mjs';
 import { renderWikiLinks } from './wikiLinks.mjs';
+import { entityPresentationKind } from './entityPresentation.mjs';
+import { prepareEntityReaderHtml } from './entityReaderNavigation.mjs';
 import { editorLocales } from './editorSource.mjs';
 
 const targetBytes = 1024 * 1024;
@@ -34,7 +36,8 @@ async function buildPacks(registry) {
       if (!raw || raw.data.generated) continue;
       const entry = registry.resolveEntity(id,locale);
       const rendered = await renderMarkdownDocument(prepareResearchMarkdown(entry,registry));
-      const {html} = renderWikiLinks(rendered.html,registry,locale);
+      const linked = renderWikiLinks(rendered.html,registry,locale);
+      const html = entityPresentationKind(entry.data)==='music' ? prepareEntityReaderHtml(linked.html) : linked.html;
       if (Buffer.byteLength(html)>maxBytes) throw Error('Parallel reader fragment exceeds the byte limit: '+id+'/'+locale);
       const compressed = gzipSync(html);
       compressed[9] = 255; // Keep the gzip header independent of the build OS.

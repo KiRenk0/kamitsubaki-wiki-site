@@ -9,11 +9,28 @@ const colorPattern = /^#[\da-f]{6}$/i;
 
 export function companionLyrics(body) {
   const blocks = body.split(/<div\s+class=["']my-lyric-box["'][^>]*>/).slice(1);
-  return blocks.flatMap(block => (parseLyricsBlock(block)?.rows || []).map(row => row.units.map(unit => ({
-    text:unit.original,
-    kana:unit.kana || (/[ァ-ヶ]/u.test(unit.original) ? toHiragana(unit.original) : ''),
-    romaji:unit.romaji || (/[\u3040-\u30ff]/u.test(unit.kana || unit.original) ? toRomaji(unit.kana || unit.original) : ''),
-  }))));
+  const reading = /<\/?(?:ruby|rt|rp)\b/i;
+  const timestamp = /\[\d{1,3}:[0-5]\d(?:\.\d+)?\]/g;
+  const clean = (text,keepRuby) => text.replace(/<!--[\s\S]*?-->|<[^>]*>/g,tag=>
+    /^<br\b/i.test(tag) ? ' ' : keepRuby && reading.test(tag) ? tag : '');
+  return blocks.flatMap(block => block.split(/<div\s+class=["']lyric-line["'][^>]*>/).slice(1).flatMap(segment=>{
+    const original = segment.match(/<div\s+class=["']jp-lyric["'][^>]*>([\s\S]*?)<\/div>/i)?.[1];
+    if (!original) return [];
+    const translation = segment.match(/<div\s+class=["'](?:cn-lyric|trans-lyric|en-lyric)["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] || '';
+    const markup = clean(original,true).replace(timestamp,'').trim();
+    const translated = clean(translation,false).replace(timestamp,'').trim();
+    const row = parseLyricsBlock('<div class="lyric-line"><div class="jp-lyric">'+markup
+      +'</div><div class="trans-lyric">'+translated+'</div></div>')?.rows[0];
+    if (!row?.original.trim()) return [];
+    return [{
+      units:row.units.map(unit => ({
+        text:unit.original,
+        kana:unit.kana || (/[ァ-ヶ]/u.test(unit.original) ? toHiragana(unit.original) : ''),
+        romaji:unit.romaji || (/[\u3040-\u30ff]/u.test(unit.kana || unit.original) ? toRomaji(unit.kana || unit.original) : ''),
+      })),
+      translation:row.translation,
+    }];
+  }));
 }
 
 function memberReferences(registry, ids, locale) {

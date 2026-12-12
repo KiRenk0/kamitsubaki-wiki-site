@@ -14,6 +14,15 @@ test('Cipher demonstration validates and transformations preserve case and UTF-8
   assert.equal(mapMusicCipher(120,'C').letter,'S');
 });
 
+test('Cipher layers accept static same-origin images alongside matrices',()=>{
+  const original = sample.stages.find(stage=>stage.toolType==='layers');
+  const withLayer = layer=>({...sample,stages:[{...original,toolConfig:{layers:[['01','10'],layer]}}]});
+  assert.equal(validateCipherArchive(withLayer('/images/layer.webp')).stages.length,1);
+  for (const path of ['https://example.org/layer.png','//example.org/layer.png','/images/../layer.svg','/images/%2e%2e/layer.svg','/images/%252e%252e/layer.svg','/images/layer.png?x=1','/images/file.exe']) {
+    assert.throws(()=>validateCipherArchive(withLayer(path)));
+  }
+});
+
 test('Ego graph slices cap neighbors and response bytes while retaining a two-hop bridge',()=>{
   const ids = ['root','a','b','bridge',...Array.from({length:20},(_,i)=>'song-'+i)];
   const entries = ids.map(id=>({data:{id,title:id,entityType:'work-track'},url:'/zh/'+id+'/'}));

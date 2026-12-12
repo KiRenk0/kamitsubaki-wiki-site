@@ -2,13 +2,14 @@ import { readFile } from 'node:fs/promises';
 import { loadTaxonomy, featureText, galleryImageUrl } from './featureData.mjs';
 import { eventEra } from './chronicleTimeline.mjs';
 import { GALLERY_PUBLIC_ORIGIN } from './galleryConfig.mjs';
+import publicationManifest from '../../gallery-publication-manifest.json' with { type: 'json' };
 import galleryEntities from '../data/gallery-entities.json' with { type: 'json' };
 
 let gallerySources;
 export function loadFormSources() {
   return gallerySources ??= Promise.all([
     loadTaxonomy('forms'),
-    readFile('gallery-publication-manifest.json', 'utf8').then(JSON.parse),
+    import.meta.env?.PROD ? publicationManifest : readFile(new URL('../../gallery-publication-manifest.json', import.meta.url), 'utf8').then(JSON.parse),
   ]).then(([taxonomy, publication]) => ({ taxonomy, publication: publication.items }));
 }
 
@@ -51,7 +52,11 @@ export function resolveFormGenealogy({ entry, locale, registry, feature, taxonom
       const src = item.image?.src && galleryImageUrl(item.image.src, GALLERY_PUBLIC_ORIGIN);
       if (!src) return [];
       const thumbnail = item.image.thumbnail && galleryImageUrl(item.image.thumbnail, GALLERY_PUBLIC_ORIGIN);
-      return [{ src, thumbnail: thumbnail || src, title: featureText(item.text, locale)?.title || item.title || label }];
+      const width = Number(item.image.width || item.width);
+      const height = Number(item.image.height || item.height);
+      const hasSize = Number.isFinite(width) && Number.isFinite(height) && width>0 && height>0;
+      return [{ src, thumbnail: thumbnail || src, title: featureText(item.text, locale)?.title || item.title || label,
+        width:hasSize ? width : undefined, height:hasSize ? height : undefined }];
     }).slice(0, 6);
     return {
       id: formId, label, summary: form.summary, date, era, live, gallery, pictures,

@@ -22,8 +22,8 @@ const reader = companionPath(locale)+(id ? '?live='+encodeURIComponent(id) : '')
       status.textContent = c.caching;
       try {
         const { saveCompanionPack } = await import('../lib/liveCompanion.mjs');
-        await saveCompanionPack(root.dataset.source,root.dataset.locale,root.dataset.id);
-        status.textContent = c.saved;
+        const {offlineShellReady} = await saveCompanionPack(root.dataset.source,root.dataset.locale,root.dataset.id);
+        status.textContent = offlineShellReady ? c.saved : c.savedWithoutShell;
         button.textContent = c.update;
       } catch {
         status.textContent = c.error;

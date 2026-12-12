@@ -66,8 +66,12 @@ export async function saveCompanionPack(source, locale, id) {
     pack.activities = [...new Map([...(pack.activities || []),...cached].map(item=>[item.url,item])).values()];
   }
   const record = serializeCompanionPack(pack,source);
-  await cacheCompanionReader(locale);
   const db = createLiveCompanionDatabase();
   try { await db.table(companionStore).put(record); } finally { db.close(); }
-  return record;
+  try {
+    await cacheCompanionReader(locale);
+    return {...record,offlineShellReady:true};
+  } catch {
+    return {...record,offlineShellReady:false};
+  }
 }

@@ -1,6 +1,7 @@
 import {handleSpoilerActivation} from './spoilerInteraction.mjs';
 import {DEFAULT_KARAOKE_TAIL_DURATION,formatKaraokeProgress,getKaraokeProgress,resolveKaraokeEndTime} from './lyricsTimeline.mjs';
 const initialized = new WeakMap();
+const handledLyricEvents = new WeakSet();
 const rubyBaseLength = (ruby) => {
   let length = 0;
   for (const node of ruby.childNodes) {
@@ -306,6 +307,7 @@ export function initializeReaderInteractions(root = document) {
   }
 
   root.addEventListener('click', (event) => {
+    if (handledLyricEvents.has(event)) return;
     const button = event.target instanceof Element && event.target.closest('[data-lyric-action]');
     if (!(button instanceof HTMLButtonElement)) return;
 
@@ -313,6 +315,7 @@ export function initializeReaderInteractions(root = document) {
     const lyricBox = associatedLyricBox(controls);
     if (!(lyricBox instanceof HTMLElement) || !lyricBox.classList.contains('my-lyric-box')) return;
 
+    handledLyricEvents.add(event);
     const action = button.dataset.lyricAction;
     
     if (action === 'sync-play-pause') {

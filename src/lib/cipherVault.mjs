@@ -5,6 +5,15 @@ const localized = value => languages.every(lang => typeof value?.[lang] === 'str
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const stages = ['clue','hint','unlockedLore'];
 
+function validImageLayer(path) {
+  if (!/^\/(?!\/)[^\\\s?#]+\.(?:png|webp|jpe?g|svg)$/i.test(path)) return false;
+  try {
+    const decoded = decodeURIComponent(path);
+    return /^\/(?!\/)[^\\?#%\u0000-\u001f\u007f]+$/.test(decoded)
+      && !decoded.split('/').some(part=>part==='..' || part==='.');
+  } catch { return false; }
+}
+
 export function validateCipherArchive(archive) {
   if (typeof archive?.id !== 'string' || !slug.test(archive.id) || !localized(archive.title) || !localized(archive.era)
       || !['resolved','observing'].includes(archive.status)
@@ -19,7 +28,7 @@ export function validateCipherArchive(archive) {
     if (['caesar','encoding'].includes(stage.toolType) && typeof config.text !== 'string') throw Error('Missing encoded text');
     if (stage.toolType === 'music' && (!Number.isInteger(config.bpm) || config.bpm < 1 || config.bpm > 400 || !/^[A-G]$/.test(config.tonic))) throw Error('Invalid music mapping');
     if (stage.toolType === 'layers' && (!Array.isArray(config.layers) || config.layers.length < 2 || config.layers.length > 6
-        || !config.layers.every(rows => Array.isArray(rows) && rows.length && rows.length <= 24
+        || !config.layers.every(rows => typeof rows==='string' ? validImageLayer(rows) : Array.isArray(rows) && rows.length && rows.length <= 24
           && rows.every(row => typeof row === 'string' && /^[01]{1,48}$/.test(row))))) throw Error('Invalid image layers');
   }
   return archive;

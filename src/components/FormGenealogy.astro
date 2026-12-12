@@ -19,7 +19,7 @@ const c = liveArchivesCopy(locale);
       {form.era && <><dt>{c.era}</dt><dd>{c.eras[form.era as keyof typeof c.eras] || form.era}</dd></>}
       {form.songs.length > 0 && <><dt>{c.songs}</dt><dd><ul>{form.songs.map((song: {url:string; name:string}) => <li><a href={song.url}>{song.name}</a></li>)}</ul></dd></>}
     </dl>
-    {form.pictures.length > 0 && <div class="form-images">{form.pictures.map(picture => <a href={picture.src} data-form-image>
+    {form.pictures.length > 0 && <div class="form-images">{form.pictures.map(picture => <a href={picture.src} data-form-image data-pswp-width={picture.width} data-pswp-height={picture.height}>
       <img src={thumbnailUrl(picture.thumbnail, 384)} alt={picture.title} loading="lazy" decoding="async"/>
     </a>)}</div>}
     {form.gallery && <a href={form.gallery}>{c.gallery}</a>}
@@ -38,18 +38,23 @@ const c = liveArchivesCopy(locale);
       });
     }
     show(location.hash);
-    for (const link of links) link.addEventListener('click', () => show(link.hash));
+    for (const link of links) link.addEventListener('click', event => {
+      if (event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(link.hash);
+      history.replaceState(history.state,'',link.hash);
+    });
     window.addEventListener('hashchange', () => show(location.hash));
     root.addEventListener('click', async event => {
       const link = (event.target as Element).closest<HTMLAnchorElement>('[data-form-image]');
-      if (!link || !(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!link || !(event instanceof MouseEvent) || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const links = [...(link.closest('[data-form-card]')?.querySelectorAll<HTMLAnchorElement>('[data-form-image]') || [])];
       try {
         const { imageViewer } = await import('../lib/imageViewer.mjs');
         imageViewer().open(links.map(anchor => {
           const img = anchor.querySelector('img')!;
-          return {src:anchor.href, msrc:img.src, title:img.alt, width:img.naturalWidth, height:img.naturalHeight};
+          return {src:anchor.href, msrc:img.src, title:img.alt, width:Number(anchor.dataset.pswpWidth) || 0, height:Number(anchor.dataset.pswpHeight) || 0};
         }), links.indexOf(link), link, {photoFirst:true});
       } catch {
         location.assign(link.href);

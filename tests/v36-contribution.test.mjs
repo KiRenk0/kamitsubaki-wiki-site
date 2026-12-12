@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { parse } from 'yaml';
+import createDOMPurify from 'dompurify';
+import { sanitizeParallelFragment } from '../src/lib/parallelReader.mjs';
+import { splitReaderSections } from '../src/lib/readerEnhancements.mjs';
 import { microPatchFields } from '../src/lib/missingData.mjs';
 import { microSourceRequest, sourceRequest } from '../src/lib/editorSource.mjs';
 import { microPatchSource } from '../src/lib/microPatch.mjs';
@@ -80,13 +83,30 @@ test('Drift compares authored locales and normalizes heading, script and metadat
 });
 
 test('Parallel sections align at chapter boundaries and namespace internal references',()=>{
-  const row = (depth,text)=>({depth,nodes:[text]});
+  const row = (depth,text)=>({depth,nodes:[{nodeType:3,textContent:text}]});
   const matrix = parallelSectionPairs([row(2,'A'),row(3,'B'),row(2,'C')],[row(2,'a'),row(2,'c')]);
-  assert.deepEqual(matrix.map(pair=>pair.map(section=>section?.nodes[0])),[['A','a'],['B',undefined],['C','c']]);
+  assert.deepEqual(matrix.map(pair=>pair.map(section=>section?.nodes[0].textContent)),[['A','a'],['B',undefined],['C','c']]);
   const {window} = new JSDOM('<h2 id="章">章</h2><a href="#%E7%AB%A0" aria-labelledby="章">Go</a>');
   const root = window.document.body;
   namespaceDocumentAnchors(root,'parallel-ja-');
   assert.equal(root.querySelector('h2').id,'parallel-ja-章');
   assert.equal(decodeURIComponent(root.querySelector('a').getAttribute('href')),'#parallel-ja-章');
   assert.equal(root.querySelector('a').getAttribute('aria-labelledby'),'parallel-ja-章');
+});
+
+test('Parallel reader ignores whitespace-only sections and preserves sanitized controls',()=>{
+  const {window} = new JSDOM('<article>\n<!-- comment -->\n<h2>Heading</h2><p>Content</p></article>');
+  const purifier = createDOMPurify(window);
+  const fragment = sanitizeParallelFragment('\n<!-- comment -->\n<h2>見出し</h2>'
+    +'<div class="my-lyric-controls"><button data-lyric-action="translation" onclick="alert(1)">Lyrics</button></div>'
+    +'<div data-media-switcher><button data-media-switcher-tab aria-controls="media-a">Video</button><div id="media-a" data-media-switcher-panel></div></div>'
+    +'<img style="width:3em" srcset="/a.png 1x, /b.png 2x"><script>alert(1)</script>',purifier);
+  const primary = splitReaderSections([...window.document.querySelector('article').childNodes]);
+  const secondary = splitReaderSections([...fragment.childNodes]);
+  assert.equal(parallelSectionPairs(primary,secondary).length,1);
+  namespaceDocumentAnchors(fragment,'parallel-ja-');
+  assert.ok(fragment.querySelector('button[data-lyric-action]'));
+  assert.equal(fragment.querySelector('button[data-media-switcher-tab]').getAttribute('aria-controls'),'parallel-ja-media-a');
+  assert.ok(fragment.querySelector('img[style][srcset]'));
+  assert.equal(fragment.querySelector('[onclick],script'),null);
 });

@@ -1,7 +1,7 @@
 const cacheName = 'kamitsubaki-live-companion-v1';
 const scope = '/live-companion/';
 const assets = new Set([scope+'reader.js',scope+'reader.css']);
-const reader = /^\/live-companion\/(zh|ja|en|zh-hk|zh-tw)\/$/;
+const reader = /^\/live-companion\/(zh|ja|en|zh-hk|zh-tw)\/?$/;
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
@@ -17,6 +17,7 @@ self.addEventListener('fetch', event => {
       // Network and browser offline mode both use the same cached reader.
     }
     const cache = await caches.open(cacheName);
-    return await cache.match(url.pathname) || Response.error();
+    const cachePath = reader.test(url.pathname) && !url.pathname.endsWith('/') ? url.pathname+'/' : url.pathname;
+    return await cache.match(cachePath) || Response.error();
   })());
 });

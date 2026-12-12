@@ -23,7 +23,7 @@ const sources = Object.fromEntries(registry.list(locale).filter(entry=>entry.dat
   </head>
   <body>
     <main data-reader data-locale={locale} data-db={companionDatabaseName} data-store={companionStore} data-limit={companionPackLimit} data-bucket-limit={companionBucketLimit} data-sources={JSON.stringify(sources)} data-copy={JSON.stringify(c)}>
-      <header><h1>{c.title}</h1><a href={`/${locale}/account/#library`}>{c.close}</a></header>
+      <header><h1>{c.title}</h1><a data-reader-back href={`/${locale}/account/#library`}>{c.close}</a></header>
       <p role="status" data-reader-status></p>
       <ul data-packs></ul>
       <dialog aria-labelledby="pack-title" data-pack>
@@ -33,6 +33,7 @@ const sources = Object.fromEntries(registry.list(locale).filter(entry=>entry.dat
           <button type="button" data-ui-custom data-pack-update>{c.update}</button>
           <button type="button" data-ui-custom data-pack-clear>{c.clear}</button>
           <label>{c.lyrics} <select data-ui-custom data-reading><option value="plain">{c.plain}</option><option value="kana">{c.kana}</option><option value="romaji">{c.romaji}</option></select></label>
+          <label><input type="checkbox" data-ui-custom data-translation checked/> {c.translation}</label>
         </div>
         <p role="status" data-pack-status></p>
         <div data-pack-content></div>

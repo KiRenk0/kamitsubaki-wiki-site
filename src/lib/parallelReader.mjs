@@ -1,13 +1,23 @@
 import DOMPurify from 'dompurify';
 import { readBoundedJson, readBoundedText } from './boundedJson.mjs';
 import { namespaceDocumentAnchors, parallelSectionPairs } from './documentAnchors.mjs';
-import { enhanceReader, splitReaderSections } from './readerEnhancements.mjs';
+import { initializeReaderInteractions } from './readerInteractions.mjs';
+import { initializeMediaSwitchers } from '../scripts/mediaSwitcher.js';
+import { enhanceReader, hasMeaningfulNodes, splitReaderSections } from './readerEnhancements.mjs';
 
 const element = (tag,className) => {
   const node = document.createElement(tag);
   node.className = className;
   return node;
 };
+
+export function sanitizeParallelFragment(html,purifier = DOMPurify) {
+  return purifier.sanitize(html,{
+    RETURN_DOM_FRAGMENT:true,
+    FORBID_TAGS:['iframe','object','embed','form','input','select','textarea','video','audio','style','script'],
+    FORBID_ATTR:['data-entity-id','data-page-context-root'],
+  });
+}
 
 export function mountParallelReader(root, startChecked = false) {
   const reader = root.closest('[data-reader]');
@@ -22,19 +32,17 @@ export function mountParallelReader(root, startChecked = false) {
   let serial = 0;
   let original;
   let request;
+  const cleanups = [];
 
   function restore() {
+    for (const cleanup of cleanups.splice(0)) cleanup();
     if (original) article.replaceChildren(...original);
     original = undefined;
     reader.removeAttribute('data-parallel-active');
   }
   function align(translation,locale) {
     original = [...article.childNodes];
-    const safe = DOMPurify.sanitize(translation,{
-      RETURN_DOM_FRAGMENT:true,
-      FORBID_TAGS:['iframe','object','embed','form','input','select','textarea','button','video','audio','style'],
-      FORBID_ATTR:['style','srcset','data-entity-id','data-page-context-root'],
-    });
+    const safe = sanitizeParallelFragment(translation);
     namespaceDocumentAnchors(safe,'parallel-'+locale+'-');
     const pairs = parallelSectionPairs(splitReaderSections(original),splitReaderSections([...safe.childNodes]));
     const grouped = element('div','parallel-rows');
@@ -44,16 +52,20 @@ export function mountParallelReader(root, startChecked = false) {
       const translated = element('div','parallel-cell parallel-translated');
       primary.lang = root.dataset.primary;
       translated.lang = locale;
-      if (left?.nodes.length) primary.append(...left.nodes);
+      if (hasMeaningfulNodes(left)) primary.append(...left.nodes);
       else primary.textContent = copy.empty;
-      if (right?.nodes.length) translated.append(...right.nodes);
+      if (hasMeaningfulNodes(right)) translated.append(...right.nodes);
       else translated.textContent = copy.empty;
       row.append(primary,translated);
       grouped.append(row);
     }
     article.replaceChildren(grouped);
     reader.setAttribute('data-parallel-active','');
-    for (const cell of grouped.querySelectorAll('.parallel-translated')) enhanceReader(cell,locale);
+    for (const cell of grouped.querySelectorAll('.parallel-translated')) {
+      enhanceReader(cell,locale);
+      cleanups.push(initializeReaderInteractions(cell));
+      initializeMediaSwitchers(cell);
+    }
   }
   async function update() {
     const current = ++serial;

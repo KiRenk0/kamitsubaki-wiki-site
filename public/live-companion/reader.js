@@ -8,6 +8,10 @@ const dialog = $('pack');
 const feedback = $('pack-status');
 const list = $('packs');
 const reading = $('reading');
+const translations = $('translation');
+const back = $('reader-back');
+const libraryHref = back.getAttribute('href');
+const requestedId = new URLSearchParams(location.search).get('live');
 let selected;
 let busy = false;
 
@@ -88,7 +92,8 @@ function render(record) {
     const details = element('details');
     details.append(element('summary',song.title));
     if (!song.lines.length) details.append(element('p',copy.noLyrics));
-    for (const units of song.lines) {
+    for (const row of song.lines) {
+      const {units,translation} = Array.isArray(row) ? {units:row} : row;
       const line = element('div');
       line.className = 'lyric';
       for (const unit of units) {
@@ -105,16 +110,26 @@ function render(record) {
         }
       }
       details.append(line);
+      if (translation) {
+        const translated = element('p',translation);
+        translated.className = 'lyric-trans';
+        details.append(translated);
+      }
     }
     if (song.url) details.append(linkOrText(song.title,song.url));
     content.append(details);
   }
   applyReading();
+  applyTranslations();
 }
 
 function applyReading() {
   for (const rt of dialog.querySelectorAll('rt')) rt.hidden = rt.dataset.mode !== reading.value;
 }
+function applyTranslations() {
+  for (const line of dialog.querySelectorAll('.lyric-trans')) line.hidden = !translations.checked;
+}
+
 function open(record) {
   selected = record;
   feedback.textContent = '';
@@ -142,9 +157,12 @@ async function load(id) {
     list.append(item);
   }
   const match = packs.find(record=>record.pack.id===id);
+  const linked = packs.find(record=>record.pack.id===requestedId)?.pack.url;
+  back.setAttribute('href',typeof linked==='string' && /^\/(?!\/)[^\\\s]+$/.test(linked) ? linked : libraryHref);
   if (match) open(match);
 }
 reading.addEventListener('change',applyReading);
+translations.addEventListener('change',applyTranslations);
 
 async function edit(action) {
   if (!selected || busy) return;
@@ -195,4 +213,4 @@ $('pack-update').addEventListener('click',()=>void edit(async record=>{
   if (selected?.key===record.key && dialog.open) { open(next);feedback.textContent = copy.saved; }
 }));
 
-void load(new URLSearchParams(location.search).get('live'));
+void load(requestedId);

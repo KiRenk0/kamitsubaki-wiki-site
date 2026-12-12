@@ -42,6 +42,7 @@ const local = (value: unknown) => String(featureText(value as Record<string,stri
             {stage.toolType === 'layers' ? <>
               <label>{c.blend}<WorkspaceControl as="select" name="blend">{cipherBlendModes.map(mode => <option value={mode}>{c.modes[mode as keyof typeof c.modes]}</option>)}</WorkspaceControl></label>
               <canvas width="320" height="240" aria-label={c.canvas} role="img">{c.canvas}</canvas>
+              <output data-cipher-layer-status aria-live="polite" hidden></output>
               {stage.toolConfig.layers.map((_: unknown, layer: number) => <div class="layers">
                 <label><WorkspaceControl type="checkbox" name={`layer-${layer}`} checked/> {c.layer} {layer + 1}</label>
                 <label>{c.opacity} {layer + 1}<WorkspaceControl type="range" name={`opacity-${layer}`} min="0" max="100" value="100"/></label>
