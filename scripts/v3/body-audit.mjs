@@ -1,3 +1,4 @@
+export { auditLocaleBody, localeDriftMetrics } from '../../src/lib/localeDrift.mjs';
 import {hash,parseDocument} from './io.mjs';
 
 export function migratedBody(text) {

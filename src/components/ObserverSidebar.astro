@@ -285,7 +285,7 @@ const serializedCopy = {
       <h2 class="obs-rail__title">{copy.title}</h2>
     </div>
     <div class="obs-rail__head-actions">
-      <button
+      <button data-ui-custom
         type="button"
         class="obs-rail__head-btn"
         data-obs-history-toggle
@@ -295,7 +295,7 @@ const serializedCopy = {
         <span>{copy.history}</span>
         <span class="obs-rail__head-count" data-obs-history-count hidden>0</span>
       </button>
-      <button type="button" class="obs-rail__head-btn" data-obs-rail-new title={copy.newChat}>
+      <button data-ui-custom type="button" class="obs-rail__head-btn" data-obs-rail-new title={copy.newChat}>
         <span>{copy.newChat}</span>
       </button>
       <a
@@ -311,7 +311,7 @@ const serializedCopy = {
         <span>{copy.companionLink}</span>
         <Icon name="arrow-up-right" />
       </a>
-      <button type="button" class="obs-rail__close-btn" data-obs-rail-close aria-label={copy.close} title={copy.close}>
+      <button data-ui-custom type="button" class="obs-rail__close-btn" data-obs-rail-close aria-label={copy.close} title={copy.close}>
         <Icon name="x" />
       </button>
     </div>
@@ -323,7 +323,7 @@ const serializedCopy = {
       <span data-obs-rail-context>{copy.contextHome}</span>
     </div>
     <div class="obs-rail__subbar-controls">
-      <button
+      <button data-ui-custom
         type="button"
         class="obs-rail__dev-toggle"
         data-obs-dev-toggle
@@ -335,8 +335,8 @@ const serializedCopy = {
       </button>
       <div class="obs-rail__mode-toggle" role="radiogroup" aria-label={copy.title} data-obs-rail-mode data-value="site">
         <span class="obs-rail__mode-thumb" aria-hidden="true"></span>
-        <button type="button" class="obs-rail__mode-btn" role="radio" data-obs-mode-opt="site" aria-checked="true">{copy.modeAuto}</button>
-        <button type="button" class="obs-rail__mode-btn" role="radio" data-obs-mode-opt="forced" aria-checked="false">{copy.modeWeb}</button>
+        <button data-ui-custom type="button" class="obs-rail__mode-btn" role="radio" data-obs-mode-opt="site" aria-checked="true">{copy.modeAuto}</button>
+        <button data-ui-custom type="button" class="obs-rail__mode-btn" role="radio" data-obs-mode-opt="forced" aria-checked="false">{copy.modeWeb}</button>
       </div>
     </div>
   </div>
@@ -356,7 +356,7 @@ const serializedCopy = {
   <div class="obs-history-panel" data-obs-history-panel hidden>
     <div class="obs-history-panel__head">
       <strong class="obs-history-panel__title">{copy.historyTitle}</strong>
-      <button type="button" class="obs-history-panel__clear" data-obs-history-clear hidden>{copy.historyClearAll}</button>
+      <button data-ui-custom type="button" class="obs-history-panel__clear" data-obs-history-clear hidden>{copy.historyClearAll}</button>
     </div>
     <div class="obs-history-panel__list" data-obs-history-list></div>
     <p class="obs-history-panel__hint" data-obs-history-guest-hint hidden>{copy.historyGuestHint}</p>
@@ -366,32 +366,32 @@ const serializedCopy = {
     <div class="obs-dev-panel__head">
       <strong>本地大模型 API 调试</strong>
       <div class="obs-dev-panel__presets">
-        <button type="button" data-obs-preset="deepseek">DeepSeek</button>
-        <button type="button" data-obs-preset="openrouter">OpenRouter</button>
-        <button type="button" data-obs-preset="gemini">Gemini</button>
-        <button type="button" data-obs-preset="siliconflow">硅基流动</button>
-        <button type="button" data-obs-preset="ollama">Ollama</button>
+        <button data-ui-custom type="button" data-obs-preset="deepseek">DeepSeek</button>
+        <button data-ui-custom type="button" data-obs-preset="openrouter">OpenRouter</button>
+        <button data-ui-custom type="button" data-obs-preset="gemini">Gemini</button>
+        <button data-ui-custom type="button" data-obs-preset="siliconflow">硅基流动</button>
+        <button data-ui-custom type="button" data-obs-preset="ollama">Ollama</button>
       </div>
     </div>
     <label class="obs-dev-panel__field">
       <span>Base URL</span>
-      <input type="url" data-obs-dev-url placeholder="https://api.deepseek.com/v1" autocomplete="off" spellcheck="false" />
+      <input data-ui-custom type="url" data-obs-dev-url placeholder="https://api.deepseek.com/v1" autocomplete="off" spellcheck="false" />
     </label>
     <div class="obs-dev-panel__row">
       <label class="obs-dev-panel__field">
         <span>Model</span>
-        <input type="text" data-obs-dev-model placeholder="deepseek-chat" autocomplete="off" spellcheck="false" />
+        <input data-ui-custom type="text" data-obs-dev-model placeholder="deepseek-chat" autocomplete="off" spellcheck="false" />
       </label>
       <label class="obs-dev-panel__field">
         <span>API Key</span>
-        <input type="password" data-obs-dev-key placeholder="sk-..." autocomplete="off" spellcheck="false" />
+        <input data-ui-custom type="password" data-obs-dev-key placeholder="sk-..." autocomplete="off" spellcheck="false" />
       </label>
     </div>
     <div class="obs-dev-panel__actions">
       <span class="obs-dev-panel__note">仅保存在当前浏览器本地，驱动 Vercel AI SDK 实时工具循环</span>
       <div class="obs-dev-panel__btns">
-        <button type="button" class="obs-dev-panel__btn" data-obs-dev-clear>离线模式</button>
-        <button type="button" class="obs-dev-panel__btn obs-dev-panel__btn--primary" data-obs-dev-save>保存启用</button>
+        <button data-ui-custom type="button" class="obs-dev-panel__btn" data-obs-dev-clear>离线模式</button>
+        <button data-ui-custom type="button" class="obs-dev-panel__btn obs-dev-panel__btn--primary" data-obs-dev-save>保存启用</button>
       </div>
     </div>
   </div>
@@ -412,7 +412,7 @@ const serializedCopy = {
       </div>
     </div>
 
-    <button
+    <button data-ui-custom
       type="button"
       class="obs-rail__scroll-latest"
       data-obs-scroll-latest
@@ -430,7 +430,7 @@ const serializedCopy = {
 
   <footer class="obs-rail__footer">
     <form class="obs-rail__composer" data-obs-rail-form>
-      <textarea
+      <textarea data-ui-custom
         class="obs-rail__input"
         data-obs-rail-input
         rows="1"
@@ -439,7 +439,7 @@ const serializedCopy = {
         aria-label={copy.placeholder}
       ></textarea>
       <div class="obs-rail__action-slot">
-        <button
+        <button data-ui-custom
           type="submit"
           class="obs-rail__send-btn"
           data-obs-rail-send
@@ -449,7 +449,7 @@ const serializedCopy = {
         >
           <Icon name="arrow-up" />
         </button>
-        <button
+        <button data-ui-custom
           type="button"
           class="obs-rail__send-btn obs-rail__send-btn--stop"
           data-obs-rail-stop

@@ -26,6 +26,7 @@ import FormGenealogy from './FormGenealogy.astro';
 import LiveCompanion from './LiveCompanion.astro';
 import EntityEgoGraph from './EntityEgoGraph.astro';
 import { getEgoGraphs } from '../lib/egoGraphRegistry.mjs';
+import { readerFragmentPacks } from '../lib/readerFragmentPacks.mjs';
 import {loadFormSources,resolveFormGenealogy} from '../lib/formGenealogy.mjs';
 import { getLiveSetlistIndex } from '../lib/musicCatalog.mjs';
 import GalleryEntityPreview from './GalleryEntityPreview.astro';
@@ -76,6 +77,12 @@ const forms=['person','virtual-avatar','software-voice'].includes(d.entityType)
  : [];
 const liveIndex=['live-event','work-track'].includes(d.entityType)?getLiveSetlistIndex(registry,locale):null;
 const egoPath=(await getEgoGraphs(locale,registry)).paths.get(d.id);
+const manualLocales=(['zh','ja','en'] as const).filter(lang=>lang!==entry.sourceLocale&&registry.entities.get(d.id)?.has(lang));
+const fragmentPaths=manualLocales.length ? (await readerFragmentPacks(registry)).paths : null;
+const parallelOptions=manualLocales.flatMap(lang=>{
+ const endpoint=fragmentPaths?.get(lang+':'+d.id);
+ return endpoint ? [{locale:lang,endpoint}] : [];
+});
 const atlasLinks=await musicAtlasEntryLinks(d,locale,registry);
 const atlasCopy=atlasLinks.length?musicAtlasCopy(locale):null;
 ---
@@ -91,15 +98,15 @@ const atlasCopy=atlasLinks.length?musicAtlasCopy(locale):null;
   {morphs.length>1&&<MorphingSwitcher entries={morphs} current={d.id} locale={locale}/>}
   {permanent&&<aside class="archive-notice"><span class="eyebrow">STATUS: PERMANENT OBSERVATION</span><h2>{copy.archive}</h2><p>{d.lifecycle.archive.archiveNote}</p></aside>}
   </div>
-  <Reader headings={rendered.headings} contentsTitle={contentsTitle} variant="entry" backgroundImage={presentationKind?(artwork.placeholder?undefined:artwork.src):d.presentation?.image}>
+  <Reader parallel={{locale,primary:entry.sourceLocale,options:parallelOptions}} headings={rendered.headings} contentsTitle={contentsTitle} variant="entry" backgroundImage={presentationKind?(artwork.placeholder?undefined:artwork.src):d.presentation?.image}>
    <ObserverPageBriefCard locale={locale} />
    {!presentationKind&&d.entityType==='work-track'&&<LyricsPractice locale={locale} sourceLinks={d.lyricsSources||[]}/>}
-   <article id={presentationKind?'entry-overview':undefined} data-page-context-root data-entity-id={d.id} data-entity-kind={d.entityType} class="wiki-reader wiki-prose wiki-artist-prose prose prose-invert max-w-none" set:html={readerHtml}/>
+   <article id={presentationKind?'entry-overview':undefined} data-parallel-source data-page-context-root data-entity-id={d.id} data-entity-kind={d.entityType} class="wiki-reader wiki-prose wiki-artist-prose prose prose-invert max-w-none" set:html={readerHtml}/>
    {presentationKind&&d.entityType==='work-track'&&<LyricsPractice locale={locale} sourceLinks={d.lyricsSources||[]}/>}
    <Fragment slot="sidebar">
     <EntityInfoBox entry={entry} registry={registry} locale={locale}/>
     {egoPath&&<EntityEgoGraph endpoint={`/${locale}/ego-graph/${egoPath}`} id={d.id} locale={locale}/>}
-    <EntryCompleteness score={completeness.score} tier={completeness.tier as "complete"|"good"|"brief"|"stub"} missing={completeness.missing.map(m=>({...m,label:m.field.split('.').map(k=>metadataLabel(k,locale)).join(' / ')}))} labels={completenessLabels} editHref={entryEditHref} editLabel={locale==='en'?'Add missing details':locale==='ja'?'不足情報を追記':'补充缺失资料'}/>
+    <EntryCompleteness quickPatch={{locale,target:entityEditTarget(entry.filePath),fields:completeness.quickFields}} score={completeness.score} tier={completeness.tier as "complete"|"good"|"brief"|"stub"} missing={completeness.missing.map(m=>({...m,label:m.field.split('.').map(k=>metadataLabel(k,locale)).join(' / ')}))} labels={completenessLabels} editHref={entryEditHref} editLabel={locale==='en'?'Add missing details':locale==='ja'?'不足情報を追記':'补充缺失资料'}/>
     <ContributorRoster mode="entry" sourcePath={editorPath} locale={locale} collection={editorPath.split('/')[2]} entryId={d.id}/>
    </Fragment>
   <div class="entity-related">{isArticle&&<p class="article-review-note">{locale==='en'?'Anyone can suggest an edit. Changes are published after review by the site owner.':locale==='ja'?'誰でも修正を提案できます。管理者の審査後に公開されます。':'人人可参与编辑。提交的修改经站长审核后发布。'}</p>}<h2 class="entity-related-kicker">{locale==='en'?'ABOUT THIS ENTRY':locale==='ja'?'この記事について':'关于本条目'}</h2>

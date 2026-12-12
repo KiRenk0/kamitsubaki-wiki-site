@@ -67,6 +67,30 @@ function initializeRadar(root) {
       tag.textContent = c.issues[issue][0];
       field('missing').append(tag);
     }
+    const drift = entry.localeDrift;
+    if (drift && Object.hasOwn(c.drift.levels,drift.level)) {
+      const badge = document.createElement('li');
+      badge.textContent = c.drift.levels[drift.level];
+      badge.dataset.level = drift.level;
+      badge.className = 'radar-drift-badge';
+      field('missing').append(badge);
+      const metrics = field('drift');
+      const percent = new Intl.NumberFormat(locale,{style:'percent',maximumFractionDigits:1});
+      metrics.textContent = [
+        drift.locales?.join(' / '),
+        c.drift.heading+' '+numberFormat.format(drift.headingCountDelta),
+        c.drift.body+' '+percent.format(drift.bodyLengthRatio),
+        c.drift.metadata+' '+numberFormat.format(drift.metadataParityDelta),
+        drift.statusMismatch && c.drift.status,
+      ].filter(Boolean).join(' · ');
+      metrics.hidden = false;
+      if (typeof drift.comparePath==='string' && /^\/(?:zh|ja|en|zh-hk|zh-tw)\/(?:database|articles)\/(?:[a-z0-9-]+\/)+$/.test(drift.comparePath)
+          && ['zh','ja','en'].includes(drift.compareLocale)) {
+        const compare = field('compare');
+        compare.href = drift.comparePath+'?compare='+drift.compareLocale;
+        compare.hidden = false;
+      }
+    }
     const readLink = field('read');
     readLink.href = entry.url;
     readLink.setAttribute('aria-label', `${c.read} · ${entry.title}`);

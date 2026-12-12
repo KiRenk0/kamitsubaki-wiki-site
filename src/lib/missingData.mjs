@@ -2,6 +2,24 @@ import { foldCjkSearchText } from './cjkSearch.mjs';
 import { computeCompleteness } from './entryCompleteness.mjs';
 
 /** Hand-maintained locales only. zh-tw / zh-hk are generated and never checked. */
+const microCommon = [['summary','summary','text'],['youtube','officialLinks','url'],['bilibili','officialLinks','url']];
+const microByType = {
+  'work-track':[['releaseDate','releaseDate','date'],['bpm','bpm','number'],['duration','duration','text'],['composer','credits','text'],
+    ['spotify','officialLinks','url'],['apple-music','officialLinks','url']],
+  'work-release':[['releaseDate','releaseDate','date'],['primaryArtist','primaryArtist','text']],
+  'live-event':[['liveDate','dateRange','date'],['venue','venue','text']],
+  project:[['releaseDate','releaseDate','date']],
+  'editorial-article':[['publishDate','publishDate','date'],['author','author','text']],
+};
+
+/** Fields offered by the one-sentence contribution form. */
+export function microPatchFields(data) {
+  return [...(microByType[data.entityType] || []),...microCommon].filter(([,key])=>{
+    const value = data[key];
+    return value == null || value === '' || (Array.isArray(value) && !value.length);
+  }).map(([id,key,type])=>({id,key,type}));
+}
+
 export const MAINTAINED_LOCALES = Object.freeze(['zh', 'ja', 'en']);
 
 /** Stable issue kind enum consumed by Phase 5. Do not rename. */

@@ -91,5 +91,15 @@ const metadata = {title:copy.title,description:copy.intro,canonicalPath:'/'+loca
     <script is:inline type="application/json" data-guide-copy set:html={JSON.stringify(ui).replace(/</g,'\\u003c')} />
   </main>
   <SiteFooter footer={homeContent.footer} />
-  <script>import '../../../scripts/contributionGuide.js';</script>
+  <script>
+    import '../../../scripts/contributionGuide.js';
+    import {readMicroPatchDraft} from '../../../lib/editorDraftStorage.mjs';
+    const current = new URL(location.href);
+    const target = current.searchParams.get('target');
+    const id = current.searchParams.get('microPatch');
+    if (target && id && readMicroPatchDraft(sessionStorage,id,target)) {
+      current.pathname = current.pathname.replace(/\/edit\/?$/, '/editor/');
+      location.replace(current.href);
+    }
+  </script>
 </BaseLayout>

@@ -23,7 +23,7 @@ const copy=articleCopy(locale);
    <h1 data-article-title><LoadingStatus label={copy.loading}/></h1>
    <p data-article-summary></p>
    <p role="status" data-article-status></p>
-   <button class="article-reader-retry" type="button" data-article-retry hidden>{copy.retry}</button>
+   <button data-ui-custom class="article-reader-retry" type="button" data-article-retry hidden>{copy.retry}</button>
   </header>
   <aside class="article-reader-info">
    <div data-article-meta></div>

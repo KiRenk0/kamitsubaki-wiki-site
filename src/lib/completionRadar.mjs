@@ -7,7 +7,7 @@ export const radarTiers = ['complete', 'good', 'brief', 'stub'];
 export const radarSorts = ['recommended', 'score-asc', 'score-desc', 'title'];
 export const radarHeadlineIssues = [
   'stub', 'missing-translation', 'missing-summary', 'missing-sources',
-  'missing-credits', 'missing-lyrics-sources', 'missing-image',
+  'missing-credits', 'missing-lyrics-sources', 'missing-image', 'locale-drift',
 ];
 
 const issueByField = {
@@ -33,7 +33,7 @@ export function radarImpact(entityType, missingFields, { stub = false, translati
     + (priorityTypes.has(entityType) ? 2 : 0) + (stub ? 2 : 0) + (translation ? 2 : 0);
 }
 
-export function buildRadarIndex(resolvedEntries) {
+export function buildRadarIndex(resolvedEntries, { drift = new Map() } = {}) {
   const tiers = Object.fromEntries(radarTiers.map(tier => [tier, 0]));
   const issues = Object.fromEntries(radarIssues.map(issue => [issue, 0]));
   const entries = [];
@@ -45,6 +45,8 @@ export function buildRadarIndex(resolvedEntries) {
     const missing = missingFields.map(({ field }) => issueByField[field]).filter(Boolean);
     if (fallback) missing.unshift('missing-translation');
     if (stub) missing.unshift('stub');
+    const localeDrift = drift.get(data.id);
+    if (localeDrift) missing.unshift('locale-drift');
     if (!missing.length) continue;
 
     for (const issue of missing) issues[issue]++;
@@ -56,7 +58,8 @@ export function buildRadarIndex(resolvedEntries) {
     const search = foldCjkSearchText([...new Set([title, romanized, id, ...(data.aliases || [])])].join(' '));
     entries.push({
       id, title, romanized, entityType, url, editTarget, status: stub ? 'stub' : 'published',
-      score, tier, missing, impact: radarImpact(entityType, missingFields, { stub, translation: fallback }), search,
+      score, tier, missing, impact: radarImpact(entityType, missingFields, { stub, translation: fallback })+(localeDrift?.score || 0), search,
+      ...(localeDrift ? {localeDrift} : {}),
     });
   }
 

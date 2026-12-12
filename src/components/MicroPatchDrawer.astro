@@ -1,0 +1,42 @@
+---
+import WorkspaceButton from './WorkspaceButton.astro';
+import WorkspaceControl from './WorkspaceControl.astro';
+import { microPatchCopy } from '../lib/microPatchCopy.mjs';
+import { normalizeGuideTarget } from '../lib/contributionGuide.mjs';
+import { microSourceRequest } from '../lib/editorSource.mjs';
+import type { microPatchFields } from '../lib/missingData.mjs';
+const { target, locale, fields } = Astro.props as {target:string;locale:string;fields:ReturnType<typeof microPatchFields>};
+const c = microPatchCopy(locale);
+const guide = normalizeGuideTarget(target);
+const endpoint = microSourceRequest(target);
+---
+{guide && endpoint && fields.length > 0 && <details data-micro-patch data-target={target} data-endpoint={endpoint} data-locale={locale} data-copy={JSON.stringify(c)}>
+  <summary>{c.title}</summary>
+  <p role="status" data-micro-status></p>
+  <WorkspaceButton data-micro-retry hidden>{c.retry}</WorkspaceButton>
+  <form data-micro-fields hidden>
+    {fields.map(field => <label>{c[field.id as keyof typeof c]} <WorkspaceControl
+      name={field.id} type={field.type} max={field.type==='number'?400:undefined} min={field.type==='number'?0.01:undefined}
+      step={field.type==='number'?'0.01':undefined} maxlength={field.type==='url'?1000:300}
+    /></label>)}
+  </form>
+  <section data-micro-result hidden>
+    <h3>{c.diff}</h3><pre tabindex="0" data-micro-diff></pre>
+    <div class="micro-actions">
+      <WorkspaceButton data-micro-copy>{c.copy}</WorkspaceButton>
+      <WorkspaceButton href={guide.github} target="_blank" rel="noopener noreferrer">{c.github}</WorkspaceButton>
+      <WorkspaceButton data-micro-editor>{c.editor}</WorkspaceButton>
+    </div>
+    <WorkspaceControl as="textarea" rows="6" readonly hidden data-micro-text aria-label={c.copy}></WorkspaceControl>
+  </section>
+</details>}
+<script>
+  import '../scripts/microPatch.js';
+</script>
+<style>
+  details {padding:.65rem 0;border-top:1px solid var(--reader-line)}
+  summary {cursor:pointer}
+  form:not([hidden]),.micro-actions {display:grid;gap:.6rem}
+  form label {display:grid;gap:.2rem}
+  pre,textarea {max-width:100%;width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>

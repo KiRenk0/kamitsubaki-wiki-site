@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { JSDOM } from 'jsdom';
+import { microSourceRequest, sourceRequest } from '../src/lib/editorSource.mjs';
+import { microPatchSource } from '../src/lib/microPatch.mjs';
+import { stageMicroPatchDraft, readMicroPatchDraft, clearMicroPatchDraft } from '../src/lib/editorDraftStorage.mjs';
+import { auditLocaleBody, localeDriftMetrics } from '../src/lib/localeDrift.mjs';
+import { namespaceDocumentAnchors, parallelSectionPairs } from '../src/lib/documentAnchors.mjs';
+
+const source = '\uFEFF---\r\nschemaVersion: 2\r\nentityType: work-track\r\nlocale: zh\r\nid: original\r\ntitle: "歌" # keep\r\nromanizedTitle: Uta\r\nreleaseDate: # unset\r\nperformers: []\r\ncredits: []  # keep this too\r\n---\r\n## 正文\r\n\r\nKeep  trailing spaces  \r\n';
+test('Micro patch only changes requested YAML values and preserves BOM, line endings and body',()=>{
+  const patched = microPatchSource(source,{releaseDate:'2026-12-13',composer:'known-composer',duration:'3:45'});
+  const expected = source.replace('releaseDate: #','releaseDate: "2026-12-13" #')
+    .replace('credits: []','credits: [{"role":"composer","entity":"known-composer"}]')
+    .replace('\r\n---\r\n##','\r\nduration: "3:45"\r\n---\r\n##');
+  assert.equal(patched.source,expected);
+  assert.ok(patched.diff.every(line=>!line.text.includes('正文')));
+  assert.throws(()=>microPatchSource(source,{releaseDate:'2026-02-30'}));
+  assert.throws(()=>microPatchSource(source,{youtube:'https://youtube.com.fake.example/watch?v=x'}));
+  assert.throws(()=>microPatchSource(source,{composer:'../composer'}));
+  assert.throws(()=>microPatchSource(patched.source,{releaseDate:'2027-01-01'}));
+});
+
+test('Song quick patches use a smaller static source shard and preserve the editor route',()=>{
+  const path = 'src/content/songs/singer/track/en.md';
+  assert.match(sourceRequest(path),/^\/en\/editor-source\/songs\/[0-7]\.json$/);
+  assert.match(microSourceRequest(path),/^\/en\/editor-source\/songs\/slice-\d+\.json$/);
+  const live = 'src/content/lives/show/en.md';
+  assert.equal(microSourceRequest(live),sourceRequest(live));
+});
+
+test('Micro patch handoff is path-bound and leaves separate drafts intact',()=>{
+  const {window} = new JSDOM('',{url:'https://wiki.example'});
+  const storage = window.sessionStorage;
+  const path = 'src/content/songs/singer/original/zh.md';
+  const id = stageMicroPatchDraft(storage,{path,source,baseSource:source});
+  assert.equal(readMicroPatchDraft(storage,id,path).source,source);
+  assert.equal(readMicroPatchDraft(storage,id,path.replace('zh.md','ja.md')),null);
+  clearMicroPatchDraft(storage,id);
+  assert.equal(readMicroPatchDraft(storage,id,path),null);
+});
+
+test('Drift compares authored locales and normalizes heading, script and metadata evidence',()=>{
+  const variants = new Map([
+    ['zh',{data:{contentStatus:'published',officialLinks:[{url:'https://www.youtube.com/watch?v=id&utm_source=test'}]},body:'## 一\n'.concat('观察者'.repeat(90),'\n### 二\n### 三')}],
+    ['en',{data:{contentStatus:'stub',officialLinks:[{url:'https://youtube.com/watch?v=id'}],credits:[{role:'composer',entity:'artist'}]},body:'## One\nFour words here today'}],
+    ['zh-tw',{data:{},body:'More words'}],
+  ]);
+  const [pair] = localeDriftMetrics(variants);
+  assert.deepEqual(pair.locales,['zh','en']);
+  assert.equal(pair.statusMismatch,true);
+  assert.equal(pair.headingCountDelta,2);
+  assert.ok(pair.bodyLengthRatio<.25);
+  assert.equal(pair.metadataParityDelta,1);
+  assert.equal(pair.level,'high');
+  assert.equal(auditLocaleBody('~~~md\n## Code\n~~~\n## Heading','en').headings,1);
+});
+
+test('Parallel sections align at chapter boundaries and namespace internal references',()=>{
+  const row = (depth,text)=>({depth,nodes:[text]});
+  const matrix = parallelSectionPairs([row(2,'A'),row(3,'B'),row(2,'C')],[row(2,'a'),row(2,'c')]);
+  assert.deepEqual(matrix.map(pair=>pair.map(section=>section?.nodes[0])),[['A','a'],['B',undefined],['C','c']]);
+  const {window} = new JSDOM('<h2 id="章">章</h2><a href="#%E7%AB%A0" aria-labelledby="章">Go</a>');
+  const root = window.document.body;
+  namespaceDocumentAnchors(root,'parallel-ja-');
+  assert.equal(root.querySelector('h2').id,'parallel-ja-章');
+  assert.equal(decodeURIComponent(root.querySelector('a').getAttribute('href')),'#parallel-ja-章');
+  assert.equal(root.querySelector('a').getAttribute('aria-labelledby'),'parallel-ja-章');
+});

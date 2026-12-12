@@ -84,8 +84,8 @@ const footerKeys = locale === 'ja'
        </div>
        {['community','official'].map((source,i)=><section id={`dashboard-activities-${source}`} role="tabpanel" aria-labelledby={`dashboard-source-${source}`} data-dashboard-source-panel={source} hidden={i!==0} aria-busy="true"><div class="dashboard-activity-empty"><span class="dashboard-empty-badge" aria-hidden="true"><Icon name="radio"/></span><p data-dashboard-activity-status={source} role="status" hidden></p><WorkspaceButton data-dashboard-activity-retry={source} tone="quiet" class="dashboard-retry-btn" hidden><Icon name="refresh-cw" class="dashboard-retry-icon"/><span>{c.retry}</span></WorkspaceButton></div><ContentSkeleton kind={source==='community'?'cards':'lines'} class={source==='community'?'dashboard-activity-skeleton':'dashboard-official-skeleton'} data-dashboard-activity-skeleton={source}/><div data-dashboard-activities={source} class:list={['dashboard-activity-list',source==='community'&&'dashboard-project-list']}></div></section>)}
        <nav class="dashboard-quick-dock" aria-label={quickDockCopy.label}>
-        <button type="button" class="dashboard-quick-chip" data-dashboard-search-shortcut><Icon name="search"/><span>{c.search}</span></button>
-        <button type="button" class="dashboard-quick-chip" data-dashboard-open-observer><Icon name="panel-right"/><span>{quickDockCopy.ai}</span></button>
+        <button data-ui-custom type="button" class="dashboard-quick-chip" data-dashboard-search-shortcut><Icon name="search"/><span>{c.search}</span></button>
+        <button data-ui-custom type="button" class="dashboard-quick-chip" data-dashboard-open-observer><Icon name="panel-right"/><span>{quickDockCopy.ai}</span></button>
         <a class="dashboard-quick-chip" href={`/${locale}/gallery/`}><Icon name="images"/><span>{c.gallery}</span></a>
         <a class="dashboard-quick-chip" href={`/${locale}/contribute/`}><Icon name="square-pen"/><span>{c.contribute}</span></a>
        </nav>

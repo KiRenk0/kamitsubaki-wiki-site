@@ -13,6 +13,8 @@
 .completion-radar [data-tier='brief'] { --radar-tier-color: var(--radar-tier-brief); }
 .completion-radar [data-tier='stub'] { --radar-tier-color: var(--radar-tier-stub); }
 
+.radar-drift-badge[data-level="medium"],.radar-drift-badge[data-level="high"] {font-weight:700}
+.radar-drift-badge[data-level="high"] {border:1px solid currentColor}
 .radar-overview { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .radar-health, .radar-quick { min-width: 0; padding: clamp(16px, 2.5vw, 30px); border: 1px solid var(--radar-line); }
 .radar-health, .radar-quick, .radar-record, .radar-state { border-radius: var(--obs-radius-card); }

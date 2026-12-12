@@ -1,4 +1,6 @@
 ---
+import MicroPatchDrawer from './MicroPatchDrawer.astro';
+import type { microPatchFields } from '../lib/missingData.mjs';
 import ContextAction from './ContextAction.astro';
 interface MissingItem {
   field: string;
@@ -11,6 +13,7 @@ interface Props {
   tier: 'complete' | 'good' | 'brief' | 'stub';
   missing: MissingItem[];
   editHref?: string;
+  quickPatch?: {locale:string;target:string;fields:ReturnType<typeof microPatchFields>};
   editLabel?: string;
   labels: {
     kicker: string;
@@ -28,7 +31,7 @@ interface Props {
   };
 }
 
-const { score, tier, missing, labels, editHref, editLabel } = Astro.props;
+const { score, tier, missing, labels, editHref, editLabel, quickPatch } = Astro.props;
 
 const tierClass = `entry-completeness__badge entry-completeness__badge--${tier}`;
 const tierLabel = labels.tiers[tier] ?? labels.tiers.stub;
@@ -67,6 +70,7 @@ const tierLabel = labels.tiers[tier] ?? labels.tiers.stub;
   ) : (
     <div class="entry-completeness__empty">{labels.missingEmpty}</div>
   )}
+  {quickPatch && <MicroPatchDrawer {...quickPatch}/>}
   {missing.length > 0 && editHref && <ContextAction class="entry-completeness__action" layout="row" href={editHref}><strong>{editLabel}</strong><small>{labels.editHint}</small></ContextAction>}
 </section>
 

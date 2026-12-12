@@ -1,5 +1,41 @@
 // Sanitization prefixes authored IDs to prevent DOM clobbering. References
 // must follow the same IDs, including footnotes and their accessible labels.
+export function namespaceDocumentAnchors(root, prefix) {
+  const ids = new Map();
+  for (const node of root.querySelectorAll('[id]')) {
+    const old = node.id;
+    node.id = prefix + old;
+    ids.set(old,node.id);
+  }
+  for (const link of root.querySelectorAll('a[href^="#"]')) {
+    const fragment = link.getAttribute('href').slice(1);
+    let key = fragment;
+    try { if (!ids.has(key)) key = decodeURIComponent(key); } catch {}
+    if (ids.has(key)) link.setAttribute('href','#'+encodeURIComponent(ids.get(key)));
+  }
+  for (const node of root.querySelectorAll('[aria-labelledby],[aria-describedby]')) {
+    for (const attr of ['aria-labelledby','aria-describedby']) {
+      if (node.hasAttribute(attr)) node.setAttribute(attr,node.getAttribute(attr).split(/\s+/).map(id=>ids.get(id)||id).join(' '));
+    }
+  }
+}
+
+function indexSections(sections) {
+  let chapter = 0, section = 0;
+  return new Map(sections.map(item=>{
+    if (item.depth===2) { chapter++;section=0; }
+    else if (item.depth===3) section++;
+    return [chapter*10000+section,item];
+  }));
+}
+
+export function parallelSectionPairs(primary,alternate) {
+  const a = indexSections(primary), b = indexSections(alternate);
+  return [...new Set([...a.keys(),...b.keys()])].sort((x,y)=>x-y)
+    .map(key=>[a.get(key),b.get(key)])
+    .filter(pair=>pair.some(section=>section?.nodes.length));
+}
+
 export default function rehypeDocumentAnchors({ prefix } = {}) {
   return (tree) => {
     if (!prefix) return;

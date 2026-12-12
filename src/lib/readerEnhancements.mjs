@@ -5,6 +5,15 @@ const labels = {
   en: {copy:'Copy code', copied:'Copied', failed:'Select the code to copy it', table:'Table, scroll horizontally', spoiler:'Hover to preview; click to reveal, then click a link to open it'},
   ja: {copy:'コードをコピー', copied:'コピーしました', failed:'コードを選択してコピーしてください', table:'横にスクロールできる表', spoiler:'ホバーでプレビュー、クリックで表示。リンクはもう一度クリックすると開きます'},
 };
+export function splitReaderSections(nodes) {
+  const result = [{depth:0,nodes:[]}];
+  for (const node of nodes) {
+    if (node.nodeType===1 && node.matches('h2,h3')) result.push({depth:node.matches('h2')?2:3,nodes:[]});
+    result.at(-1).nodes.push(node);
+  }
+  return result;
+}
+
 /** Enhance already-sanitized reader DOM; never operates on editable document text. */
 export function enhanceReader(root, locale = document.documentElement.lang) {
   const tag = locale.toLowerCase();

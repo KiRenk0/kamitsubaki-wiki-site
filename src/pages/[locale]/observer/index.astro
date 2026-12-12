@@ -393,13 +393,13 @@ const serializedCopy = {
     {/* Left Column: Cloud History & Research Directory */}
     <aside class="obs-studio__sidebar" aria-label={copy.pageTitle}>
       <div class="obs-studio__sidebar-top">
-        <button type="button" class="obs-studio__new-btn" data-studio-new>
+        <button data-ui-custom type="button" class="obs-studio__new-btn" data-studio-new>
           <Icon name="plus" size={15} />
           <span>{copy.newChat}</span>
         </button>
         <div class="obs-studio__search-box">
           <Icon name="search" size={14} />
-          <input
+          <input data-ui-custom
             type="search"
             class="obs-studio__search-input"
             data-studio-filter
@@ -413,10 +413,10 @@ const serializedCopy = {
 
       <div class="obs-studio__sidebar-foot">
         <div class="obs-studio__foot-tools">
-          <button type="button" class="obs-studio__clear-btn" data-studio-clear hidden>
+          <button data-ui-custom type="button" class="obs-studio__clear-btn" data-studio-clear hidden>
             {copy.historyClearAll}
           </button>
-          <button
+          <button data-ui-custom
             type="button"
             class="obs-rail__dev-toggle"
             data-studio-dev-toggle
@@ -432,31 +432,31 @@ const serializedCopy = {
           <div class="obs-dev-panel__head">
             <strong>本地大模型 API 调试</strong>
             <div class="obs-dev-panel__presets">
-              <button type="button" data-studio-preset="deepseek">DeepSeek</button>
-              <button type="button" data-studio-preset="openrouter">OpenRouter</button>
-              <button type="button" data-studio-preset="gemini">Gemini</button>
-              <button type="button" data-studio-preset="ollama">Ollama</button>
+              <button data-ui-custom type="button" data-studio-preset="deepseek">DeepSeek</button>
+              <button data-ui-custom type="button" data-studio-preset="openrouter">OpenRouter</button>
+              <button data-ui-custom type="button" data-studio-preset="gemini">Gemini</button>
+              <button data-ui-custom type="button" data-studio-preset="ollama">Ollama</button>
             </div>
           </div>
           <label class="obs-dev-panel__field">
             <span>Base URL</span>
-            <input type="url" data-studio-dev-url placeholder="https://api.deepseek.com/v1" autocomplete="off" spellcheck="false" />
+            <input data-ui-custom type="url" data-studio-dev-url placeholder="https://api.deepseek.com/v1" autocomplete="off" spellcheck="false" />
           </label>
           <div class="obs-dev-panel__row">
             <label class="obs-dev-panel__field">
               <span>Model</span>
-              <input type="text" data-studio-dev-model placeholder="deepseek-chat" autocomplete="off" spellcheck="false" />
+              <input data-ui-custom type="text" data-studio-dev-model placeholder="deepseek-chat" autocomplete="off" spellcheck="false" />
             </label>
             <label class="obs-dev-panel__field">
               <span>API Key</span>
-              <input type="password" data-studio-dev-key placeholder="sk-..." autocomplete="off" spellcheck="false" />
+              <input data-ui-custom type="password" data-studio-dev-key placeholder="sk-..." autocomplete="off" spellcheck="false" />
             </label>
           </div>
           <div class="obs-dev-panel__actions">
             <span class="obs-dev-panel__note">与侧栏共用浏览器本地调试凭据</span>
             <div class="obs-dev-panel__btns">
-              <button type="button" class="obs-dev-panel__btn" data-studio-dev-clear>离线模式</button>
-              <button type="button" class="obs-dev-panel__btn obs-dev-panel__btn--primary" data-studio-dev-save>保存启用</button>
+              <button data-ui-custom type="button" class="obs-dev-panel__btn" data-studio-dev-clear>离线模式</button>
+              <button data-ui-custom type="button" class="obs-dev-panel__btn obs-dev-panel__btn--primary" data-studio-dev-save>保存启用</button>
             </div>
           </div>
         </div>
@@ -482,7 +482,7 @@ const serializedCopy = {
     <section class="obs-studio__main">
       <div class="obs-studio__topbar">
         <div class="obs-studio__topbar-left">
-          <button
+          <button data-ui-custom
             type="button"
             class="obs-studio__icon-btn"
             data-studio-left-toggle
@@ -496,7 +496,7 @@ const serializedCopy = {
         </div>
 
         <div class="obs-studio__topbar-right">
-          <button
+          <button data-ui-custom
             type="button"
             class="obs-studio__icon-btn obs-studio__dock-btn"
             data-studio-dock-sidebar
@@ -510,7 +510,7 @@ const serializedCopy = {
             <span class="obs-studio__btn-text obs-studio__btn-text--companion">{copy.companionLink}</span>
             <Icon name="arrow-up-right" size={13} />
           </a>
-          <button
+          <button data-ui-custom
             type="button"
             class="obs-studio__icon-btn"
             data-studio-evidence-toggle
@@ -571,7 +571,7 @@ const serializedCopy = {
 
               <div class="obs-studio__topics">
                 {copy.topics.map((topic: { num: string; format?: string; title: string; desc: string; prompt: string }) => (
-                  <button
+                  <button data-ui-custom
                     type="button"
                     class="obs-studio__topic-card"
                     data-studio-topic-prompt={topic.prompt}
@@ -592,7 +592,7 @@ const serializedCopy = {
           </div>
         </div>
 
-        <button
+        <button data-ui-custom
           type="button"
           class="obs-rail__scroll-latest"
           data-studio-scroll-latest
@@ -613,13 +613,13 @@ const serializedCopy = {
           <span class="obs-studio__context-chip">
             <Icon name="file-text" size={12} />
             <span class="obs-studio__context-chip-label" data-studio-context-label></span>
-            <button type="button" class="obs-studio__context-chip-clear" data-studio-context-clear aria-label="Clear">
+            <button data-ui-custom type="button" class="obs-studio__context-chip-clear" data-studio-context-clear aria-label="Clear">
               <Icon name="x" size={11} />
             </button>
           </span>
         </div>
         <form class="obs-studio__composer" data-studio-form>
-          <textarea
+          <textarea data-ui-custom
             class="obs-studio__input"
             data-studio-input
             rows="2"
@@ -631,14 +631,14 @@ const serializedCopy = {
             <div class="obs-studio__composer-left">
               <div class="obs-rail__mode-toggle" role="radiogroup" aria-label={copy.pageTitle} data-studio-mode data-value="site">
                 <span class="obs-rail__mode-thumb" aria-hidden="true"></span>
-                <button type="button" class="obs-rail__mode-btn" role="radio" data-studio-mode-opt="site" aria-checked="true">{copy.modeSite}</button>
-                <button type="button" class="obs-rail__mode-btn" role="radio" data-studio-mode-opt="forced" aria-checked="false">{copy.modeWeb}</button>
+                <button data-ui-custom type="button" class="obs-rail__mode-btn" role="radio" data-studio-mode-opt="site" aria-checked="true">{copy.modeSite}</button>
+                <button data-ui-custom type="button" class="obs-rail__mode-btn" role="radio" data-studio-mode-opt="forced" aria-checked="false">{copy.modeWeb}</button>
               </div>
             </div>
             <div class="obs-studio__composer-right">
               <span class="obs-rail__char-count" data-studio-char-count hidden></span>
               <div class="obs-rail__action-slot">
-                <button
+                <button data-ui-custom
                   type="submit"
                   class="obs-rail__send-btn"
                   data-studio-send
@@ -647,7 +647,7 @@ const serializedCopy = {
                 >
                   <Icon name="arrow-up" />
                 </button>
-                <button
+                <button data-ui-custom
                   type="button"
                   class="obs-rail__send-btn obs-rail__send-btn--stop"
                   data-studio-stop
@@ -672,7 +672,7 @@ const serializedCopy = {
       <div class="obs-studio__evidence-head">
         <div class="obs-studio__evidence-title-row">
           <h2 class="obs-studio__evidence-title">{copy.evidenceLabel}</h2>
-          <button
+          <button data-ui-custom
             type="button"
             class="obs-rail__close-btn"
             data-studio-evidence-close
@@ -683,7 +683,7 @@ const serializedCopy = {
         </div>
         <div class="obs-studio__evidence-tabs" role="tablist" data-studio-evidence-tabs data-value="sources">
           <span class="obs-studio__evidence-thumb" aria-hidden="true"></span>
-          <button
+          <button data-ui-custom
             type="button"
             role="tab"
             class="obs-studio__evidence-tab"
@@ -692,7 +692,7 @@ const serializedCopy = {
           >
             {copy.sourcesTab}
           </button>
-          <button
+          <button data-ui-custom
             type="button"
             role="tab"
             class="obs-studio__evidence-tab"
