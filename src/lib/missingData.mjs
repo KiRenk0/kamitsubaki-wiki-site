@@ -1,11 +1,10 @@
 import { foldCjkSearchText } from './cjkSearch.mjs';
 import { computeCompleteness } from './entryCompleteness.mjs';
+import { detectExternalPlatform } from './externalPlatforms.mjs';
 
-/** Hand-maintained locales only. zh-tw / zh-hk are generated and never checked. */
-const microCommon = [['summary','summary','text'],['youtube','officialLinks','url'],['bilibili','officialLinks','url']];
+const microPlatforms = ['youtube','bilibili','spotify','apple-music'];
 const microByType = {
-  'work-track':[['releaseDate','releaseDate','date'],['bpm','bpm','number'],['duration','duration','text'],['composer','credits','text'],
-    ['spotify','officialLinks','url'],['apple-music','officialLinks','url']],
+  'work-track':[['releaseDate','releaseDate','date'],['bpm','bpm','number'],['duration','duration','text'],['composer','credits','text']],
   'work-release':[['releaseDate','releaseDate','date'],['primaryArtist','primaryArtist','text']],
   'live-event':[['liveDate','dateRange','date'],['venue','venue','text']],
   project:[['releaseDate','releaseDate','date']],
@@ -14,12 +13,18 @@ const microByType = {
 
 /** Fields offered by the one-sentence contribution form. */
 export function microPatchFields(data) {
-  return [...(microByType[data.entityType] || []),...microCommon].filter(([,key])=>{
+  const track = data.entityType==='work-track';
+  const platformFields = (track ? microPlatforms : microPlatforms.slice(0,2)).map(id=>[id,track?'media':'officialLinks','url']);
+  const links = [...(data.media || []),...(data.officialLinks || [])];
+  return [...(microByType[data.entityType] || []),['summary','summary','text'],...platformFields].filter(([id,key,type])=>{
+    if (type==='url') return !links.some(item=>item.platform?.toLowerCase()===id || detectExternalPlatform({href:item.url || ''})?.id===id);
+    if (id==='composer') return !data.credits?.some(credit=>credit.role?.toLowerCase()==='composer');
     const value = data[key];
     return value == null || value === '' || (Array.isArray(value) && !value.length);
   }).map(([id,key,type])=>({id,key,type}));
 }
 
+/** Hand-maintained locales only. zh-tw / zh-hk are generated and never checked. */
 export const MAINTAINED_LOCALES = Object.freeze(['zh', 'ja', 'en']);
 
 /** Stable issue kind enum consumed by Phase 5. Do not rename. */

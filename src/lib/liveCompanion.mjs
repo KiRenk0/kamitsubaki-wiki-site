@@ -5,8 +5,14 @@ export const companionDatabaseName = 'kamitsubaki-live-companion';
 export const companionStore = 'liveCompanionPacks';
 export const companionCache = 'kamitsubaki-live-companion-v1';
 export const companionPackLimit = 2 * 1024 * 1024;
+export const companionBucketLimit = 4 * 1024 * 1024;
+export function companionBucket(id) {
+  let hash = 2166136261;
+  for (const char of id) hash = Math.imul(hash ^ char.charCodeAt(0),16777619);
+  return String((hash >>> 0) % 8);
+}
 export const companionPath = locale => '/live-companion/' + locale + '/';
-export const companionEndpoint = (locale,id) => '/' + locale + '/live-companion/' + id + '.json';
+export const companionEndpoint = (locale,id) => '/' + locale + '/live-companion/' + companionBucket(id) + '.json';
 
 export function createLiveCompanionDatabase(name = companionDatabaseName) {
   const db = new Dexie(name);
@@ -50,8 +56,10 @@ export async function cacheCompanionReader(locale) {
 export async function saveCompanionPack(source, locale, id) {
   const response = await fetch(source,{cache:'reload',signal:AbortSignal.timeout(15000)});
   if (!response.ok) throw Error('Companion data unavailable');
-  const pack = await readBoundedJson(response,companionPackLimit);
-  if (pack.locale !== locale || pack.id !== id) throw Error('Unexpected companion pack');
+  const payload = await readBoundedJson(response,companionBucketLimit);
+  const pack = payload.version===1 && payload.locale===locale && payload.packs && Object.hasOwn(payload.packs,id)
+    ? payload.packs[id] : null;
+  if (pack?.locale !== locale || pack.id !== id) throw Error('Unexpected companion pack');
   if (pack.venue?.city && pack.date) {
     const {cachedActivitiesForVenue} = await import('./activityClient.js');
     const cached = cachedActivitiesForVenue({city:pack.venue.city,date:pack.date,locale});

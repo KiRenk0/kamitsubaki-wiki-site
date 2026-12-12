@@ -1,5 +1,5 @@
 import DOMPurify from 'dompurify';
-import { readBoundedJson } from './boundedJson.mjs';
+import { readBoundedJson, readBoundedText } from './boundedJson.mjs';
 import { namespaceDocumentAnchors, parallelSectionPairs } from './documentAnchors.mjs';
 import { enhanceReader, splitReaderSections } from './readerEnhancements.mjs';
 
@@ -74,7 +74,9 @@ export function mountParallelReader(root, startChecked = false) {
         const payload = await readBoundedJson(response,1024*1024);
         const id = article.dataset.entityId;
         if (!Object.hasOwn(payload,id) || typeof payload[id]!=='string') throw Error('Invalid comparison');
-        cache.set(locale,payload[id]);
+        const compressed = Uint8Array.from(atob(payload[id]),character=>character.charCodeAt(0));
+        const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+        cache.set(locale,await readBoundedText(stream,1024*1024));
       }
       if (current!==serial) return;
       align(cache.get(locale),locale);

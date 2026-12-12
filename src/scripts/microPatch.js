@@ -21,7 +21,7 @@ for (const root of document.querySelectorAll('[data-micro-patch]')) {
         import('../lib/microPatch.mjs'),
       ]);
       if (!response.ok) throw Error('Source unavailable');
-      const {files} = await readBoundedJson(response,1024*1024);
+      const {files} = await readBoundedJson(response,4*1024*1024);
       if (!Object.hasOwn(files,root.dataset.target) || typeof files[root.dataset.target]!=='string') throw Error('Entry unavailable');
       source = files[root.dataset.target];
       apply = logic.microPatchSource;

@@ -1,10 +1,14 @@
 ---
 import { getLanguageTag, supportedLocales } from '../../../lib/i18n.mjs';
 import { liveCompanionCopy } from '../../../lib/liveCompanionCopy.mjs';
-import { companionDatabaseName, companionStore, companionPackLimit } from '../../../lib/liveCompanion.mjs';
+import { companionDatabaseName, companionStore, companionPackLimit, companionBucketLimit, companionEndpoint } from '../../../lib/liveCompanion.mjs';
+import { getEntityRegistry } from '../../../lib/entityRegistry.mjs';
 export function getStaticPaths() { return supportedLocales.map(locale => ({params:{locale}})); }
 const { locale = 'zh' } = Astro.params;
 const c = liveCompanionCopy(locale);
+const registry = await getEntityRegistry();
+const sources = Object.fromEntries(registry.list(locale).filter(entry=>entry.data.entityType==='live-event')
+  .map(({data:{id}})=>[id,companionEndpoint(locale,id)]));
 ---
 <!doctype html>
 <html lang={getLanguageTag(locale)}>
@@ -18,7 +22,7 @@ const c = liveCompanionCopy(locale);
     <script is:inline src="/live-companion/reader.js" defer></script>
   </head>
   <body>
-    <main data-reader data-locale={locale} data-db={companionDatabaseName} data-store={companionStore} data-limit={companionPackLimit} data-copy={JSON.stringify(c)}>
+    <main data-reader data-locale={locale} data-db={companionDatabaseName} data-store={companionStore} data-limit={companionPackLimit} data-bucket-limit={companionBucketLimit} data-sources={JSON.stringify(sources)} data-copy={JSON.stringify(c)}>
       <header><h1>{c.title}</h1><a href={`/${locale}/account/#library`}>{c.close}</a></header>
       <p role="status" data-reader-status></p>
       <ul data-packs></ul>

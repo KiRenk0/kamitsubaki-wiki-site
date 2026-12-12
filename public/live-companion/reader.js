@@ -1,6 +1,7 @@
 const root = document.querySelector('[data-reader]');
-const { locale, db:dbName, store, limit } = root.dataset;
+const { locale, db:dbName, store, limit, bucketLimit } = root.dataset;
 const copy = JSON.parse(root.dataset.copy);
+const sources = JSON.parse(root.dataset.sources);
 const $ = name => root.querySelector('[data-'+name+']');
 const status = $('reader-status');
 const dialog = $('pack');
@@ -165,7 +166,9 @@ $('pack-clear').addEventListener('click',()=>void edit(async record=>{
 
 $('pack-update').addEventListener('click',()=>void edit(async record=>{
   feedback.textContent = copy.updating;
-  const source = '/'+locale+'/live-companion/'+encodeURIComponent(record.pack.id)+'.json';
+  const id = record.pack.id;
+  const source = Object.hasOwn(sources,id) && sources[id];
+  if (!source) throw Error('Missing companion bucket');
   const response = await fetch(source,{cache:'reload',signal:AbortSignal.timeout(15000)});
   if (!response.ok || !/^application\/json/i.test(response.headers.get('content-type') || '')) throw Error('No pack');
   const reader = response.body.getReader();
@@ -175,16 +178,18 @@ $('pack-update').addEventListener('click',()=>void edit(async record=>{
     const {value,done} = await reader.read();
     if (done) break;
     size += value.byteLength;
-    if (size > Number(limit)) { await reader.cancel();throw Error('Pack too large'); }
+    if (size > Number(bucketLimit)) { await reader.cancel();throw Error('Pack too large'); }
     data += decoder.decode(value,{stream:true});
   }
-  const pack = JSON.parse(data+decoder.decode());
-  if (pack.locale!==locale || pack.version!==1 || pack.id!==record.pack.id || !Array.isArray(pack.lyrics)
+  const payload = JSON.parse(data+decoder.decode());
+  const pack = payload.version===1 && payload.locale===locale && payload.packs && Object.hasOwn(payload.packs,id)
+    ? payload.packs[id] : null;
+  if (pack?.locale!==locale || pack.version!==1 || pack.id!==record.pack.id || !Array.isArray(pack.lyrics)
       || !Array.isArray(pack.artists) || typeof pack.title!=='string') throw Error('Wrong pack');
   pack.activities = [...new Map([...(record.pack.activities || []),...(pack.activities || [])].map(item=>[item.url,item])).values()];
   size = new TextEncoder().encode(JSON.stringify(pack)).length;
   if (size > Number(limit)) throw Error('Pack too large');
-  const next = {...record,pack,size,cachedAt:Date.now()};
+  const next = {...record,source,pack,size,cachedAt:Date.now()};
   await transact('readwrite',table=>table.put(next));
   await load();
   if (selected?.key===record.key && dialog.open) { open(next);feedback.textContent = copy.saved; }

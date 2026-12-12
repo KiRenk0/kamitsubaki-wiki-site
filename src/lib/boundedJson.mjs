@@ -1,7 +1,11 @@
 /** Read decoded response bytes with a hard limit before JSON parsing. */
 export async function readBoundedJson(response, maxBytes = 262144) {
   if (!/^application\/json(?:;|$)/i.test(response.headers.get('Content-Type') || '')) throw new Error('Expected JSON');
-  const reader = response.body?.getReader();
+  return JSON.parse(await readBoundedText(response.body,maxBytes));
+}
+
+export async function readBoundedText(stream,maxBytes) {
+  const reader = stream?.getReader();
   if (!reader) throw new Error('Empty response');
   const decoder = new TextDecoder('utf-8', { fatal: true });
   let size = 0, raw = '';
@@ -13,6 +17,6 @@ export async function readBoundedJson(response, maxBytes = 262144) {
       if (size > maxBytes) { await reader.cancel(); throw new Error('Response too large'); }
       raw += decoder.decode(value, { stream: true });
     }
-    return JSON.parse(raw + decoder.decode());
+    return raw + decoder.decode();
   } finally { reader.releaseLock(); }
 }

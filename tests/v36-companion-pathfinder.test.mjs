@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import 'fake-indexeddb/auto';
 import { openBrowserDatabase } from '../src/lib/browserDatabase.mjs';
-import { createLiveCompanionDatabase, serializeCompanionPack, companionStore, companionEndpoint } from '../src/lib/liveCompanion.mjs';
+import { createLiveCompanionDatabase, serializeCompanionPack, companionStore, companionEndpoint, companionBucket, companionBucketLimit } from '../src/lib/liveCompanion.mjs';
 import { JSDOM } from 'jsdom';
 import { cachedActivitiesForVenue } from '../src/lib/activityClient.js';
 import { companionLyrics } from '../src/lib/liveCompanionData.mjs';
@@ -28,6 +28,13 @@ test('Companion persists full typed data and leaves the legacy Dexie-adopted sto
   const legacy = await openBrowserDatabase('v36-test-legacy','drafts');
   assert.deepEqual(await legacy.table('drafts').get('old'), {text:'saved draft'});
   await legacy.delete();
+});
+
+test('Companion assigns deterministic bounded bucket routes',()=>{
+  assert.match(companionBucket('show'),/^[0-7]$/);
+  assert.equal(companionEndpoint('en','show'),'/en/live-companion/'+companionBucket('show')+'.json');
+  assert.equal(companionBucketLimit,4*1024*1024);
+  assert.equal(new Set(Array.from({length:100},(_,i)=>companionBucket('show-'+i))).size,8);
 });
 
 test('Companion takes same-city community activities from a recent public cache',()=>{

@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
+import { parse } from 'yaml';
+import { microPatchFields } from '../src/lib/missingData.mjs';
 import { microSourceRequest, sourceRequest } from '../src/lib/editorSource.mjs';
 import { microPatchSource } from '../src/lib/microPatch.mjs';
 import { stageMicroPatchDraft, readMicroPatchDraft, clearMicroPatchDraft } from '../src/lib/editorDraftStorage.mjs';
@@ -19,6 +21,27 @@ test('Micro patch only changes requested YAML values and preserves BOM, line end
   assert.throws(()=>microPatchSource(source,{youtube:'https://youtube.com.fake.example/watch?v=x'}));
   assert.throws(()=>microPatchSource(source,{composer:'../composer'}));
   assert.throws(()=>microPatchSource(patched.source,{releaseDate:'2027-01-01'}));
+});
+
+test('Micro patch fills missing platforms and roles with lossless sequence appends',()=>{
+  const existing = source.replace('releaseDate: #','releaseDate:#')
+    .replace('credits: []  # keep this too','credits:\r\n  - role: Lyricist # existing credit\r\n    entity: artist')
+    .replace('\r\n---\r\n##','\r\nmedia: [{ platform: YouTube, type: mv, url: "https://youtu.be/test" }] # existing video\r\nofficialLinks: [{ url: "https://open.spotify.com/track/test" }]\r\n---\r\n##');
+  const raw = text=>parse(text.split(/\r\n---\r\n/)[0].replace(/^\uFEFF?---\r\n/,''));
+  const fields = microPatchFields(raw(existing.replace('releaseDate:#','releaseDate: #')));
+  assert.ok(fields.some(({id,key})=>id==='bilibili'&&key==='media'));
+  assert.ok(fields.some(({id})=>id==='composer'));
+  assert.ok(!fields.some(({id})=>id==='youtube'||id==='spotify'));
+  const next = microPatchSource(existing,{releaseDate:'2026-12-13',bilibili:'https://www.bilibili.com/video/BV123',composer:'artist'});
+  assert.match(next.source,/releaseDate: "2026-12-13" # unset/);
+  assert.match(next.source,/- role: Lyricist # existing credit/);
+  assert.match(next.source,/# existing video/);
+  assert.equal(next.source.split('\r\n---\r\n')[1],existing.split('\r\n---\r\n')[1]);
+  assert.deepEqual(raw(next.source).media,[
+    {platform:'YouTube',type:'mv',url:'https://youtu.be/test'},
+    {platform:'bilibili',type:'mv',url:'https://www.bilibili.com/video/BV123'},
+  ]);
+  assert.deepEqual(raw(next.source).credits,[{role:'Lyricist',entity:'artist'},{role:'composer',entity:'artist'}]);
 });
 
 test('Song quick patches use a smaller static source shard and preserve the editor route',()=>{

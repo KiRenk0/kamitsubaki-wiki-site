@@ -18,7 +18,7 @@ export function sourceBucket(path) {
 export function sourceSliceBucket(path) {
   let hash = 2166136261;
   for (const ch of path.normalize('NFC')) hash = Math.imul(hash ^ ch.codePointAt(0),16777619);
-  return 'slice-' + ((hash >>> 0) % 64);
+  return 'slice-' + ((hash >>> 0) % 16);
 }
 export function microSourceRequest(path) {
   const endpoint = sourceRequest(path);

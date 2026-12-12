@@ -1,4 +1,4 @@
-export const egoBucketBytes = 12288;
+export const egoBucketBytes = 49152;
 
 const collectionFor = {
   person:'people','virtual-avatar':'people',unit:'units','software-voice':'isotopes','work-track':'songs',
