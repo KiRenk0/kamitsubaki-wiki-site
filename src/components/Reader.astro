@@ -96,7 +96,11 @@ const parallelCopy = parallel && parallelReaderCopy(parallel.locale);
   }
 </script>
 <style>
-  .parallel-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-bottom:1rem}
+  .parallel-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin-bottom:1rem;padding:.55rem .85rem;border:1px solid var(--reader-line);border-radius:var(--obs-radius-control);background:var(--obs-surface-1)}
+  .parallel-toolbar label {display:inline-flex;align-items:center;gap:.5rem;font-size:13px;white-space:nowrap}
+  .parallel-toolbar :global([data-parallel-toggle]) {width:1rem;height:1rem;flex:none}
+  .parallel-toolbar :global([data-parallel-locale]) {width:auto;min-width:8.75rem;height:34px;min-height:34px}
+  [data-parallel-status]:empty {display:none}
   [data-parallel-active] :global(.parallel-row) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1rem;align-items:start;scroll-margin-top:96px}
   [data-parallel-active] :global(.parallel-cell) {min-width:0;overflow-wrap:anywhere}
   [data-parallel-active] :global(.parallel-translated) {border-inline-start:1px solid var(--reader-line);padding-inline-start:.85rem}

@@ -9,36 +9,49 @@ type Appearance = Row & Reference & {date?:string};
 const items = rows as Row[];
 const records = (history?.records || []) as Appearance[];
 ---
-{items.length > 0 && <section aria-labelledby="entry-setlist">
+{items.length > 0 && <section class="live-records" aria-labelledby="entry-setlist">
   <h3 id="entry-setlist">{copy.setlist}</h3>
   {setlistParts.map(part => {
     const group = items.filter(row => row.part === part);
-    return group.length > 0 && <section>
+    return group.length > 0 && <section class="setlist-part">
       <h4>{copy[part]}</h4>
-      <ol>{group.map(row => <li value={row.order}>
+      <ol role="list">{group.map(row => <li value={row.order} class="record-row">
+        <span class="record-gutter" aria-hidden="true">{String(row.order).padStart(2,'0')}</span>
+        <div><div class="record-heading">
         {row.song ? <a href={row.song.url}>{row.title}</a> : <span>{row.title}</span>}
         {row.isDebut && <small>{copy.debut}</small>}
-        {part === 'encore' && <small>{copy.encore}</small>}
+        {part === 'encore' && <small>{copy.encore}</small>}</div>
         {row.performers.length > 0 && <span class="performers">{row.performers.map((person, index) => <>{index > 0 && ' · '}{person.url ? <a href={person.url}>{person.title}</a> : person.title}</>)}</span>}
-        {row.note && <p>{row.note}</p>}
+        {row.note && <p class="record-note">{row.note}</p>}
+        </div>
       </li>)}</ol>
     </section>;
   })}
 </section>}
-{records.length > 0 && <section aria-labelledby="entry-live-lineage">
+{records.length > 0 && <section class="live-records" aria-labelledby="entry-live-lineage">
   <h3 id="entry-live-lineage">{copy.lineage} ({records.length})</h3>
-  <ol class="lineage">{records.map(record => <li>
-    {record.date && <time datetime={record.date}>{record.date}</time>}
+  <ol class="lineage" role="list">{records.map(record => <li class="record-row">
+    <span class="record-gutter">{record.date && <time datetime={record.date}>{record.date}</time>}</span>
+    <div><div class="record-heading">
     <a href={record.url}>{record.title}</a>
     {record.isDebut && <small>{copy.debut}</small>}
-    {record.part !== 'main' && <small>{copy[record.part]}</small>}
+    {record.part !== 'main' && <small>{copy[record.part]}</small>}</div>
     {record.performers.length > 0 && <span class="performers">{record.performers.map((person, index) => <>{index > 0 && ' · '}{person.url ? <a href={person.url}>{person.title}</a> : person.title}</>)}</span>}
-  </li>)}</ol>
+  </div></li>)}</ol>
 </section>}
 <style>
-  li { padding-block: .35rem }
-  .lineage { border-inline-start: 1px solid var(--reader-line); padding-inline-start: 1.4rem }
-  time, .performers, small { margin-inline-start: .45rem }
-  time { margin-inline-end: .4rem }
-  small { border: 1px solid currentColor; border-radius: .25rem; padding: .1rem .3rem }
+  .live-records {margin-block:1.5rem;padding-block-start:1rem;border-top:1px solid var(--reader-line)}
+  h3 {margin:0 0 .85rem;font:500 1.15rem/1.5 var(--font-serif)}
+  .setlist-part + .setlist-part {margin-top:.85rem}
+  h4 {margin:0 0 .35rem;color:var(--reader-muted);font:600 .7rem/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.07em}
+  ol {margin:0;padding:0;list-style:none}
+  .record-row {display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.65rem;padding:.45rem .55rem;border-bottom:1px solid var(--reader-line)}
+  .lineage {border-inline-start:1px solid var(--reader-line)}
+  .lineage .record-row {grid-template-columns:6.4rem minmax(0,1fr)}
+  .record-row:hover,.record-row:focus-within {background:var(--obs-surface-2)}
+  .record-gutter {font:500 .75rem/1.7 var(--font-mono);color:var(--reader-muted);font-variant-numeric:tabular-nums}
+  .record-heading {display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .45rem}
+  .performers,.record-note {color:var(--reader-muted);font-size:.8rem;line-height:1.55}
+  .record-note {margin:.25rem 0 0;padding-inline-start:.55rem;border-inline-start:1px solid var(--reader-line)}
+  small {color:var(--theme-fg);border:1px solid var(--obs-border-strong);background:var(--obs-surface-2);border-radius:999px;padding:.05rem .4rem;font-size:.68rem}
 </style>

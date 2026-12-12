@@ -17,6 +17,7 @@ const labels = Object.fromEntries(types.map(type => [type,entityLabel(type,local
   <p data-ego-status role="status" data-loading={c.loading} data-error={c.error}></p>
   <WorkspaceButton data-ego-retry hidden>{c.retry}</WorkspaceButton>
   <div data-ego-svg></div>
+  <p data-ego-focus role="status" hidden></p>
   <ul data-ego-list aria-label={c.list}></ul>
 </details>
 <script>
@@ -24,9 +25,12 @@ const labels = Object.fromEntries(types.map(type => [type,entityLabel(type,local
   for (const root of document.querySelectorAll('[data-ego-graph]')) mountEgoGraph(root);
 </script>
 <style>
-  details {padding:.85rem;border:1px solid var(--reader-line);border-radius:.55rem}
+  details {padding:.85rem;border:1px solid var(--reader-line);border-radius:var(--obs-radius-card)}
   summary {cursor:pointer;font-weight:600}
-  [data-ego-list] {padding-inline-start:1.2rem;font-size:.82rem}
+  [data-ego-list] {list-style:none;padding:0;margin:.65rem 0 0;display:grid;gap:.35rem;font-size:.82rem}
+  [data-ego-list] :global(li) {padding:.32rem .45rem;border-radius:var(--obs-radius-control);background:var(--obs-surface-1)}
+  [data-ego-list] :global(li:focus-within),[data-ego-list] :global(li:hover) {background:var(--obs-surface-2)}
+  [data-ego-focus] {margin:.35rem 0 0;padding:.35rem .5rem;border:1px solid var(--obs-border);border-radius:var(--obs-radius-control);background:var(--obs-surface-2);font-size:.75rem;overflow-wrap:anywhere}
   [data-ego-list] :global([data-active]) {font-weight:700;text-decoration:underline}
   [data-ego-svg] :global(svg) {display:block;width:100%;height:auto}
   [data-ego-svg] :global(.ego-edge) {stroke:currentColor;opacity:.32}

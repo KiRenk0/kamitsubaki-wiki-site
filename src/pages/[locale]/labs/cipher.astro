@@ -21,7 +21,7 @@ const local = (value: unknown) => String(featureText(value as Record<string,stri
 ---
 <WorkspaceLayout locale={locale} path={cipherVaultPath} title={c.title} intro={c.intro} backHref={`/${locale}/labs/`} backLabel={c.back}>
   <div data-cipher-vault data-incorrect={c.incorrect} data-invalid={c.invalid}>
-    <label><WorkspaceControl type="checkbox" data-cipher-all/> {c.all}</label>
+    <label class="cipher-toggle"><WorkspaceControl type="checkbox" data-cipher-all/> {c.all}</label>
     {archives.map(archive => <section class="archive" id={archive.id}>
       <h2>{local(archive.title)}</h2><p>{local(archive.era)} · {archive.status === 'resolved' ? c.resolved : c.observing}</p>
       {archive.relatedEntities.map((id: string) => {
@@ -44,13 +44,13 @@ const local = (value: unknown) => String(featureText(value as Record<string,stri
               <canvas width="320" height="240" aria-label={c.canvas} role="img">{c.canvas}</canvas>
               <output data-cipher-layer-status aria-live="polite" hidden></output>
               {stage.toolConfig.layers.map((_: unknown, layer: number) => <div class="layers">
-                <label><WorkspaceControl type="checkbox" name={`layer-${layer}`} checked/> {c.layer} {layer + 1}</label>
+                <label class="cipher-toggle"><WorkspaceControl type="checkbox" name={`layer-${layer}`} checked/> {c.layer} {layer + 1}</label>
                 <label>{c.opacity} {layer + 1}<WorkspaceControl type="range" name={`opacity-${layer}`} min="0" max="100" value="100"/></label>
               </div>)}
             </> : <label>{c.output}<output aria-live="polite"></output></label>}
           </div>
         </details>
-        <details><summary>{c.deduction}</summary><ol>{stage.deductionSteps.map((step: unknown) => <li>{local(step)}</li>)}</ol></details>
+        <details><summary>{c.deduction}</summary><ol class="deduction">{stage.deductionSteps.map((step: unknown) => <li>{local(step)}</li>)}</ol></details>
         <details><summary>{c.passphrase}</summary>
           <form><label>{c.passphrase} <WorkspaceControl name="phrase" type="text" required maxlength="128" autocomplete="off"/></label>
             <WorkspaceButton type="submit">{c.check}</WorkspaceButton><output aria-live="polite"/></form>
@@ -64,7 +64,12 @@ const local = (value: unknown) => String(featureText(value as Record<string,stri
   import '../../../scripts/cipherVault.js';
 </script>
 <style>
-  .archive,[data-cipher-stage] {margin-block:1rem;padding:1rem;border:1px solid var(--workspace-line);border-radius:.65rem}
+  .archive,[data-cipher-stage] {margin-block:1rem;padding:1rem;border:1px solid var(--workspace-line);border-radius:var(--obs-radius-card)}
+  .archive h2 {margin:0 0 .4rem;font:600 1.3rem/1.45 var(--font-serif)}
+  .deduction {list-style:decimal;padding-inline-start:1.4rem;display:grid;gap:.35rem}
+  .cipher-toggle,.tools .cipher-toggle {display:inline-flex;align-items:center;gap:.5rem}
+  .cipher-toggle :global(input) {width:1.05rem;height:1.05rem;flex:none}
+  .tools [data-cipher-layer-status][hidden] {display:none}
   summary {cursor:pointer;padding:.35rem 0}
   .tools {display:grid;gap:.6rem;max-width:32rem;padding:1rem;background:var(--workspace-surface)}
   .tools label,.tools output {display:block}

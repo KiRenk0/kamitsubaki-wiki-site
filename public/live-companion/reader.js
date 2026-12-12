@@ -1,7 +1,7 @@
 const root = document.querySelector('[data-reader]');
 const { locale, db:dbName, store, limit, bucketLimit } = root.dataset;
 const copy = JSON.parse(root.dataset.copy);
-const sources = JSON.parse(root.dataset.sources);
+const sources = JSON.parse(root.dataset.sources || '{}');
 const $ = name => root.querySelector('[data-'+name+']');
 const status = $('reader-status');
 const dialog = $('pack');
@@ -9,7 +9,7 @@ const feedback = $('pack-status');
 const list = $('packs');
 const reading = $('reading');
 const translations = $('translation');
-const back = $('reader-back');
+const back = $('reader-back') || root.querySelector('header a');
 const libraryHref = back.getAttribute('href');
 const requestedId = new URLSearchParams(location.search).get('live');
 let selected;
@@ -127,7 +127,7 @@ function applyReading() {
   for (const rt of dialog.querySelectorAll('rt')) rt.hidden = rt.dataset.mode !== reading.value;
 }
 function applyTranslations() {
-  for (const line of dialog.querySelectorAll('.lyric-trans')) line.hidden = !translations.checked;
+  for (const line of dialog.querySelectorAll('.lyric-trans')) line.hidden = translations?.checked===false;
 }
 
 function open(record) {
@@ -152,6 +152,7 @@ async function load(id) {
     const item = element('li');
     const button = element('button',record.pack.title);
     button.type = 'button';
+    button.dataset.uiCustom = '';
     button.addEventListener('click',()=>open(record));
     item.append(button);
     list.append(item);
@@ -162,7 +163,7 @@ async function load(id) {
   if (match) open(match);
 }
 reading.addEventListener('change',applyReading);
-translations.addEventListener('change',applyTranslations);
+translations?.addEventListener('change',applyTranslations);
 
 async function edit(action) {
   if (!selected || busy) return;

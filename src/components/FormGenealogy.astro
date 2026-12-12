@@ -63,11 +63,20 @@ const c = liveArchivesCopy(locale);
   }
 </script>
 <style>
-  .forms-rail,.form-images { display:flex; overflow:auto; gap:.8rem; padding:.5rem 0 }
-  .forms-rail a { flex:none; border:1px solid var(--reader-line); padding:.35rem .7rem; border-radius:.35rem }
-  .forms-rail a[aria-current] { border-color:currentColor }
-  .form-card { margin-block:1rem; padding:1rem; border:1px solid var(--reader-line); border-radius:.5rem }
-  .form-card[hidden] { display:none }
-  .form-images img { width:8rem; height:7rem; object-fit:contain }
-  dt { font-weight:600 }
+  [data-form-genealogy] {margin-block:1.5rem;padding-block-start:1rem;border-top:1px solid var(--reader-line)}
+  h3,h4 {margin:0 0 .6rem;font:500 1.15rem/1.45 var(--font-serif)}
+  .forms-rail,.form-images {display:flex;overflow:auto;gap:.65rem;padding:.5rem .15rem}
+  .forms-rail a {flex:none;border:1px solid var(--obs-border);color:var(--reader-muted);padding:.32rem .7rem;border-radius:999px;text-decoration:none}
+  .forms-rail a[aria-current="true"] {border-color:color-mix(in srgb,var(--theme-accent-color) 55%,var(--obs-border));color:var(--theme-accent-color);background:color-mix(in srgb,var(--theme-accent-color) 10%,var(--obs-surface-1))}
+  .form-card {margin-block:.65rem 1rem;padding:1rem;border:1px solid var(--reader-line);border-radius:var(--obs-radius-card);background:var(--obs-surface-1)}
+  .form-card[hidden] {display:none}
+  dl {display:grid;grid-template-columns:minmax(5.5rem,auto) minmax(0,1fr);gap:.45rem 1rem;margin-block:.65rem;font-size:.85rem}
+  dt {font-weight:600;color:var(--reader-muted)}
+  dd {margin:0;overflow-wrap:anywhere}
+  dd ul {display:flex;flex-wrap:wrap;gap:.3rem .45rem;list-style:none;margin:0;padding:0}
+  dd li a {display:block;padding:.13rem .55rem;border:1px solid var(--obs-border);border-radius:999px;background:var(--obs-surface-2)}
+  .form-images a {flex:none;overflow:hidden;border:1px solid var(--obs-border);border-radius:var(--obs-radius-control)}
+  .form-images img {width:8rem;height:7rem;object-fit:contain;transition:transform 160ms ease}
+  .form-images a:hover img {transform:scale(1.04)}
+  @media(prefers-reduced-motion:reduce) {.form-images img {transition:none}}
 </style>

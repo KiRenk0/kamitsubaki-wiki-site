@@ -35,8 +35,12 @@ const endpoint = microSourceRequest(target);
 </script>
 <style>
   details {padding:.65rem 0;border-top:1px solid var(--reader-line)}
-  summary {cursor:pointer}
-  form:not([hidden]),.micro-actions {display:grid;gap:.6rem}
-  form label {display:grid;gap:.2rem}
-  pre,textarea {max-width:100%;width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+  summary {cursor:pointer;min-height:44px;padding:.65rem 0;color:var(--reader-muted);font-size:12px}
+  summary:hover {color:var(--theme-fg)}
+  form:not([hidden]) {display:grid;gap:.6rem}
+  form label {display:grid;gap:.2rem;font-size:.82rem}
+  .micro-actions {display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin-block:.55rem}
+  pre {font:12px/1.6 var(--font-mono);padding:.65rem .8rem;border-radius:var(--obs-radius-item);background:var(--obs-surface-1);border:1px solid var(--obs-border)}
+  pre,:global([data-micro-text]) {max-width:100%;width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+  [data-micro-status]:empty {display:none}
 </style>
