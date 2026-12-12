@@ -1,5 +1,10 @@
 import { foldCjkSearchText } from './cjkSearch.mjs';
 
+import { cipherVaultPath } from './labsNavigation.mjs';
+import { cipherTitle, cipherSummary } from './cipherCopy.mjs';
+
+export const cipherLab = {id:'cipher',group:'labs',path:cipherVaultPath,title:cipherTitle,summary:cipherSummary};
+
 export function normalizeDate(value) {
   const date = String(value || '')
     .trim()

@@ -1,0 +1,35 @@
+---
+import WorkspaceButton from './WorkspaceButton.astro';
+import { egoGraphCopy } from '../lib/egoGraphCopy.mjs';
+import { entityLabel } from '../lib/entityLabels.mjs';
+const { endpoint, id, locale } = Astro.props;
+const c = egoGraphCopy(locale);
+const types = ['member-of','has-member','related-project','has-related-entity','related-release','related-to-event',
+  'based-on-voice','voice-source-of','persona-related','character-designed-by','designed-character','credited-to',
+  'performed-by','headlined-by','guest-performer','performed-track','includes-track','belongToUniverse','discusses',
+  'fictional-counterpart','soundtrack-for','has-soundtrack','theme-song-for','has-theme-song','affiliated-with',
+  'has-affiliated-entity','derived-from','derivative-work','label','organizer','primaryArtist','parentOrg',
+  'composer','lyricist','arranger','producer','mixer','illustrator'];
+const labels = Object.fromEntries(types.map(type => [type,entityLabel(type,locale)]));
+---
+<details data-ego-graph data-endpoint={endpoint} data-id={id} data-labels={JSON.stringify(labels)}>
+  <summary>{c.title}</summary>
+  <p data-ego-status role="status" data-loading={c.loading} data-error={c.error}></p>
+  <WorkspaceButton data-ego-retry hidden>{c.retry}</WorkspaceButton>
+  <div data-ego-svg></div>
+  <ul data-ego-list aria-label={c.list}></ul>
+</details>
+<script>
+  import { mountEgoGraph } from '../lib/egoGraphView.mjs';
+  for (const root of document.querySelectorAll('[data-ego-graph]')) mountEgoGraph(root);
+</script>
+<style>
+  details {padding:.85rem;border:1px solid var(--reader-line);border-radius:.55rem}
+  summary {cursor:pointer;font-weight:600}
+  [data-ego-list] {padding-inline-start:1.2rem;font-size:.82rem}
+  [data-ego-list] :global([data-active]) {font-weight:700;text-decoration:underline}
+  [data-ego-svg] :global(svg) {display:block;width:100%;height:auto}
+  [data-ego-svg] :global(.ego-edge) {stroke:currentColor;opacity:.32}
+  [data-ego-svg] :global(.ego-edge[data-active]) {opacity:1;stroke-width:2.5}
+  [data-ego-svg] :global(circle[data-active]) {stroke:currentColor;stroke-width:3}
+</style>

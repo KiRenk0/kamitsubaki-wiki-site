@@ -23,6 +23,8 @@ import MorphingSwitcher from './MorphingSwitcher.astro';
 import Reader from './Reader.astro';
 import SetlistMatrix from './SetlistMatrix.astro';
 import FormGenealogy from './FormGenealogy.astro';
+import EntityEgoGraph from './EntityEgoGraph.astro';
+import { getEgoGraphs } from '../lib/egoGraphRegistry.mjs';
 import {loadFormSources,resolveFormGenealogy} from '../lib/formGenealogy.mjs';
 import { getLiveSetlistIndex } from '../lib/musicCatalog.mjs';
 import GalleryEntityPreview from './GalleryEntityPreview.astro';
@@ -72,6 +74,7 @@ const forms=['person','virtual-avatar','software-voice'].includes(d.entityType)
  ? resolveFormGenealogy({entry,locale,registry,feature,...await loadFormSources()})
  : [];
 const liveIndex=['live-event','work-track'].includes(d.entityType)?getLiveSetlistIndex(registry,locale):null;
+const egoPath=(await getEgoGraphs(locale,registry)).paths.get(d.id);
 const atlasLinks=await musicAtlasEntryLinks(d,locale,registry);
 const atlasCopy=atlasLinks.length?musicAtlasCopy(locale):null;
 ---
@@ -94,6 +97,7 @@ const atlasCopy=atlasLinks.length?musicAtlasCopy(locale):null;
    {presentationKind&&d.entityType==='work-track'&&<LyricsPractice locale={locale} sourceLinks={d.lyricsSources||[]}/>}
    <Fragment slot="sidebar">
     <EntityInfoBox entry={entry} registry={registry} locale={locale}/>
+    {egoPath&&<EntityEgoGraph endpoint={`/${locale}/ego-graph/${egoPath}`} id={d.id} locale={locale}/>}
     <EntryCompleteness score={completeness.score} tier={completeness.tier as "complete"|"good"|"brief"|"stub"} missing={completeness.missing.map(m=>({...m,label:m.field.split('.').map(k=>metadataLabel(k,locale)).join(' / ')}))} labels={completenessLabels} editHref={entryEditHref} editLabel={locale==='en'?'Add missing details':locale==='ja'?'不足情報を追記':'补充缺失资料'}/>
     <ContributorRoster mode="entry" sourcePath={editorPath} locale={locale} collection={editorPath.split('/')[2]} entryId={d.id}/>
    </Fragment>

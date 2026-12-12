@@ -1,3 +1,5 @@
+export const cipherVaultPath = '/labs/cipher/';
+
 export function labsSectionFromURL(href, { origin, locale, sections }) {
   const url = new URL(href, origin);
   if (url.origin !== origin) return null;

@@ -1,3 +1,12 @@
+/** Require explicit activation of each native disclosure before exposing the next. */
+export function syncSpoilerDisclosures(disclosures, { revealAll, canRevealLast }) {
+  let exposed = true;
+  for (const [index, disclosure] of disclosures.entries()) {
+    disclosure.hidden = !revealAll && (!exposed || (index === disclosures.length - 1 && !canRevealLast));
+    exposed &&= disclosure.open && !disclosure.hidden;
+  }
+}
+
 // Hover is a preview, not consent to follow a concealed link.
 export function handleSpoilerActivation(event) {
   if(event.type==='keydown' && !['Enter',' '].includes(event.key))return;

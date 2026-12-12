@@ -1,9 +1,11 @@
+import {cipherLab} from './labsCatalog.mjs';
 import {resolveLocaleCopy} from './i18n.mjs';
 import {passportFeatureTitle,passportFeatureSummary} from './observerPassportCopy.mjs';
 import {dailyChallengeTitle,dailyChallengeSummary} from './dailyChallengeCopy.mjs';
 import {musicAtlasPath} from './musicAtlas.mjs';
 import {musicAtlasTitle,musicAtlasSummary} from './musicAtlasCopy.mjs';
 const text=(zh,en,ja)=>({zh,en,ja});
+/** @type {Array<{id:string,group:string,path:string,title:Record<string,string>,summary:Record<string,string>,section?:string,beta?:boolean}>} */
 export const siteFeatures=[
  {id:'database',group:'main',path:'/database/',title:text('百科','Encyclopedia','百科'),summary:text('人物、团体、项目与音乐作品','People, groups, projects and music','人物・グループ・企画・音楽')},
  {id:'articles',group:'main',path:'/articles/',title:text('文章专栏','Articles','記事'),summary:text('考据、观点与观测记录','Research, perspectives and observations','考察・視点・観測記録')},
@@ -22,6 +24,7 @@ export const siteFeatures=[
  {id:'chat',group:'labs',path:'https://chat.kamitsubaki.wiki/',beta:true,title:text('角色对话','Character chat','キャラクター対話'),summary:text('与角色展开 AI 对话','AI conversations with characters','キャラクターとの AI 対話')},
  {id:'nearby',group:'labs',path:'/nearby/',beta:true,title:text('观测地图','Observer map','観測マップ'),summary:text('查找地区同好群与线下活动，或在地图上看到附近的观测者','Find regional fan groups and offline events, or see nearby observers on a map','地域のファングループやオフラインイベントを探し、近くの観測者を地図で見つける')},
  {id:'passport',group:'labs',path:'/labs/passport/',beta:true,title:passportFeatureTitle,summary:passportFeatureSummary},
+ cipherLab,
  {id:'daily',group:'labs',path:'/labs/daily/',beta:true,title:dailyChallengeTitle,summary:dailyChallengeSummary},
 ];
 export function featuresFor(locale,group){const companionLocale=locale.startsWith('zh')?'zh':locale;return siteFeatures.filter(item=>!group||item.group===group).map(item=>({...item,title:resolveLocaleCopy(item.title,locale),summary:resolveLocaleCopy(item.summary,locale),href:item.id==='chat'?`${item.path.replace(/\/$/,'')}/${companionLocale}/`:item.path.startsWith('https:')?item.path:`/${locale}${item.path}`}));}

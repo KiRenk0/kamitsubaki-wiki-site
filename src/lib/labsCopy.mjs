@@ -1,3 +1,4 @@
+import { cipherCopy } from './cipherCopy.mjs';
 import {entityTypes} from './entityModel.mjs';
 import {entityLabel} from './entityLabels.mjs';
 import { personalToolsCopy } from './personalToolsCopy.mjs';
@@ -379,7 +380,7 @@ export function labsCopy(locale) {
   );
   Object.assign(copy.entryKinds,Object.fromEntries(entityTypes.map(type=>[type,entityLabel(type,locale)])),{database:entityLabel('person',locale),articles:entityLabel('editorial-article',locale)});
   Object.assign(copy.kinds,copy.entryKinds);
-  return { ...copy, ...personalToolsCopy(locale) };
+  return { ...copy, cipher:cipherCopy(locale), ...personalToolsCopy(locale) };
 }
 export const labsSections = [
   'explore',

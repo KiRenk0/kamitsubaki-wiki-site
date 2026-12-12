@@ -1,4 +1,6 @@
 import type { APIRoute } from 'astro';
+import { buildTypedEntityNeighbors } from '../../../lib/aiIndex.mjs';
+import { getEntityRegistry } from '../../../lib/entityRegistry.mjs';
 import { buildEntityIndex } from '../../../lib/entityIndex.mjs';
 import { supportedLocales } from '../../../lib/i18n.mjs';
 
@@ -16,6 +18,9 @@ export const GET: APIRoute = async ({ params, site }) => {
     'https://kamitsubaki.wiki'
   ).replace(/\/$/u, '');
   const entities = await buildEntityIndex(locale, origin);
+
+  const registry = await getEntityRegistry();
+  const adjacency = buildTypedEntityNeighbors(registry,registry.list(locale));
 
   const nodes = entities.map((entry) => ({
     id: entry.entityId,
@@ -36,6 +41,7 @@ export const GET: APIRoute = async ({ params, site }) => {
           excerpt: String(section.excerpt || '').slice(0, 140),
         }))
       : [],
+    relations: (adjacency.get(entry.entityId) || []).slice(0,32).map(({target,type}: {target:string;type:string}) => ({target,type})),
     related: Array.isArray(entry.relatedIds) ? entry.relatedIds.slice(0, 32) : [],
   }));
 

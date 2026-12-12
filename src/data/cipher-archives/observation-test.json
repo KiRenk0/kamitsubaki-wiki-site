@@ -1,0 +1,149 @@
+{
+  "id": "observation-test",
+  "title": {
+    "zh": "三重观测信号（虚构示范）",
+    "ja": "三重観測信号（架空の例）",
+    "en": "Three observation signals (fictional exercise)"
+  },
+  "era": {
+    "zh": "练习档案",
+    "ja": "練習記録",
+    "en": "Practice archive"
+  },
+  "status": "resolved",
+  "relatedEntities": [],
+  "stages": [
+    {
+      "clue": {
+        "zh": "接收到信号 NDIX。",
+        "ja": "信号 NDIX を受信した。",
+        "en": "The receiver logged NDIX."
+      },
+      "hint": {
+        "zh": "把每个字母往前移三位。",
+        "ja": "各文字を3つ前に戻す。",
+        "en": "Move each letter three places back."
+      },
+      "toolType": "caesar",
+      "toolConfig": {
+        "text": "NDIX"
+      },
+      "deductionSteps": [
+        {
+          "zh": "N 变为 K，按同样规则处理其余字母。",
+          "ja": "N は K になる。他の文字にも同じ規則を使う。",
+          "en": "N becomes K. Apply the same rule to the other letters."
+        }
+      ],
+      "passphrase": "KAFU",
+      "unlockedLore": {
+        "zh": "接收器确认这是第一道测试信号。",
+        "ja": "受信機が最初のテスト信号を確認した。",
+        "en": "The receiver confirms the first test signal."
+      }
+    },
+    {
+      "clue": {
+        "zh": "纸条上只有 53544152。",
+        "ja": "メモには 53544152 とだけ書かれていた。",
+        "en": "The note reads 53544152."
+      },
+      "hint": {
+        "zh": "每两位十六进制数字代表一个字节。",
+        "ja": "16進数の2桁が1バイトを表す。",
+        "en": "Each pair of hexadecimal digits is one byte."
+      },
+      "toolType": "encoding",
+      "toolConfig": {
+        "text": "53544152"
+      },
+      "deductionSteps": [
+        {
+          "zh": "0x53 对应 S，继续解码余下字节。",
+          "ja": "0x53 は S。残りのバイトも変換する。",
+          "en": "0x53 is S. Decode the remaining bytes."
+        }
+      ],
+      "passphrase": "STAR",
+      "unlockedLore": {
+        "zh": "星标指向练习观测站。",
+        "ja": "星印は練習用の観測所を指している。",
+        "en": "The star marks the training observatory."
+      }
+    },
+    {
+      "clue": {
+        "zh": "节拍计显示 120，调性主音为 C。",
+        "ja": "テンポは120で、主音はC。",
+        "en": "The tempo is 120 and the tonic is C."
+      },
+      "hint": {
+        "zh": "用 A=1，依此递增。",
+        "ja": "A=1 として順に数える。",
+        "en": "Count letters starting with A=1."
+      },
+      "toolType": "music",
+      "toolConfig": {
+        "bpm": 120,
+        "tonic": "C"
+      },
+      "deductionSteps": [
+        {
+          "zh": "120 + 3 = 123，循环数 26 个字母，得到第 19 个。",
+          "ja": "120 + 3 = 123。26文字で循環させると19番目になる。",
+          "en": "120 + 3 = 123. Wrap around the 26-letter alphabet to position 19."
+        }
+      ],
+      "passphrase": "S",
+      "unlockedLore": {
+        "zh": "观测站发送了最后两张图层。",
+        "ja": "観測所から最後の2枚の画像が送られた。",
+        "en": "The observatory sends the final two layers."
+      }
+    },
+    {
+      "clue": {
+        "zh": "最后收到两张黑白图。",
+        "ja": "最後に2枚のモノクロ画像を受信した。",
+        "en": "Two monochrome images arrive."
+      },
+      "hint": {
+        "zh": "试试差值，观察不同的像素。",
+        "ja": "差の絶対値で異なる画素を見る。",
+        "en": "Use Difference to reveal pixels that changed."
+      },
+      "toolType": "layers",
+      "toolConfig": {
+        "layers": [
+          [
+            "01010",
+            "01010",
+            "10101",
+            "01010",
+            "01010"
+          ],
+          [
+            "10101",
+            "01110",
+            "10001",
+            "01110",
+            "01110"
+          ]
+        ]
+      },
+      "deductionSteps": [
+        {
+          "zh": "相同像素变黑，变化的像素组成字母 T。",
+          "ja": "同じ画素は黒くなり、異なる画素で T が現れる。",
+          "en": "Identical pixels become black. The differing pixels spell T."
+        }
+      ],
+      "passphrase": "T",
+      "unlockedLore": {
+        "zh": "模拟观测完成。",
+        "ja": "観測演習が完了した。",
+        "en": "The observation exercise is complete."
+      }
+    }
+  ]
+}
