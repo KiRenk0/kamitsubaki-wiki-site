@@ -17,6 +17,9 @@ test('all five languages publish the same ordered chapters and local search reco
   reference??=identity;assert.deepEqual(identity,reference);
   assert.deepEqual(books.find(book=>book.id==='develop').chapters.map(chapter=>chapter.slug),['start','architecture','content','frontend','features','operations','troubleshooting']);
   const index=await getManualSearchIndex(locale);assert.equal(index.entries.length,identity.length);
+  const repowiki=books.find(book=>book.id==='repowiki');
+  assert.deepEqual(repowiki.chapters.map(chapter=>chapter.order),[1,2,3,4,5,6,7,8,9,10],locale);
+  assert.ok(searchDocs(index.entries,'entityRegistry').some(item=>item.href.startsWith(`/${locale}/docs/repowiki/`)),locale);
   for(const entry of index.entries){assert.ok(entry.href.startsWith(`/${locale}/docs/`));assert.ok(entry.title&&entry.summary&&entry.body);assert.ok(!entry.href.includes('legacy'));}
   const guide=await getManualChapter('contribute','syntax',locale,{render:false});assert.match(guide.body,/:::speech speaker_1/);
   assert.match(guide.body,/@\[youtube\]\(3Wtx6k2vInU/,'Migration must preserve media identifiers inside examples');
