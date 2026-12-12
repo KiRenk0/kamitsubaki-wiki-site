@@ -21,8 +21,12 @@ import MemoryCorridorEntryLink from './MemoryCorridorEntryLink.astro';
 import EntityInfoBox from './EntityInfoBox.astro';
 import MorphingSwitcher from './MorphingSwitcher.astro';
 import Reader from './Reader.astro';
+import SetlistMatrix from './SetlistMatrix.astro';
+import FormGenealogy from './FormGenealogy.astro';
+import {loadFormSources,resolveFormGenealogy} from '../lib/formGenealogy.mjs';
+import { getLiveSetlistIndex } from '../lib/musicCatalog.mjs';
 import GalleryEntityPreview from './GalleryEntityPreview.astro';
-import galleryEntities from '../data/gallery-entities.json';
+import galleryEntities from '../data/gallery-entities.json' with {type:'json'};
 import WikiArticleHeader from './WikiArticleHeader.astro';
 import EntitySectionNav from './EntitySectionNav.astro';
 import ObserverPageBriefCard from './ObserverPageBriefCard.astro';
@@ -64,6 +68,10 @@ const permanent=d.lifecycle?.archive?.mode==='permanent';
 const hasGallery=galleryEntities.some(entity=>entity.id===d.id);
 const readerHtml=presentationKind==='music'?prepareEntityReaderHtml(linked.html):linked.html;
 const sections=buildEntityReaderNavigation({kind:presentationKind,data:d,headings:rendered.headings,html:readerHtml,groups,locale,hasGallery,footprintCount:footprints.length});
+const forms=['person','virtual-avatar','software-voice'].includes(d.entityType)
+ ? resolveFormGenealogy({entry,locale,registry,feature,...await loadFormSources()})
+ : [];
+const liveIndex=['live-event','work-track'].includes(d.entityType)?getLiveSetlistIndex(registry,locale):null;
 const atlasLinks=await musicAtlasEntryLinks(d,locale,registry);
 const atlasCopy=atlasLinks.length?musicAtlasCopy(locale):null;
 ---
@@ -90,6 +98,8 @@ const atlasCopy=atlasLinks.length?musicAtlasCopy(locale):null;
     <ContributorRoster mode="entry" sourcePath={editorPath} locale={locale} collection={editorPath.split('/')[2]} entryId={d.id}/>
    </Fragment>
   <div class="entity-related">{isArticle&&<p class="article-review-note">{locale==='en'?'Anyone can suggest an edit. Changes are published after review by the site owner.':locale==='ja'?'誰でも修正を提案できます。管理者の審査後に公開されます。':'人人可参与编辑。提交的修改经站长审核后发布。'}</p>}<h2 class="entity-related-kicker">{locale==='en'?'ABOUT THIS ENTRY':locale==='ja'?'この記事について':'关于本条目'}</h2>
+  {forms.length>0&&<FormGenealogy forms={forms} locale={locale}/>}
+  {liveIndex&&<SetlistMatrix locale={locale} rows={liveIndex.byLive.get(d.id)} history={liveIndex.bySong.get(d.id)}/>}
   {hasGallery&&<GalleryEntityPreview entityId={d.id} locale={locale}/>}
   {atlasCopy&&<div class="entity-related__list-actions">{atlasLinks.map(({href,label})=><ContextAction href={href} tone="quiet">{atlasCopy[label]}</ContextAction>)}</div>}
   {presentationKind==='artist'&&groups.music.length>0&&<ReaderDisclosure id="entry-music" title={locale==='en'?'Music':locale==='ja'?'楽曲':'音乐作品'} count={groups.music.length}><ReaderRecordList locale={locale} id="reader-music-more" filterable records={groups.music.map(r=>({href:r.entry.url,title:r.entry.data.title||r.entry.data.name||r.entry.data.id,releaseDate:r.entry.data.releaseDate,searchTerms:[r.entry.data.romanizedTitle,r.entry.data.romanizedName,...(r.entry.data.aliases||[])].filter(Boolean),detail:[entityLabel(r.role||r.type,locale),r.entry.data.releaseDate].filter(Boolean).join(' · ')}))}/></ReaderDisclosure>}

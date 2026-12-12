@@ -84,6 +84,8 @@ export function toArtistAnchor(artist) {
   return `artist-${toArtistSlug(artist)}`;
 }
 
+export { buildLiveSetlistIndex, getLiveSetlistIndex } from './liveSetlists.mjs';
+
 export function getSongArtistIds(entry) {
   const primaryArtist = entry.data.artist.trim();
   const primarySlug = entry.data.artistId?.trim() || toArtistSlug(primaryArtist);

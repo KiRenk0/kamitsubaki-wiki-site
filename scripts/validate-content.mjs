@@ -6,6 +6,15 @@ const r=await getEntityRegistry(),schema=createEntitySchema(z),errors=[],warning
 const nodeIds=new Set(flattenClassification(buildClassificationTree(r)).map(n=>n.id));
 const dictionaries=Object.fromEntries(await Promise.all(['genres','roles','tracks','event-types','gallery-tags','forms'].map(async name=>[name,new Set((await loadTaxonomy(name)).values)])));
 for(const [id,group]of r.entities){check(group.has('zh'),`${id}: missing zh source`);for(const [locale,e]of group){check(JSON.stringify(e.data.classification||{})===JSON.stringify(group.get('zh')?.data.classification||{}),`${id}/${locale}: classification must match zh canonical metadata`);const parsed=schema.safeParse(e.data);if(!parsed.success)for(const issue of parsed.error.issues)errors.push(`${id}/${locale}: ${issue.path.join('.')} ${issue.message}`);for(const role of e.data.roles||[])check(dictionaries.roles.has(role),`${id}: unknown role ${role}`);for(const genre of e.data.genres||[])check(dictionaries.genres.has(genre),`${id}: unknown genre ${genre}`);for(const edge of entityEdges(e.data))check(!!r.resolveEntity(edge.target),`${id}: missing target ${edge.target}`);
+ for(const item of e.data.setlist||[]){const song=item.songSlug||item.songId;if(song)check(r.resolveEntity(song)?.data.entityType==='work-track',`${id}: invalid setlist song ${song}`);}
+ const formIds=new Set();
+ for(const form of e.data.forms||[]){
+  check(!formIds.has(form.formId),`${id}: duplicate form ${form.formId}`);formIds.add(form.formId);
+  if(form.debutDate)check(validDate(form.debutDate),`${id}: invalid form debut date`);
+  if(form.debutLiveSlug)check(r.resolveEntity(form.debutLiveSlug)?.data.entityType==='live-event',`${id}: invalid form debut live`);
+  if(form.illustratorSlug)check(['person','virtual-avatar'].includes(r.resolveEntity(form.illustratorSlug)?.data.entityType),`${id}: invalid form illustrator`);
+  for(const song of form.representativeSongs||[])check(r.resolveEntity(song)?.data.entityType==='work-track',`${id}: invalid form song ${song}`);
+ }
  for(const category of e.data.classification?.additional||[])check(nodeIds.has(category),`${id}: missing classification node ${category}`);
  if(e.data.classification?.group)check(r.resolveEntity(e.data.classification.group)?.data.entityType==='unit',`${id}: primary group must resolve to a unit`);
  for(const match of e.body.matchAll(/\[\[([a-z0-9-]+)(?:\|[^\]]+)?\]\]/g))check(!!r.resolveEntity(match[1]),`${id}: broken WikiLink ${match[1]}`);

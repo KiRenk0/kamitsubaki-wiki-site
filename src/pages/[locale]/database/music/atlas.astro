@@ -5,6 +5,8 @@ import WorkspaceControl from '../../../../components/WorkspaceControl.astro';
 import WorkspaceButton from '../../../../components/WorkspaceButton.astro';
 import LoadingStatus from '../../../../components/LoadingStatus.astro';
 import Icon from '../../../../components/Icon.astro';
+import { liveFilters } from '../../../../lib/liveSetlists.mjs';
+import { liveDimensionCopy } from '../../../../lib/musicAtlasCopy.mjs';
 import { atlasQueryLimit, atlasSorts, musicAtlasPath } from '../../../../lib/musicAtlas.mjs';
 import { musicAtlasCopy, musicAtlasSummary, musicAtlasTitle } from '../../../../lib/musicAtlasCopy.mjs';
 import { getMusicAtlas } from '../../../../lib/musicAtlasRegistry.mjs';
@@ -18,6 +20,7 @@ export function getStaticPaths() {
 
 const { locale = 'zh' } = Astro.params;
 const c = musicAtlasCopy(locale);
+const liveCopy = resolveLocaleCopy(liveDimensionCopy, locale);
 const atlas = await getMusicAtlas(locale);
 const roles = Object.fromEntries([...atlas.creditRoles, ...atlas.performerRoles].map(role => [role, entityLabel(role, locale)]));
 const directory = `/${locale}/database/music/`;
@@ -54,6 +57,10 @@ const directory = `/${locale}/database/music/`;
             <label><span>{c.from}</span><WorkspaceControl as="select" name="from" /></label>
             <label><span>{c.to}</span><WorkspaceControl as="select" name="to" /></label>
             <label><span>{c.release}</span><WorkspaceControl as="select" name="release" /></label>
+            <label><span>{liveCopy.title}</span><WorkspaceControl as="select" name="liveFilter">
+              <option value="">{liveCopy.all}</option>
+              {liveFilters.map(filter => <option value={filter}>{liveCopy.options[filter]}</option>)}
+            </WorkspaceControl></label>
             <label data-atlas-event-label hidden><span>{c.event}</span><WorkspaceControl as="select" name="event" /></label>
           </WorkspaceToolbar>
           <ul class="atlas-chips" data-atlas-artists aria-label={c.artists}></ul>

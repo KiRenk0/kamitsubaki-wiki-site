@@ -1,4 +1,5 @@
 ---
+import SongCatalogFilter from '../../../../components/SongCatalogFilter.astro';
 import WorkspaceLayout from '../../../../layouts/WorkspaceLayout.astro';
 import WorkspaceLinkCard from '../../../../components/WorkspaceLinkCard.astro';
 import {supportedLocales,resolveLocaleCopy} from '../../../../lib/i18n.mjs';
@@ -12,4 +13,5 @@ const copy=resolveLocaleCopy({zh:{title:'音乐作品',intro:'歌曲与专辑，
  <WorkspaceLinkCard href={`/${locale}/database/music/songs/`} title={copy.songs} index="01"/>
  <WorkspaceLinkCard href={`/${locale}/database/music/albums/`} title={copy.albums} index="02"/>
  <WorkspaceLinkCard href={atlas.href} title={atlas.title} description={atlas.summary} index="03"/>
+ <SongCatalogFilter locale={locale} atlasHref={atlas.href}/>
 </WorkspaceLayout>

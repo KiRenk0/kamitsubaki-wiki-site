@@ -260,6 +260,7 @@ const site = defineCollection({
   }),
 });
 
+// Live setlists and character forms share the authored entity and editor contract.
 const entitySchema = createEntitySchema(z);
 const projects = defineCollection({loader:metadataOnlyGlob({pattern:'**/{zh,zh-tw,zh-hk,ja,en}.md',base:'./src/content/projects'}),schema:entitySchema});
 const songs = defineCollection({loader:metadataOnlyGlob({pattern:'**/{zh,zh-tw,zh-hk,ja,en}.md',base:'./src/content/songs'}),schema:entitySchema});

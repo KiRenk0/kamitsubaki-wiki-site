@@ -1,0 +1,68 @@
+---
+import { liveArchivesCopy } from '../lib/liveArchivesCopy.mjs';
+import { thumbnailUrl } from '../lib/imageAssets.mjs';
+import type { resolveFormGenealogy } from '../lib/formGenealogy.mjs';
+const { forms, locale } = Astro.props as {forms: ReturnType<typeof resolveFormGenealogy>; locale:string};
+const c = liveArchivesCopy(locale);
+---
+<section data-form-genealogy aria-labelledby="entry-form-genealogy">
+  <h3 id="entry-form-genealogy">{c.forms}</h3>
+  <nav class="forms-rail" aria-label={c.forms}>
+    {forms.map(form => <a href={`#form-${form.id}`}>{form.label}</a>)}
+  </nav>
+  {forms.map(form => <section id={`form-${form.id}`} data-form-card class="form-card">
+    <h4>{form.label}</h4>
+    {form.summary && <p>{form.summary}</p>}
+    <dl>
+      {(form.illustrator || form.illustratorName) && <><dt>{c.illustrator}</dt><dd>{form.illustrator ? <a href={form.illustrator.url}>{form.illustrator.name}</a> : form.illustratorName}</dd></>}
+      {(form.live || form.date) && <><dt>{c.appearance}</dt><dd>{form.live && <a href={form.live.url}>{form.live.name}</a>} {form.date && <time datetime={form.date}>{form.date}</time>}</dd></>}
+      {form.era && <><dt>{c.era}</dt><dd>{c.eras[form.era as keyof typeof c.eras] || form.era}</dd></>}
+      {form.songs.length > 0 && <><dt>{c.songs}</dt><dd><ul>{form.songs.map((song: {url:string; name:string}) => <li><a href={song.url}>{song.name}</a></li>)}</ul></dd></>}
+    </dl>
+    {form.pictures.length > 0 && <div class="form-images">{form.pictures.map(picture => <a href={picture.src} data-form-image>
+      <img src={thumbnailUrl(picture.thumbnail, 384)} alt={picture.title} loading="lazy" decoding="async"/>
+    </a>)}</div>}
+    {form.gallery && <a href={form.gallery}>{c.gallery}</a>}
+  </section>)}
+</section>
+<script>
+  for (const root of document.querySelectorAll('[data-form-genealogy]')) {
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('nav a')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-form-card]')];
+    function show(hash: string) {
+      const active = Math.max(0, cards.findIndex(card => '#' + card.id === hash));
+      cards.forEach((card, index) => { card.hidden = index !== active; });
+      links.forEach((link, index) => {
+        if (index === active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    show(location.hash);
+    for (const link of links) link.addEventListener('click', () => show(link.hash));
+    window.addEventListener('hashchange', () => show(location.hash));
+    root.addEventListener('click', async event => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('[data-form-image]');
+      if (!link || !(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const links = [...(link.closest('[data-form-card]')?.querySelectorAll<HTMLAnchorElement>('[data-form-image]') || [])];
+      try {
+        const { imageViewer } = await import('../lib/imageViewer.mjs');
+        imageViewer().open(links.map(anchor => {
+          const img = anchor.querySelector('img')!;
+          return {src:anchor.href, msrc:img.src, title:img.alt, width:img.naturalWidth, height:img.naturalHeight};
+        }), links.indexOf(link), link, {photoFirst:true});
+      } catch {
+        location.assign(link.href);
+      }
+    });
+  }
+</script>
+<style>
+  .forms-rail,.form-images { display:flex; overflow:auto; gap:.8rem; padding:.5rem 0 }
+  .forms-rail a { flex:none; border:1px solid var(--reader-line); padding:.35rem .7rem; border-radius:.35rem }
+  .forms-rail a[aria-current] { border-color:currentColor }
+  .form-card { margin-block:1rem; padding:1rem; border:1px solid var(--reader-line); border-radius:.5rem }
+  .form-card[hidden] { display:none }
+  .form-images img { width:8rem; height:7rem; object-fit:contain }
+  dt { font-weight:600 }
+</style>

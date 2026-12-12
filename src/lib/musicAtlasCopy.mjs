@@ -72,4 +72,10 @@ const copy = {
   },
 };
 
+export const liveDimensionCopy = {
+  zh: { title: '现场演出', all: '所有歌曲', submit: '查看歌曲', options: { 'live-performed': '已录入现场演唱', 'live-unperformed': '暂无现场演唱记录', 'frequent-encore': '高频安可曲', 'cross-member-live': '跨成员现场合唱／翻唱' } },
+  ja: { title: 'ライブ披露', all: 'すべての楽曲', submit: '楽曲を見る', options: { 'live-performed': 'ライブ披露の記録あり', 'live-unperformed': 'ライブ披露の記録なし', 'frequent-encore': '定番アンコール曲', 'cross-member-live': 'メンバーをまたぐ共演・カバー' } },
+  en: { title: 'Live performances', all: 'All songs', submit: 'View songs', options: { 'live-performed': 'Recorded live performance', 'live-unperformed': 'No live performance on record', 'frequent-encore': 'Frequent encore tracks', 'cross-member-live': 'Cross-member live collaborations or covers' } },
+};
+
 export const musicAtlasCopy = locale => resolveLocaleCopy(copy, locale);
