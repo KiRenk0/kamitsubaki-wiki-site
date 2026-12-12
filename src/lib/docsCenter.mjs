@@ -11,7 +11,7 @@ import {renderMarkdownDocument} from './markdown.mjs';
 /** @typedef {{title:string,summary:string,order:number,locale:string,book:string,chapter:string,href:string,slug:string,body?:string}} ManualChapterSummary */
 /** @typedef {{id:string,title:string,description:string,href:string,chapters:ManualChapterSummary[]}} ManualBook */
 
-export const manualBooks=['site','contribute','develop'];
+export const manualBooks=['site','contribute','develop','repowiki'];
 // Astro bundles this module into dist during prerendering, so resolve the
 // document source from the project root rather than the bundle directory.
 const manualRoot=resolve(process.cwd(),'docs/manuals');
@@ -37,9 +37,9 @@ export const docsCenterCopy=locale=>resolveLocaleCopy({
 },locale);
 
 export const bookCopy=(book,locale)=>resolveLocaleCopy({
- zh:{site:{title:'网站说明书',description:'浏览百科、阅读文章与使用探索功能。'},contribute:{title:'贡献说明书',description:'站内编辑和 GitHub 两条路线，涵盖词条、文章、图库与时间轴。'},develop:{title:'开发说明书',description:'前台内容模型、共享组件与公开集成边界。'}},
- en:{site:{title:'Site manual',description:'Browse the encyclopedia, read articles, and explore the archive.'},contribute:{title:'Contribution manual',description:'Site and GitHub routes for entries, articles, gallery sets, and events.'},develop:{title:'Development manual',description:'Frontend content models, shared components, and public integration boundaries.'}},
- ja:{site:{title:'サイト説明書',description:'百科、記事、探索機能の利用方法。'},contribute:{title:'投稿説明書',description:'サイトと GitHub の二経路で、項目・記事・設定資料・年表を投稿。'},develop:{title:'開発説明書',description:'フロントのコンテンツモデル、共通部品、公開連携の範囲。'}},
+ zh:{site:{title:'网站说明书',description:'浏览百科、阅读文章与使用探索功能。'},contribute:{title:'贡献说明书',description:'站内编辑和 GitHub 两条路线，涵盖词条、文章、图库与时间轴。'},develop:{title:'开发说明书',description:'前台内容模型、共享组件与公开集成边界。'},repowiki:{title:'代码库架构百科',description:'深入解析站点整体架构、核心模块职责、数据管线与工程实现细节。'}},
+ en:{site:{title:'Site manual',description:'Browse the encyclopedia, read articles, and explore the archive.'},contribute:{title:'Contribution manual',description:'Site and GitHub routes for entries, articles, gallery sets, and events.'},develop:{title:'Development manual',description:'Frontend content models, shared components, and public integration boundaries.'},repowiki:{title:'Codebase Architecture Wiki',description:'In-depth architecture reference covering system design, core modules, data pipelines, and implementation details.'}},
+ ja:{site:{title:'サイト説明書',description:'百科、記事、探索機能の利用方法。'},contribute:{title:'投稿説明書',description:'サイトと GitHub の二経路で、項目・記事・設定資料・年表を投稿。'},develop:{title:'開発説明書',description:'フロントのコンテンツモデル、共通部品、公開連携の範囲。'},repowiki:{title:'コードベース設計百科',description:'システム全体の設計、主要モジュールの責務、データパイプラインと実装詳細の解説。'}},
 },locale)?.[book];
 
 function assertPart(part,allowed){if(!allowed.includes(part))throw new Error(`Unknown manual path: ${part}`);}
