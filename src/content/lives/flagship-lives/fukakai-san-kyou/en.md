@@ -93,7 +93,7 @@ setlist:
       - "kaf"
       - "kafu"
     part: "main"
-    note: "Cover of sasakure.UK."
+    note: "Duet with KAFU on the song written for KAFU by sasakure.UK."
   - order: 11
     songSlug: "kaf-suites-track-1689187750"
     performers:

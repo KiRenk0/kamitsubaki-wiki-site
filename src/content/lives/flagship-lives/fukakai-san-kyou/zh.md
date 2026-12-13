@@ -94,7 +94,7 @@ setlist:
       - "kaf"
       - "kafu"
     part: "main"
-    note: "翻唱sasakure.UK的作品。"
+    note: "与可不合唱 sasakure.UK 为可不创作的作品。"
   - order: 11
     songSlug: "kaf-suites-track-1689187750"
     performers:

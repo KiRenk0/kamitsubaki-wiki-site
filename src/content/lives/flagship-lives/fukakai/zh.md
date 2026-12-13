@@ -127,7 +127,7 @@ setlist:
     performers:
       - "kaf"
     part: "encore"
-    note: "翻唱东京 Gegegay的作品。"
+    note: "翻唱东京 Gegegay 的作品。"
   - order: 18
     title: "命に嫌われている (Prayer Ver.)"
     performers:

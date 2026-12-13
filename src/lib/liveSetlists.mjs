@@ -89,7 +89,7 @@ export function matchesLiveFilter(stats, filter) {
   switch (filter) {
     case 'live-performed': return Boolean(stats?.count);
     case 'live-unperformed': return !stats?.count;
-    case 'frequent-encore': return (stats?.encoreCount || 0) >= 2;
+    case 'frequent-encore': return (stats?.encoreCount || 0) >= 1;
     case 'cross-member-live': return Boolean(stats?.crossMember);
     default: return true;
   }

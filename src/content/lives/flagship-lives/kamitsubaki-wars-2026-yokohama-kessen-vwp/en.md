@@ -94,7 +94,7 @@ setlist:
   - order: 11
     songSlug: "vwp-song-track-1700379461"
     title: "電脳 (multilingual ver.)"
-    performers: &a1
+    performers:
       - "vwp"
       - "kafu"
       - "rime"
@@ -106,12 +106,24 @@ setlist:
   - order: 12
     songSlug: "vwp-song-track-1700379464"
     title: "言霊 (multilingual ver.)"
-    performers: *a1
+    performers:
+      - "vwp"
+      - "kafu"
+      - "rime"
+      - "haru"
+      - "sekai"
+      - "coko"
     part: "main"
     note: "Multilingual version with the Musical Isotopes V.I.P."
   - order: 13
     songSlug: "vwp-song-track-1817298396"
-    performers: *a1
+    performers:
+      - "vwp"
+      - "kafu"
+      - "rime"
+      - "haru"
+      - "sekai"
+      - "coko"
     part: "main"
     note: "With the Musical Isotopes V.I.P."
   - order: 14

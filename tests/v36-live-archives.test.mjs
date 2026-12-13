@@ -32,6 +32,9 @@ test('Live setlists preserve cover titles and aggregate localized and legacy app
   assert.equal(song.records[0].performers[0].id, 'guest');
   assert.deepEqual([song.count, song.debut, song.encoreCount, song.crossMember], [2,'live-a',2,true]);
   assert.equal(matchesLiveFilter(song, 'frequent-encore'), true);
+  assert.equal(matchesLiveFilter({ encoreCount:1 }, 'frequent-encore'), true);
+  assert.equal(matchesLiveFilter({ encoreCount:0 }, 'frequent-encore'), false);
+  assert.equal(matchesLiveFilter(undefined, 'frequent-encore'), false);
   assert.equal(matchesLiveFilter(undefined, 'live-unperformed'), true);
 });
 
@@ -105,8 +108,9 @@ test('Flagship setlists populate the catalog filters and offline packs from real
     }
   }
   assert.ok(encores.get('kaf-majo') >= 1);
-  const frequent = [...encores].filter(([, count]) => count >= 2).map(([id]) => id).sort();
-  assert.deepEqual(matching('frequent-encore').sort(), frequent);
+  const encoreMatches = matching('frequent-encore');
+  assert.ok(encoreMatches.length >= 12);
+  assert.deepEqual(encoreMatches.sort(), [...encores.keys()].sort());
 });
 
 test('Form cards unite taxonomy, authored refs, chronicle date and published images', () => {

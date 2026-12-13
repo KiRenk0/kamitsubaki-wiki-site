@@ -1,5 +1,5 @@
-export const cipherTools = ['caesar', 'encoding', 'music', 'layers'];
-export const cipherBlendModes = ['multiply', 'darken', 'screen', 'difference'];
+export const cipherTools = /** @type {const} */ (['caesar', 'encoding', 'music', 'layers']);
+export const cipherBlendModes = /** @type {const} */ (['multiply', 'darken', 'screen', 'difference']);
 const languages = ['zh','ja','en'];
 const localized = value => languages.every(lang => typeof value?.[lang] === 'string' && value[lang].trim());
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -53,6 +53,12 @@ export function decodeCipherText(text, type) {
     bytes = Uint8Array.from(atob(clean), character => character.charCodeAt(0));
   }
   return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+}
+
+export function encodeCipherText(text, type) {
+  const bytes = new TextEncoder().encode(text);
+  if (type === 'hex') return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  return btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
 }
 
 export function mapMusicCipher(bpm, tonic) {

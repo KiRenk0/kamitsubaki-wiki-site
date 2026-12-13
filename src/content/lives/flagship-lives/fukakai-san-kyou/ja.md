@@ -92,7 +92,7 @@ setlist:
       - "kaf"
       - "kafu"
     part: "main"
-    note: "sasakure.UKのカバー。"
+    note: "sasakure.UKが可不のために制作した楽曲を可不とデュエット。"
   - order: 11
     songSlug: "kaf-suites-track-1689187750"
     performers:
