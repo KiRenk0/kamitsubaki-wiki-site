@@ -54,6 +54,8 @@ lifecycle:
 voiceEngines: []
 sources: []
 summary: "基于理芽歌声打造的 CeVIO AI 音乐同位体声库，具备多语言表达力与都市流行声线。"
+penlightColor: "#3A7BD5"
+cheerNote: "本站手帐沿用声音原型理芽的蓝色。与 V.I.P 同台时，以该场的用灯指引为准。"
 ---
 ## 概述
 

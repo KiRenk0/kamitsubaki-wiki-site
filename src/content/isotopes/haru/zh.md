@@ -53,6 +53,8 @@ lifecycle:
 voiceEngines: []
 sources: []
 summary: "基于春猿火歌声打造的 CeVIO AI 音乐同位体声库，具备说唱律动感与高情绪冲击力。"
+penlightColor: "#E51F2F"
+cheerNote: "本站手帐沿用声音原型春猿火的红色。与 V.I.P 同台时，以该场的用灯指引为准。"
 ---
 ## 概述
 

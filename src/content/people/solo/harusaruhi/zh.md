@@ -60,6 +60,8 @@ lifecycle:
   startedAt: "2019-11-15"
 sources: []
 summary: "以爆发力与情绪推进见长，在强音说唱与稚气美感之间自由切换的虚拟歌手。"
+penlightColor: "#E51F2F"
+cheerNote: "应援色为红色。说唱或节奏鲜明的段落，可按现场指引随拍挥棒。"
 ---
 ## 概述
 

@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { getEntityRegistry } from '../src/lib/entityRegistry.mjs';
 import { createEntityRegistry } from '../src/lib/entityRegistryCore.mjs';
-import { buildLiveSetlistIndex, matchesLiveFilter } from '../src/lib/liveSetlists.mjs';
+import { loadFeatureData } from '../src/lib/featureData.mjs';
 import { resolveFormGenealogy } from '../src/lib/formGenealogy.mjs';
+import { buildLiveCompanionPack } from '../src/lib/liveCompanionData.mjs';
+import { buildLiveSetlistIndex, getLiveSetlistIndex, matchesLiveFilter } from '../src/lib/liveSetlists.mjs';
+import { buildMusicAtlas, filterMusicAtlas } from '../src/lib/musicAtlas.mjs';
 
 const entry = (id, entityType, metadata, locale = 'zh') => ({
   data: { schemaVersion:2, id, entityType, title:id, locale, ...metadata },
@@ -29,6 +33,80 @@ test('Live setlists preserve cover titles and aggregate localized and legacy app
   assert.deepEqual([song.count, song.debut, song.encoreCount, song.crossMember], [2,'live-a',2,true]);
   assert.equal(matchesLiveFilter(song, 'frequent-encore'), true);
   assert.equal(matchesLiveFilter(undefined, 'live-unperformed'), true);
+});
+
+test('Flagship setlists populate the catalog filters and offline packs from real content', async () => {
+  const [registry, feature] = await Promise.all([getEntityRegistry(), loadFeatureData()]);
+  const locale = 'zh';
+  const index = getLiveSetlistIndex(registry, locale);
+  const shows = [
+    ['fukakai', 20, '19:00'],
+    ['vwp-phenomenon', 20, '18:00'],
+    ['fukakai-san-kyou', 30, '18:00'],
+    ['fukakai-4-kaika', 24, '17:30'],
+    ['kamitsubaki-wars-2026-yokohama-kessen-vwp', 28, '18:00'],
+    ['kamitsubaki-wars-2026-yokohama-kessen-kaf', 29, '17:30'],
+  ];
+  const sourceRows = data => data.setlist.map(({ note, ...row }) => row);
+  assert.ok(index.byLive.size >= shows.length);
+
+  for (const [id, count, startTime] of shows) {
+    const entry = registry.resolveEntity(id, locale);
+    const rows = index.byLive.get(id);
+    assert.deepEqual(rows.map(row => row.order), Array.from({ length: count }, (_, order) => order + 1), id);
+    assert.ok(rows.some(row => row.song?.url), id);
+    assert.ok(rows.every(row => row.title && row.performers.every(person => person.id)), id);
+    for (const lang of ['zh', 'ja', 'en']) {
+      const data = registry.entities.get(id).get(lang).data;
+      assert.equal(data.contentStatus, 'published', id);
+      assert.equal(data.startTime, startTime, id);
+      assert.equal(data.timeZone, 'Asia/Tokyo', id);
+      assert.ok(data.sources.length, id);
+      assert.deepEqual(data.sources, entry.data.sources, id);
+      assert.deepEqual(sourceRows(data), sourceRows(entry.data), id);
+    }
+
+    const pack = buildLiveCompanionPack(entry, registry, feature, locale);
+    assert.equal(pack.representative, false, id);
+    assert.equal(pack.time.zone, 'Asia/Tokyo', id);
+    assert.ok(pack.lyrics.some(song => song.url && song.lines.length), id);
+  }
+
+  const lineup = registry.resolveEntity('kamitsubaki-wars-2026-yokohama-kessen-vwp', locale);
+  const pack = buildLiveCompanionPack(lineup, registry, feature, locale);
+  for (const id of ['kaf', 'rim', 'harusaruhi', 'isekaijoucho', 'koko']) {
+    const artist = registry.resolveEntity(id, locale);
+    const record = pack.artists.find(item => item.url === artist.url);
+    assert.match(record?.color || '', /^#[0-9A-F]{6}$/i, id);
+    assert.equal(record.color, artist.data.penlightColor, id);
+    for (const lang of ['zh', 'ja', 'en']) {
+      const data = registry.entities.get(id).get(lang).data;
+      assert.equal(data.penlightColor, record.color, id);
+      assert.ok(data.cheerNote?.trim(), id);
+    }
+  }
+
+  const atlas = buildMusicAtlas(registry, locale);
+  const matching = filter => filterMusicAtlas(atlas, { liveFilter: filter }).map(track => track.id);
+  const performed = matching('live-performed');
+  const unperformed = matching('live-unperformed');
+  assert.ok(performed.includes('shi-kaf'));
+  assert.ok(unperformed.length);
+  assert.equal(performed.length + unperformed.length, atlas.tracks.length);
+  assert.ok(unperformed.every(id => !index.bySong.has(id)));
+  assert.ok(matching('cross-member-live').includes('kaf-suites-track-1688524557'));
+
+  const encores = new Map();
+  for (const rows of index.byLive.values()) {
+    for (const row of rows) {
+      if (row.part === 'encore' && row.song) {
+        encores.set(row.song.id, (encores.get(row.song.id) || 0) + 1);
+      }
+    }
+  }
+  assert.ok(encores.get('kaf-majo') >= 1);
+  const frequent = [...encores].filter(([, count]) => count >= 2).map(([id]) => id).sort();
+  assert.deepEqual(matching('frequent-encore').sort(), frequent);
 });
 
 test('Form cards unite taxonomy, authored refs, chronicle date and published images', () => {

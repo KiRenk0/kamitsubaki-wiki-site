@@ -54,6 +54,8 @@ lifecycle:
   startedAt: "2019-12-09"
 sources: []
 summary: "以暗色想象、叙事感与自我创作为轴心展开表达的虚拟暗色系歌手。"
+penlightColor: "#F0F2F8"
+cheerNote: "应援色为白色。慢歌时可按当场演出指引点亮白灯。"
 ---
 ## 概述
 

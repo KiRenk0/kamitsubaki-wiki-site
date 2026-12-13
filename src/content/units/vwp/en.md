@@ -57,6 +57,8 @@ license:
   sourceTitle: "V.W.P"
   sourceUrl: "https://mzh.moegirl.org.cn/V.W.P"
   modifications: "Translated and adapted the account of the two V.G.P. livestreams."
+penlightColor: "#9B59B6"
+cheerNote: "The group penlight color is purple. For duets, choose either performer’s color. For full-group numbers, use purple or a favorite member’s color, following the show’s guidance."
 ---
 ## Overview
 

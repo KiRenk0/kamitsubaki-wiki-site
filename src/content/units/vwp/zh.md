@@ -63,6 +63,8 @@ license:
   sourceTitle: "V.W.P"
   sourceUrl: "https://mzh.moegirl.org.cn/V.W.P"
   modifications: "整理 V.G.P. 两次直播记录并改写措辞。"
+penlightColor: "#9B59B6"
+cheerNote: "组合应援色为紫色。双人派生曲可选台上任一位成员的应援色，五人曲可用紫色或喜欢的成员色。以当场用灯指引为准。"
 ---
 ## 概述
 

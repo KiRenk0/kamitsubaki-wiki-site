@@ -47,6 +47,8 @@ roles:
 lifecycle:
   activity: "active"
 summary: "A next-generation virtual singer who emerged from Shinkai-kai, the other world alongside Kamitsubaki. Instinctive, unpredictable, and free-spirited."
+penlightColor: "#FFD966"
+cheerNote: "This guide marks ASU in bright yellow. Follow the show’s guidance on penlight use."
 ---
 ## Overview
 

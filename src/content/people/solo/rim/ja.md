@@ -55,6 +55,8 @@ lifecycle:
   activity: "active"
   startedAt: "2019-10-18"
 summary: "透明感と妖しさをあわせ持つ声で、多言語のポップフィールドを横断する次世代バーチャルシンガー。"
+penlightColor: "#3A7BD5"
+cheerNote: "応援カラーは青。ペンライトでは水色も選べる。使用は公演ごとの案内に従うこと。"
 ---
 ## 概要
 

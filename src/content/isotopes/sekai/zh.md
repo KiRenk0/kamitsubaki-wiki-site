@@ -53,6 +53,8 @@ lifecycle:
 voiceEngines: []
 sources: []
 summary: "基于ヰ世界情绪歌声打造的 CeVIO AI 音乐同位体声库，兼具高冷透彻感与哥特幻想色彩。"
+penlightColor: "#F0F2F8"
+cheerNote: "本站手帐沿用声音原型ヰ世界情緒的白色。与 V.I.P 同台时，以该场的用灯指引为准。"
 ---
 ## 概述
 

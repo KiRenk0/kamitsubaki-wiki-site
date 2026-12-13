@@ -55,6 +55,8 @@ lifecycle:
   startedAt: "2022-04-29"
 voiceEngines: []
 summary: "ヰ世界情緒の歌声データをベースに生成された CeVIO AI 音楽的同位体。原歌声の透明感と物物語性を継承。"
+penlightColor: "#F0F2F8"
+cheerNote: "この手帳では音声のもととなったヰ世界情緒と同じ白を使用。V.I.Pが登場するライブでも、公演ごとの案内に従うこと。"
 ---
 ## 概要
 

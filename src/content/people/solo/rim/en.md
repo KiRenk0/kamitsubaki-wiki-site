@@ -55,6 +55,8 @@ lifecycle:
   activity: "active"
   startedAt: "2019-10-18"
 summary: "A next-generation virtual singer whose cool transparency and uncanny softness move easily across multiple languages and pop styles."
+penlightColor: "#3A7BD5"
+cheerNote: "The penlight color is blue. Light blue is also an option when the show allows penlights."
 ---
 ## Overview
 

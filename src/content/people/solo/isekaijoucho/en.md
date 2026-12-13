@@ -53,6 +53,8 @@ lifecycle:
   activity: "active"
   startedAt: "2019-12-09"
 summary: "A virtual dark singer whose work is built around shadowed imagination, self-authored expression, and strong narrative atmosphere."
+penlightColor: "#F0F2F8"
+cheerNote: "The penlight color is white. At shows that permit it, white lights can accompany the quieter songs."
 ---
 ## Overview
 

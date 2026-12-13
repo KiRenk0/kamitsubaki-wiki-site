@@ -53,6 +53,8 @@ lifecycle:
   activity: "active"
   startedAt: "2019-11-15"
 summary: "爆発力と情動の推進力を武器に、強音と無垢さを行き来するバーチャルシンガー。"
+penlightColor: "#E51F2F"
+cheerNote: "応援カラーは赤。ラップやビートの強い曲では、会場の案内に従ってリズムに合わせて振れる。"
 ---
 ## 概要
 

@@ -52,6 +52,8 @@ lifecycle:
   activity: "active"
   startedAt: "2024-01-14"
 summary: "新生代バーチャルシンガーソングライター。KAF の新たな分枝として、衝動的な感情を歌に閉じ込める。"
+penlightColor: "#E8788A"
+cheerNote: "この手帳では廻花の色をローズピンクとしている。ペンライトの使用は公演ごとの案内に従うこと。"
 ---
 ## 概要
 

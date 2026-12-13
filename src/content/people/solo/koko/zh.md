@@ -54,6 +54,8 @@ lifecycle:
   startedAt: "2020-10-25"
 sources: []
 summary: "以摇滚式长音与正面冲击力为标识的虚拟摇滚歌手。"
+penlightColor: "#8A5CFF"
+cheerNote: "应援色为紫色。摇滚段落可按当场指引随节奏挥棒。"
 ---
 ## 概述
 

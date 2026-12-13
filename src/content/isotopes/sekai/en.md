@@ -55,6 +55,8 @@ lifecycle:
   startedAt: "2022-04-29"
 voiceEngines: []
 summary: "A CeVIO AI musical isotope built from ISEKAIJOUCHO's vocal data, inheriting the transparency and narrative quality of the original voice."
+penlightColor: "#F0F2F8"
+cheerNote: "This guide uses white to match the voice provider, ISEKAIJOUCHO. For V.I.P appearances, follow the show’s penlight guidance."
 ---
 ## Overview
 

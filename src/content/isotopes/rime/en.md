@@ -57,6 +57,8 @@ lifecycle:
   startedAt: "2022-10-25"
 voiceEngines: []
 summary: "A CeVIO AI musical isotope built from RIM's vocal data, bringing the transparency and emotional intensity of the original voice to synthesized music creation."
+penlightColor: "#3A7BD5"
+cheerNote: "This guide uses blue to match the voice provider, RIM. For V.I.P appearances, follow the show’s penlight guidance."
 ---
 ## Overview
 

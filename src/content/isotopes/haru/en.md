@@ -55,6 +55,8 @@ lifecycle:
   startedAt: "2023-11-13"
 voiceEngines: []
 summary: "A CeVIO AI musical isotope built from HARUSARUHI's vocal data, bringing the power and sharp rhythm of the original voice to synthesized music creation."
+penlightColor: "#E51F2F"
+cheerNote: "This guide uses red to match the voice provider, HARUSARUHI. For V.I.P appearances, follow the show’s penlight guidance."
 ---
 ## Overview
 

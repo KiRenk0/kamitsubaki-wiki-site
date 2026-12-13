@@ -57,6 +57,8 @@ lifecycle:
   activity: "active"
   startedAt: "2018-10-18"
 summary: "A defining virtual singer built around the motif of observation, known for pushing between online presence and large-scale live performance."
+penlightColor: "#F29AC2"
+cheerNote: "The penlight color is pink. Fukakai III (Mad) used wirelessly controlled penlights. Follow each show’s official merchandise guidance and venue announcements on bringing and using lights."
 ---
 ## Overview
 

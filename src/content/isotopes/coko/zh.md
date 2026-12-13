@@ -53,6 +53,8 @@ lifecycle:
 voiceEngines: []
 sources: []
 summary: "基于幸祜歌声打造的 CeVIO AI 音乐同位体声库，具备爆发力高音与朋克摇滚穿透力。"
+penlightColor: "#8A5CFF"
+cheerNote: "本站手帐沿用声音原型幸祜的紫色。与 V.I.P 同台时，以该场的用灯指引为准。"
 ---
 ## 概述
 

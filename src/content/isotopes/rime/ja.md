@@ -58,6 +58,8 @@ lifecycle:
   startedAt: "2022-10-25"
 voiceEngines: []
 summary: "理芽の歌声をもとに開発された CeVIO AI 音楽的同位体。透明感と情熱的なエモーションを併せ持つ合成音声をクリエイターに提供。"
+penlightColor: "#3A7BD5"
+cheerNote: "この手帳では音声のもととなった理芽と同じ青を使用。V.I.Pが登場するライブでも、公演ごとの案内に従うこと。"
 ---
 ## 概要
 

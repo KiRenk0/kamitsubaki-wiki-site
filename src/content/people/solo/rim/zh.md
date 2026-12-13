@@ -62,6 +62,8 @@ lifecycle:
   startedAt: "2019-10-18"
 sources: []
 summary: "以透明感与妖异感并存的声线穿梭多语言流行语境的次世代虚拟歌手。"
+penlightColor: "#3A7BD5"
+cheerNote: "应援色为蓝色，也可选择浅蓝档。现场以该场的用灯指引为准。"
 ---
 ## 概述
 

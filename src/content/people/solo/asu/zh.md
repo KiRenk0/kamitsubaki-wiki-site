@@ -48,6 +48,8 @@ lifecycle:
   activity: "active"
 sources: []
 summary: "出现在与神椿并行的异世界「深脊界」的下一代虚拟歌手，天生的节奏感与不可预测的歌声交织，自由奔放的本能少女。"
+penlightColor: "#FFD966"
+cheerNote: "本站手帐以明亮的黄色标记明透。现场用灯请遵循当场安排。"
 ---
 ## 概述
 

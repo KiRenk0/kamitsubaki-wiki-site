@@ -1,6 +1,6 @@
 ---
 import { liveArchivesCopy } from '../lib/liveArchivesCopy.mjs';
-import { setlistParts } from '../lib/liveSetlists.mjs';
+import type { setlistParts } from '../lib/liveSetlists.mjs';
 const { locale, rows = [], history } = Astro.props;
 const copy = liveArchivesCopy(locale);
 type Reference = {title:string; url?:string};
@@ -8,12 +8,17 @@ type Row = {order:number; title:string; song?:Reference; performers:Reference[];
 type Appearance = Row & Reference & {date?:string};
 const items = rows as Row[];
 const records = (history?.records || []) as Appearance[];
+const segments: { part: Row['part']; rows: Row[] }[] = [];
+for (const row of items) {
+  const previous = segments.at(-1);
+  if (previous?.part === row.part) previous.rows.push(row);
+  else segments.push({ part: row.part, rows: [row] });
+}
 ---
 {items.length > 0 && <section class="live-records" aria-labelledby="entry-setlist">
   <h3 id="entry-setlist">{copy.setlist}</h3>
-  {setlistParts.map(part => {
-    const group = items.filter(row => row.part === part);
-    return group.length > 0 && <section class="setlist-part">
+  {segments.map(({ part, rows: group }) => (
+    <section class="setlist-part">
       <h4>{copy[part]}</h4>
       <ol role="list">{group.map(row => <li value={row.order} class="record-row">
         <span class="record-gutter" aria-hidden="true">{String(row.order).padStart(2,'0')}</span>
@@ -25,8 +30,8 @@ const records = (history?.records || []) as Appearance[];
         {row.note && <p class="record-note">{row.note}</p>}
         </div>
       </li>)}</ol>
-    </section>;
-  })}
+    </section>
+  ))}
 </section>}
 {records.length > 0 && <section class="live-records" aria-labelledby="entry-live-lineage">
   <h3 id="entry-live-lineage">{copy.lineage} ({records.length})</h3>

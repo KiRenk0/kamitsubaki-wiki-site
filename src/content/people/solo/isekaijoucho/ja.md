@@ -53,6 +53,8 @@ lifecycle:
   activity: "active"
   startedAt: "2019-12-09"
 summary: "暗色の想像力、物語性、そして自作性を軸に表現を組み立てるバーチャルダークシンガー。"
+penlightColor: "#F0F2F8"
+cheerNote: "応援カラーは白。バラードでは、公演の案内に合わせて白のペンライトを灯せる。"
 ---
 ## 概要
 

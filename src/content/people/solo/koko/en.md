@@ -53,6 +53,8 @@ lifecycle:
   activity: "active"
   startedAt: "2020-10-25"
 summary: "A virtual rock singer defined by forceful long tones and a direct, high-impact vocal presence."
+penlightColor: "#8A5CFF"
+cheerNote: "The penlight color is purple. At shows that permit it, wave it in time during the rock numbers."
 ---
 ## Overview
 

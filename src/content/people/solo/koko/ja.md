@@ -53,6 +53,8 @@ lifecycle:
   activity: "active"
   startedAt: "2020-10-25"
 summary: "ロングトーンの推進力と正面から撃ち抜くような強さを持つバーチャルロックシンガー。"
+penlightColor: "#8A5CFF"
+cheerNote: "応援カラーは紫。ロック曲では、公演の案内に従って曲のリズムに合わせて振れる。"
 ---
 ## 概要
 

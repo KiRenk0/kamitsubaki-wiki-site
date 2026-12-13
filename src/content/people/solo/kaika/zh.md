@@ -53,6 +53,8 @@ lifecycle:
   startedAt: "2024-01-14"
 sources: []
 summary: "新一代虚拟歌手创作者，KAF 的全新分枝，将冲动的情感直接注入歌声。"
+penlightColor: "#E8788A"
+cheerNote: "本站手帐以玫瑰粉标记廻花。现场是否使用应援棒，以当场演出指引为准。"
 ---
 ## 概述
 
