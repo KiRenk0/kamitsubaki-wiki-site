@@ -1,6 +1,6 @@
 {
   "name": "kamitsubaki-wiki-site",
-  "version": "3.5.0",
+  "version": "3.6.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,9 +12,10 @@
     "dev:sync": "pnpm build:site-components && pnpm build:editor && pnpm i18n:generate",
     "dev:beta": "node scripts/beta.mjs dev",
     "build:beta": "node scripts/beta.mjs build",
-    "prebuild": "node scripts/check-node-version.mjs && node scripts/sync-support-catalog.mjs && node scripts/generate-support-qr.mjs --check && node scripts/sync-traditional-definition.mjs && pnpm build:site-components && node scripts/build-game-ui.mjs && pnpm build:editor && pnpm validate:content && pnpm i18n:generate && pnpm gallery:entities:check && pnpm gallery:imports:check && pnpm gallery:publication:check",
+    "prebuild": "node scripts/check-node-version.mjs && node scripts/sync-support-catalog.mjs && node scripts/generate-support-qr.mjs --check && node scripts/sync-traditional-definition.mjs && pnpm build:site-components && node scripts/build-game-ui.mjs && pnpm build:editor && pnpm validate:content && pnpm i18n:generate && node scripts/sync-gallery-entities.mjs --frontend-only && pnpm gallery:imports:build && pnpm gallery:publication:build",
     "build": "astro build",
     "build:online": "node scripts/build-online.mjs",
+    "build:preview": "node scripts/build-preview.mjs",
     "check:online-build": "node scripts/audit-online-build.mjs",
     "preview": "astro preview",
     "precheck": "node scripts/sync-traditional-definition.mjs && pnpm i18n:generate",
@@ -31,6 +32,7 @@
     "images:generate": "node scripts/generate-thumbnails.mjs",
     "dev:editor": "PUBLIC_EDITOR_ENABLED=true PUBLIC_EDITOR_LOCAL=true CHOKIDAR_USEPOLLING=true CHOKIDAR_INTERVAL=750 astro dev --config astro.editor.config.mjs --host 127.0.0.1 --port 4358",
     "validate:content": "node scripts/validate-content.mjs",
+    "audit:v3-migration": "node scripts/audit-v3-migration.mjs",
     "ui:tokens:sync": "node scripts/sync-ui-tokens.mjs",
     "ui:tokens:check": "node scripts/sync-ui-tokens.mjs --check",
     "gallery:entities:sync": "node scripts/sync-gallery-entities.mjs",
@@ -85,7 +87,6 @@
     "@uppy/locales": "5.3.0",
     "@uppy/status-bar": "6.0.0",
     "@uppy/xhr-upload": "6.0.1",
-    "@vitalets/google-translate-api": "^9.2.1",
     "@zxing/browser": "0.1.5",
     "@zxing/library": "0.21.3",
     "astro": "6.4.8",
@@ -118,7 +119,7 @@
     "wanakana": "^5.3.1"
   },
   "devDependencies": {
-    "@astrojs/check": "latest",
+    "@astrojs/check": "^0.9.9",
     "@astrojs/markdown-remark": "^7.2.4",
     "@shikijs/rehype": "^4.3.1",
     "@tailwindcss/typography": "^0.5.19",
@@ -139,7 +140,7 @@
     "remark-math": "6.0.0",
     "sharp": "0.34.5",
     "tailwindcss": "^4.3.0",
-    "typescript": "latest",
+    "typescript": "^6.0.3",
     "vite": "7.3.5",
     "yaml": "^2.9.0"
   },

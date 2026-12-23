@@ -27,7 +27,7 @@ const output=JSON.stringify(entities,null,2)+'\n';
 // The Worker catalog also contains reviewed gallery-only characters and
 // localized labels. Keep them when syncing the article-backed subset.
 const targets=new Map([[frontendTarget,output]]);
-if(backendCharacters){
+if(backendCharacters&&!frontendOnly){
  const curated=new Map(previous.map(row=>[row.id,row]));
  const backendCatalog=JSON.parse(await readFile(resolve(backend,'entities.json'),'utf8').catch(error=>{
   if(error.code==='ENOENT')return '[]';
@@ -46,5 +46,10 @@ if(check){
    const current = await readFile(target, 'utf8').catch(() => null);
    if (current?.replace(/\r\n/g, '\n') !== expected) throw Error(`图库词条目录需要同步：${target}`);
  }
-}else for(const [target,expected] of targets)await writeFile(target,expected);
+}else {
+ for(const [target,expected] of targets){
+  const current = await readFile(target, 'utf8').catch(() => null);
+  if (current?.replace(/\r\n/g, '\n') !== expected) await writeFile(target,expected);
+ }
+}
 console.log(`图库词条目录：${entities.length} 个对象`);

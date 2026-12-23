@@ -1,6 +1,5 @@
 import {createIcon, iconMarkup} from '../lib/icons.mjs';
 import {expandRecordBatch,setExpandablePanel} from '../lib/recordExpansion.mjs';
-import {expandDirectoryBatch} from '../lib/directoryExpansion.mjs';
 import {initializeReaderInteractions} from '../lib/readerInteractions.mjs';
 import { detectExternalPlatform } from '../lib/externalPlatforms.mjs';
 import { initRubyJustifyCenter } from './rubyJustifyCenter.js';
@@ -350,10 +349,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const collapsible = document.getElementById(collapsibleId);
       if (!(collapsible instanceof HTMLElement)) return;
 
-      if (collapsible.dataset.directorySrc) {
-        void expandDirectoryBatch(collapsible, button);
-        return;
-      }
       if (collapsible.dataset.pageSize) {
         expandRecordBatch(collapsible, button);
         return;

@@ -44,8 +44,19 @@ const ReviewPane = lazy(() => import('@/components/review-pane'));
 type DocumentRecord = { key: string; path: string; source: string; baseSource?: string; create?: boolean; attachments?: ReviewAttachment[]; resolution?: ReviewResolution; article?: ArticleBinding; pendingSource?: string; pendingNode?: StoredNodeEdit; articleBase?: {articleId:string;version:number} };
 type View = 'edit' | 'source' | 'preview' | 'review';
 async function jsonRequest(url: string, options?: RequestInit) {
-  const response = await fetch(url, options); const body = await response.json();
-  if (!response.ok) throw new Error(typeof body.error==='string'?body.error:body.error?.message||'请求失败'); return body;
+  const response = await fetch(url, options);
+  const raw = await response.text();
+  let body: any = null;
+  try { body = raw ? JSON.parse(raw) : {}; } catch { body = null; }
+  if (!response.ok) {
+    const message = typeof body?.error === 'string' ? body.error : body?.error?.message;
+    throw new Error(message || (response.status === 401 ? '请先登录' : response.status === 404 ? '词条文件不存在或已迁移' : `请求失败（HTTP ${response.status}）`));
+  }
+  if (!body || typeof body !== 'object') throw new Error('服务返回的数据格式异常，请稍后重试。');
+  return body;
+}
+function normalizeTargetPath(raw: string): string {
+  return String(raw || '').trim().replace(/^\/+/, '').replace(/\/(zh-tw|zh-hk)\.md$/, '/zh.md');
 }
 function initialDocument(): DocumentRecord {
   if(editorHost()?.initialDocument)return editorHost()!.initialDocument;
@@ -95,7 +106,13 @@ export default function App() {
   const [pending, setPending] = useState(Boolean(record.pendingSource));
   const [view, setView] = useState<View>(record.pendingSource ? 'source' : 'edit');
   const [articleReview, setArticleReview] = useState<{ recordKey: string; snapshot: ArticleSnapshot } | null>(null);
-  const [review, setReview] = useState<{ recordKey: string; snapshot: ReviewSnapshot } | null>(null);
+  const [review, setReview] = useState<{ recordKey: string; snapshot: ReviewSnapshot; initialTab?: 'check' | 'records'; initialSubmissionId?: string } | null>(null);
+  const pendingSubmissionView = useRef<string | null>((() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('view') === 'submissions' ? (params.get('submission') || '') : null;
+    } catch { return null; }
+  })());
   const [catalog, setCatalog] = useState<CatalogEntry[]>([]);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -105,7 +122,7 @@ export default function App() {
   const [loadError, setLoadError] = useState('');
   const [opening, setOpening] = useState(false);
   const [showProperties, setShowProperties] = useState(true);
-  const propertiesWidth = useRef((() => { try { const value = Number(localStorage.getItem('kamitsubaki-novel-local-prototype:properties-width')); return value >= 320 && value <= 560 ? value : 420; } catch { return 420; } })());
+  const propertiesWidth = useRef((() => { const fallback = editorHost()?.embedded ? 340 : 400; try { const value = Number(localStorage.getItem('kamitsubaki-novel-local-prototype:properties-width')); return value >= 280 && value <= 560 ? value : fallback; } catch { return fallback; } })());
   const [mobileLibrary, setMobileLibrary] = useState(false);
   const [mobileProperties, setMobileProperties] = useState(false);
   const [compactLayout, setCompactLayout] = useState(() => window.matchMedia('(max-width: 1180px)').matches);
@@ -118,6 +135,19 @@ export default function App() {
     document.documentElement.dataset.themePreference = dark ? 'dark' : 'light';
     try { localStorage.setItem(editorHost()?'kamitsubaki-theme':'kamitsubaki-novel-local-prototype:theme', dark ? 'dark' : 'light'); } catch { /* Theme changes still work without storage. */ }
   }, [dark]);
+  useEffect(() => {
+    if (!editorHost()?.embedded) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data?.type === 'wiki-editor:theme' && typeof event.data.dark === 'boolean') {
+        themeTouched.current = false;
+        document.documentElement.dataset.theme = event.data.dark ? 'dark' : 'light';
+        setDark(event.data.dark);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
   const [target, setTarget] = useState<NodeEditTarget | null>(null);
   const pendingNode = useRef(record.pendingNode);
   const scheduleSave = useRef<() => void>(() => {});
@@ -194,11 +224,27 @@ export default function App() {
     setOutline(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
   }, []);
   const documentUpdated = useCallback(() => { changed(); setContentVersion(value => value + 1); }, [changed]);
+  const hasUnsavedChanges = useCallback(() => {
+    if (pendingRef.current || pendingNode.current) return true;
+    const current = recordRef.current;
+    if (Array.isArray(current.attachments) && current.attachments.length > 0) return true;
+    const source = liveSource();
+    if (current.path && current.baseSource !== undefined) return source !== current.baseSource;
+    if (contextRef.current && source !== contextRef.current.source) return true;
+    return false;
+  }, [liveSource]);
   const ready = useCallback((instance: Editor, loaded: LoadedWikiDocument) => {
     editorRef.current = instance; contextRef.current = loaded.context; metadataRef.current = loaded.metadata;
     setEditor(instance); setMetadata(loaded.metadata); refreshOutline(instance); setLoadError('');
     if (!pendingRef.current) setSourceValue(loaded.context.source);
-    persist();
+    const current = recordRef.current;
+    const unmodifiedPublished = Boolean(current.path && current.baseSource !== undefined && current.source === current.baseSource && !pendingRef.current && !pendingNode.current && !(current.attachments?.length));
+    if (unmodifiedPublished && !readLocalDraft(current.key)) {
+      setStorageError('');
+      setStatus(t("已打开词条"));
+    } else {
+      persist();
+    }
     if (pendingNode.current) requestAnimationFrame(() => {
       if (editorRef.current !== instance || !pendingNode.current || restoredEditors.current.has(instance)) return;
       restoredEditors.current.add(instance);
@@ -210,31 +256,59 @@ export default function App() {
   }, [persist, refreshOutline]);
   const replaceDocument = useCallback((next: DocumentRecord) => {
     if (targetDirty.current) { toast.info('请先完成或取消当前内容编辑，再切换文档。'); return false; }
-    if (contextRef.current && !persist()) { toast.error('当前草稿尚未保存，请先导出备份再切换。'); return false; }
+    if (contextRef.current && hasUnsavedChanges() && !persist()) { toast.error('当前草稿尚未保存，请先导出备份再切换。'); return false; }
     if (window.location.hash) {
       window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
     }
     clearTimeout(timer.current); contextRef.current = null; editorRef.current = null;
     pendingRef.current = next.pendingSource; pendingNode.current = next.pendingNode; setPending(Boolean(next.pendingSource)); setSourceValue(next.pendingSource || next.source);
     setEditor(null); setTarget(null); setOutline([]); setActiveOutline(null); setMetadata({}); setReview(null); setArticleReview(null); setRecord(next); recordRef.current = next;
-    setRevision(value => value + 1); setView(next.pendingSource ? 'source' : 'edit'); setMobileLibrary(false); setNavigationOpen(false); setOpening(false); setStatus(t(editorHost()?.mode === 'article' ? "正在打开文章…" : "正在打开词条…")); setLoadError('');
+    setRevision(value => value + 1); setView(next.pendingSource ? 'source' : 'edit'); setMobileLibrary(false); setNavigationOpen(false); setNewDocumentOpen(false); setDraftsOpen(false); setOpening(false); setStatus(t(editorHost()?.mode === 'article' ? "正在打开文章…" : "正在打开词条…")); setLoadError('');
     return true;
-  }, [persist]);
-  const openEntry = useCallback(async (entry: CatalogEntry) => {
+  }, [hasUnsavedChanges, persist]);
+  const openEntry = useCallback(async (entry: Pick<CatalogEntry, 'path'>) => {
+    const targetPath = normalizeTargetPath(entry.path);
+    if (!targetPath) return;
     const sequence = ++loadSequence.current; setOpening(true);
     try {
-      const draft = readLocalDraft(entry.path);
-      const original = (await jsonRequest('/__novel/source?path=' + encodeURIComponent(entry.path))).source;
-      const source = draft?.source || original;
+      const draft = readLocalDraft(targetPath);
+      let original: string | undefined;
+      try {
+        original = (await jsonRequest('/__novel/source?path=' + encodeURIComponent(targetPath))).source;
+      } catch (fetchError: any) {
+        if (draft?.source) {
+          original = draft.baseSource;
+          toast.info('暂未拉取到线上最新原文，已为你打开本机草稿；提交前会自动重新核对原文。');
+        } else {
+          throw fetchError;
+        }
+      }
+      const source = draft?.source || original || '';
       await restoreBrowserImages(source);
       if (sequence !== loadSequence.current) return;
-      replaceDocument({ key: entry.path, path: entry.path, source, baseSource: draft?.baseSource ?? original, create: draft?.create, attachments: draft?.attachments, resolution: draft?.resolution, article: draft?.article, pendingSource: draft?.pendingSource, pendingNode: draft?.pendingNode });
-    } catch (error: any) { toast.error(error.message); }
+      const switched = replaceDocument({ key: targetPath, path: targetPath, source, baseSource: draft?.baseSource ?? original, create: draft?.create, attachments: draft?.attachments, resolution: draft?.resolution, article: draft?.article, pendingSource: draft?.pendingSource, pendingNode: draft?.pendingNode });
+      if (switched && editorHost() && !editorHost()?.embedded) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('target', targetPath);
+          url.searchParams.delete('submission');
+          url.searchParams.delete('draftPath');
+          if (url.searchParams.get('view') === 'submissions') url.searchParams.delete('view');
+          window.history.replaceState(window.history.state, '', url.pathname + url.search);
+        } catch { /* Ignore history updates in restricted environments. */ }
+      }
+    } catch (error: any) { toast.error(error?.message || '打开词条失败，请稍后重试。'); }
     finally { if (sequence === loadSequence.current) setOpening(false); }
   }, [replaceDocument]);
   useEffect(() => {
     const controller = new AbortController();
-    jsonRequest('/__novel/catalog', { signal: controller.signal }).then(body => {setCatalog(body.entries);const target=editorHost()?.initialTarget;if(target){const entry=body.entries.find((e:CatalogEntry)=>e.path===target);if(entry)void openEntry(entry);}}).catch(error => { if (error.name !== 'AbortError') toast.error('词条库读取失败：' + error.message); }).finally(() => { if (!controller.signal.aborted) setCatalogLoading(false); });
+    const initialTarget = normalizeTargetPath(editorHost()?.initialTarget || '');
+    if (initialTarget) {
+      void openEntry({ path: initialTarget });
+    }
+    jsonRequest('/__novel/catalog', { signal: controller.signal }).then(body => {
+      setCatalog(body.entries);
+    }).catch(error => { if (error.name !== 'AbortError') toast.error('词条库读取失败：' + error.message); }).finally(() => { if (!controller.signal.aborted) setCatalogLoading(false); });
     return () => controller.abort();
   }, []);
   useEffect(() => {
@@ -271,12 +345,16 @@ export default function App() {
     }); };
   const openDemo = useCallback(() => { ++loadSequence.current; const draft = readLocalDraft('demo'); replaceDocument(draft ? { key: 'demo', path: '', source: draft.source, pendingSource: draft.pendingSource, pendingNode: draft.pendingNode } : editorHost()?{key:crypto.randomUUID(),path:'',source:newDocumentSource(editorHost()!.contentLocale,editorHost()!.mode==='article'?'editorial-article':'project')}:{ key: 'demo', path: '', source: demoSource }); }, [replaceDocument]);
   const newDocument = () => {if(targetDirty.current){toast.info('请先完成或取消当前内容编辑，再新建词条。');return;}setMobileLibrary(false);setNavigationOpen(false);setNewDocumentOpen(true);};
-  const createDocument = (type: DocumentTemplateType, locale: string) => {
+  const createDocument = (type: DocumentTemplateType, locale: string, slug = '') => {
     ++loadSequence.current;
-    if (replaceDocument({ key: crypto.randomUUID(), path: '', source: newDocumentSource(locale, type) })) {
-      focusNewTitle.current = true;
-      setNewDocumentOpen(false);
-      setShowProperties(true);
+    try {
+      if (replaceDocument({ key: crypto.randomUUID(), path: '', source: newDocumentSource(locale, type, slug) })) {
+        focusNewTitle.current = true;
+        setNewDocumentOpen(false);
+        setShowProperties(true);
+      }
+    } catch (error: any) {
+      toast.error(error.message);
     }
   };
   const openDrafts = () => { persist(); try { setDrafts(listLocalDrafts()); setDraftsOpen(true); } catch { toast.error('浏览器禁止访问本地草稿'); } };
@@ -288,7 +366,7 @@ export default function App() {
   const title = metadata.name ?? metadata.title ?? '';
   const articleBodyImages=()=>{const images:{src:string;alt?:string;caption?:string}[]=[];editorRef.current?.state.doc.descendants(node=>{if(node.type.name==='image')images.push(node.attrs as {src:string;alt?:string;caption?:string});});return images;};
   const exportDocument = () => { if (targetDirty.current) { toast.info('请先完成或取消当前内容编辑，再导出 Markdown。'); return; } try { persist(); downloadMarkdown(liveSource(), title, metadata.locale); toast.success('Markdown 已导出'); } catch (error: any) { toast.error(error.message); } };
-  const openReview = async () => {
+  const openReview = useCallback(async (options?: { initialTab?: 'check' | 'records'; initialSubmissionId?: string }) => {
     if (pendingRef.current || targetDirty.current || pendingNode.current) { toast.info('请先完成或取消尚未应用的填写内容，再检查修改。'); return; }
     if (!persist()) return;
     const selectedKey = recordRef.current.key;
@@ -304,9 +382,15 @@ export default function App() {
       const snapshot = reviewSnapshot(path, liveSource(), baseSource, recordRef.current.attachments);
       if (recordRef.current.create) snapshot.create = true;
       snapshot.resolution = recordRef.current.resolution;
-      setReview({ recordKey: selectedKey, snapshot }); closeTarget(); setView('review');
+      setReview({ recordKey: selectedKey, snapshot, initialTab: options?.initialTab, initialSubmissionId: options?.initialSubmissionId }); closeTarget(); setView('review');
     } catch (error: any) { toast.error(error.message); }
-  };
+  }, [catalog, closeTarget, liveSource, persist]);
+  useEffect(() => {
+    if (!editor || pendingSubmissionView.current === null) return;
+    const targetSubmission = pendingSubmissionView.current || undefined;
+    pendingSubmissionView.current = null;
+    void openReview({ initialTab: 'records', initialSubmissionId: targetSubmission });
+  }, [editor, openReview]);
   const restoreReviewDraft = (source: string, baseSource: string | undefined) => {
     if (!editorRef.current || !review || recordRef.current.key !== review.recordKey) return;
     try {
@@ -375,7 +459,7 @@ export default function App() {
     lookup: url => { const attachment = recordRef.current.attachments?.find(asset => asset.url === url || asset.originalUrl === url); return { attachment, image: attachment?.staged?.image || metadataRef.current.articleMediaRefs?.find((image: any) => (image.src || '/_private/article-assets/' + image.assetId) === url) }; },
     remember: attachment => { if (recordRef.current.key !== record.key) return; recordRef.current = { ...recordRef.current, attachments: [...(recordRef.current.attachments || []).filter(asset => asset.url !== attachment.url), attachment] }; setRecord(recordRef.current); changed(); },
   }), [record.key, revision, metadata.entityType, changed]);
-  return <CatalogContext.Provider value={catalogContext}><ImageUploadContext.Provider value={imageScope}><TooltipProvider delayDuration={350}><div className="wiki-workbench" data-properties={showProperties} data-view={view}>
+  return <CatalogContext.Provider value={catalogContext}><ImageUploadContext.Provider value={imageScope}><TooltipProvider delayDuration={350}><div className="wiki-workbench" data-properties={showProperties} data-view={view} data-embedded={editorHost()?.embedded ? 'true' : undefined}>
     <div className="wiki-desktop-library">{navigator}</div>
     <div className="wiki-workbench-main"><header ref={headerSize.ref} className="wiki-workbench-header">
       <Button variant="ghost" size="icon" className="wiki-mobile-menu" aria-label={t("打开写作导航")} onClick={() => setNavigationOpen(true)}><Menu /></Button>
@@ -384,11 +468,11 @@ export default function App() {
         {headerSize.width >= 1080 ? <Button variant="ghost" onClick={() => setMobileLibrary(true)}><FileText data-icon="inline-start" />{t(isArticle ? "打开文章" : "打开词条")}</Button> : null}
         {headerSize.width >= 1120 ? <Button variant="ghost" onClick={() => { if (persist()) toast.success('草稿已保存到本地'); }}><Save data-icon="inline-start" />{t("保存")}</Button> : null}
         {headerSize.width >= 900 ? <Button variant="ghost" disabled={!editor || pending} onClick={exportDocument}><Download data-icon="inline-start" />{t("导出")}</Button> : null}
-        {headerSize.width >= 620 ? <Button variant="default" disabled={!editor || pending || view === 'review'} onClick={openReview}><Send data-icon="inline-start" />{t("检查与投稿")}</Button> : null}
+        {headerSize.width >= 620 ? <Button variant="default" disabled={!editor || pending || view === 'review'} onClick={() => void openReview()}><Send data-icon="inline-start" />{t("检查与投稿")}</Button> : null}
         <Button variant="outline" aria-label={view === 'preview' ? t("继续编辑") : t("预览")} aria-pressed={view === 'preview'} disabled={pending} onClick={() => changeView(view === 'preview' ? 'edit' : 'preview')}>{view === 'preview' ? <Pencil data-icon="inline-start" /> : <Eye data-icon="inline-start" />}<span>{view === 'preview' ? t("编辑") : t("预览")}</span></Button>
         <Button variant="ghost" disabled={view === 'review'} aria-label={t(isArticle ? "文章属性" : "词条属性")} aria-expanded={compactLayout ? mobileProperties : showProperties && view !== 'preview'} aria-haspopup={compactLayout ? 'dialog' : undefined} onClick={() => { if (view === 'preview') { setView('edit'); setShowProperties(true); if (compactLayout) setMobileProperties(true); } else compactLayout ? setMobileProperties(true) : setShowProperties(!showProperties); }}><SlidersHorizontal data-icon="inline-start" /><span>{t("属性")}</span></Button>
         <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={t("文档操作")}><MoreHorizontal /></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="min-w-44"><DropdownMenuGroup>
-          <DropdownMenuItem disabled={!editor || pending || view === 'review'} onSelect={openReview}><Send />{t("检查修改与投稿")}</DropdownMenuItem><DropdownMenuItem onSelect={() => { if (persist()) toast.success('草稿已保存到本地'); }}><Save />{t("保存本地草稿")}</DropdownMenuItem><DropdownMenuItem disabled={!editor || pending} onSelect={exportDocument}><Download />{t("导出 Markdown")}</DropdownMenuItem><DropdownMenuItem onSelect={() => { setMobileLibrary(true); }}>{t(isArticle ? "打开其他文章" : "打开其他词条")}</DropdownMenuItem><DropdownMenuItem onSelect={newDocument}>{t(isArticle ? "新建文章" : "新建词条")}</DropdownMenuItem><DropdownMenuItem onSelect={() => fileInput.current?.click()}>{t("导入 Markdown")}</DropdownMenuItem><DropdownMenuItem onSelect={openDrafts}>{t("本地草稿")}</DropdownMenuItem>
+          <DropdownMenuItem disabled={!editor || pending || view === 'review'} onSelect={() => void openReview()}><Send />{t("检查修改与投稿")}</DropdownMenuItem><DropdownMenuItem onSelect={() => { if (persist()) toast.success('草稿已保存到本地'); }}><Save />{t("保存本地草稿")}</DropdownMenuItem><DropdownMenuItem disabled={!editor || pending} onSelect={exportDocument}><Download />{t("导出 Markdown")}</DropdownMenuItem><DropdownMenuItem onSelect={() => { setMobileLibrary(true); }}>{t(isArticle ? "打开其他文章" : "打开其他词条")}</DropdownMenuItem><DropdownMenuItem onSelect={newDocument}>{t(isArticle ? "新建文章" : "新建词条")}</DropdownMenuItem><DropdownMenuItem onSelect={() => fileInput.current?.click()}>{t("导入 Markdown")}</DropdownMenuItem><DropdownMenuItem onSelect={openDrafts}>{t("本地草稿")}</DropdownMenuItem>
         </DropdownMenuGroup><DropdownMenuSeparator /><DropdownMenuGroup><DropdownMenuItem onSelect={() => { themeTouched.current = true; document.documentElement.classList.toggle('dark', !dark); setDark(!dark); }}>{dark ? <Sun /> : <Moon />}{dark ? t("浅色主题") : t("深色主题")}</DropdownMenuItem><DropdownMenuItem onSelect={() => changeView(view === 'source' ? 'edit' : 'source')}><Code2 />{view === 'source' ? t("返回正文") : t("查看 Markdown 源码")}</DropdownMenuItem></DropdownMenuGroup>{editorHost()?<><DropdownMenuSeparator/><DropdownMenuGroup><HostNavigation menu/></DropdownMenuGroup></>:null}</DropdownMenuContent></DropdownMenu>
       </div>
     </header><ResizablePanelGroup orientation="horizontal" className="wiki-content-grid" data-editing-dock={editingDock}>
@@ -418,8 +502,8 @@ export default function App() {
         {view === 'source' ? <section className="wiki-source-pane"><div className="wiki-pane-heading"><div><h2>{t("Markdown 源码")}</h2><p>{pending ? t("修改已暂存，应用后可预览或导出。") : t("正文和词条属性的完整保存内容。")}</p></div><div className="flex gap-2"><Button variant="outline" disabled={!pending} onClick={() => { pendingRef.current = undefined; setPending(false); setSourceValue(liveSource()); persist(); setView('edit'); }}>{t("放弃修改")}</Button><Button disabled={!pending || !editor} onClick={applySource}>{t("应用源码")}</Button></div></div><SourceEditor value={sourceValue} onChange={sourceChanged} height="calc(100vh - 190px)" /></section> : null}
         {view === 'preview' ? <PreviewPane source={liveSource()} title={title} /> : null}
         {view === 'review' && articleReview ? <Suspense fallback={<p role="status">{t("正在打开文章检查…")}</p>}><ArticleReviewPane key={articleReview.recordKey} snapshot={articleReview.snapshot} onBack={() => setView('edit')} onAccepted={acceptArticle} onOpen={openArticle} /></Suspense> : null}
-        {view === 'review' && review ? <Suspense fallback={<p role="status">{t("正在打开修改检查…")}</p>}><ReviewPane key={review.recordKey} snapshot={review.snapshot} onBack={() => setView('edit')} onRestore={restoreReviewDraft} onSubmitted={acceptSubmission} onReconcile={reconcileReview} /></Suspense> : null}
-      </main></ResizablePanel>{['edit', 'source'].includes(view) && !compactLayout && (showProperties || editingDock) ? <><ResizableHandle withHandle className="wiki-properties-resizer" aria-label={t(isArticle ? "调整文章属性栏宽度" : "调整词条属性栏宽度")} /><ResizablePanel id="properties" elementRef={propertiesScroll} defaultSize={propertiesWidth.current} minSize={320} maxSize={560} groupResizeBehavior="preserve-pixel-size" onResize={(size, _id, previous) => { if (previous && size.inPixels >= 320) { propertiesWidth.current = size.inPixels; try { localStorage.setItem('kamitsubaki-novel-local-prototype:properties-width', String(size.inPixels)); } catch { /* Width still works without storage. */ } } }} className="wiki-desktop-properties" style={{ overflow: "auto" }}>{editingDock ? nodeEditor : properties}</ResizablePanel></> : null}
+        {view === 'review' && review ? <Suspense fallback={<p role="status">{t("正在打开修改检查…")}</p>}><ReviewPane key={review.recordKey} snapshot={review.snapshot} initialTab={review.initialTab} initialSubmissionId={review.initialSubmissionId} onBack={() => setView('edit')} onRestore={restoreReviewDraft} onSubmitted={acceptSubmission} onReconcile={reconcileReview} /></Suspense> : null}
+      </main></ResizablePanel>{['edit', 'source'].includes(view) && !compactLayout && (showProperties || editingDock) ? <><ResizableHandle withHandle className="wiki-properties-resizer" aria-label={t(isArticle ? "调整文章属性栏宽度" : "调整词条属性栏宽度")} /><ResizablePanel id="properties" elementRef={propertiesScroll} defaultSize={propertiesWidth.current} minSize={280} maxSize={560} groupResizeBehavior="preserve-pixel-size" onResize={(size, _id, previous) => { if (previous && size.inPixels >= 280) { propertiesWidth.current = size.inPixels; try { localStorage.setItem('kamitsubaki-novel-local-prototype:properties-width', String(size.inPixels)); } catch { /* Width still works without storage. */ } } }} className="wiki-desktop-properties" style={{ overflow: "auto" }}>{editingDock ? nodeEditor : properties}</ResizablePanel></> : null}
     </ResizablePanelGroup></div>
     <Sheet open={navigationOpen} onOpenChange={setNavigationOpen}><SheetContent side="left" className="wiki-library-sheet"><SheetHeader className="sr-only"><SheetTitle>{t("写作导航")}</SheetTitle></SheetHeader>{navigator}</SheetContent></Sheet>
     <Sheet open={mobileLibrary} onOpenChange={setMobileLibrary}><SheetContent side="left" className="wiki-library-sheet"><SheetHeader className="sr-only"><SheetTitle>{t("词条库")}</SheetTitle></SheetHeader>{sidebar}</SheetContent></Sheet>

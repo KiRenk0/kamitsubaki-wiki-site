@@ -41,21 +41,6 @@ function responseHeaders(path) {
 }
 const denied = 'camera=(), microphone=(), geolocation=(), payment=(), usb=()';
 
-test('directory fragments opt out of indexing through headers and robots.txt', () => {
-  for (const locale of supportedLocales) {
-    for (const path of ['directory-fragments/songs', 'directory-fragments/songs/0', 'directory-fragments/songs/0/']) {
-      assert.equal(responseHeaders(`/${locale}/${path}`).get('X-Robots-Tag'), 'noindex');
-      assert.equal(responseHeaders(`/${locale}/${path}`).get('Permissions-Policy'), denied);
-    }
-    for (const path of ['', 'database/', 'contribute/', 'labs/']) {
-      assert.equal(responseHeaders(`/${locale}/${path}`).get('X-Robots-Tag'), null);
-    }
-  }
-  assert.equal(responseHeaders('/foo/en/directory-fragments/songs/0/').get('X-Robots-Tag'), null);
-  const robotsRoute = readFileSync(new URL('../src/pages/robots.txt.ts', import.meta.url), 'utf8');
-  assert.ok(robotsRoute.includes('Disallow: /*/directory-fragments/'));
-});
-
 test('Pages applies the complete map policy only on localized map paths', () => {
   const allowed = denied.replace('geolocation=()', 'geolocation=(self)');
   for (const locale of supportedLocales) {
@@ -67,4 +52,15 @@ test('Pages applies the complete map policy only on localized map paths', () => 
     }
   }
   assert.equal(responseHeaders('/fr/nearby/').get('Permissions-Policy'), denied);
+  for (const locale of ['zh', 'ja', 'en']) {
+    const sourceHeaders = responseHeaders(`/${locale}/editor-source/people/0.json`);
+    assert.equal(sourceHeaders.get('Access-Control-Allow-Origin'), 'https://admin.kamitsubaki.wiki');
+    assert.equal(sourceHeaders.get('Vary'), 'Origin');
+  }
+  const workbenchHeaders = responseHeaders('/_editor/workbench.js');
+  assert.equal(workbenchHeaders.get('Access-Control-Allow-Origin'), 'https://admin.kamitsubaki.wiki');
+  assert.equal(workbenchHeaders.get('Cache-Control'), 'public, max-age=0, must-revalidate');
+  const assetHeaders = responseHeaders('/_editor/assets/app-DA5jD4h2.js');
+  assert.equal(assetHeaders.get('Access-Control-Allow-Origin'), 'https://admin.kamitsubaki.wiki');
+  assert.equal(assetHeaders.get('Cache-Control'), 'public, max-age=31536000, immutable');
 });

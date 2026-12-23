@@ -32,10 +32,10 @@ export const siteFeatures=[
  {id:'knowledge',group:'explore',section:'connections',path:'/contribute/missing/',title:text('资料完善看板','Contribution board','資料整備ボード'),summary:text('找出缺失资料，参与完善档案','Find missing details and improve the archive','不足資料を見つけて記録を補う')},
  {id:'game',group:'labs',path:'/games/memory-corridor',beta:true,title:text('记忆回廊','Memory Corridor','記憶回廊'),summary:text('在像素世界里探索神椿','Explore Kamitsubaki in pixels','ピクセルの神椿を探索')},
  {id:'chat',group:'labs',path:'https://chat.kamitsubaki.wiki/',beta:true,title:text('角色对话','Character chat','キャラクター対話'),summary:text('与角色展开 AI 对话','AI conversations with characters','キャラクターとの AI 対話')},
- {id:'nearby',group:'labs',path:'/nearby/',beta:true,title:text('观测地图','Observer map','観測マップ'),summary:text('查找地区同好群与线下活动，或在地图上看到附近的观测者','Find regional fan groups and offline events, or see nearby observers on a map','地域のファングループやオフラインイベントを探し、近くの観測者を地図で見つける')},
  {id:'passport',group:'labs',path:'/labs/passport/',beta:true,title:passportFeatureTitle,summary:passportFeatureSummary},
  cipherLab,
  {id:'daily',group:'labs',path:'/labs/daily/',beta:true,title:dailyChallengeTitle,summary:dailyChallengeSummary},
+ {id:'nearby',group:'labs',path:'/nearby/',beta:true,title:text('观测地图','Observer map','観測マップ'),summary:text('查找地区同好群与线下活动，或在地图上看到附近的观测者','Find regional fan groups and offline events, or see nearby observers on a map','地域のファングループやオフラインイベントを探し、近くの観測者を地図で見つける')},
 ];
 siteFeatures.push(...archiveFeatureDefinitions.map(([id,section,roadmap,title,summary])=>({id:'archive-'+id,group:'explore',section,path:'/explore/'+id+'/',title,summary})));
 export function featuresFor(locale,group){const companionLocale=locale.startsWith('zh')?'zh':locale;return siteFeatures.filter(item=>!group||item.group===group).map(item=>({...item,title:resolveLocaleCopy(item.title,locale),summary:resolveLocaleCopy(item.summary,locale),href:item.id==='chat'?`${item.path.replace(/\/$/,'')}/${companionLocale}/`:item.path.startsWith('https:')?item.path:`/${locale}${item.path}`}));}

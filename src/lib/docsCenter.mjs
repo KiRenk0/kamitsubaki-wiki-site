@@ -42,6 +42,8 @@ export const bookCopy=(book,locale)=>resolveLocaleCopy({
  ja:{site:{title:'サイト説明書',description:'百科、記事、探索機能の利用方法。'},contribute:{title:'投稿説明書',description:'サイトと GitHub の二経路で、項目・記事・設定資料・年表を投稿。'},develop:{title:'開発説明書',description:'フロントのコンテンツモデル、共通部品、公開連携の範囲。'},repowiki:{title:'コードベース設計百科',description:'システム全体の設計、主要モジュールの責務、データパイプラインと実装詳細の解説。'}},
 },locale)?.[book];
 
+export const bookHref=(book,locale)=>`/${locale}/docs/${book}/`;
+
 function assertPart(part,allowed){if(!allowed.includes(part))throw new Error(`Unknown manual path: ${part}`);}
 function parseManual(source,path){
  const match=source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/u);
@@ -89,7 +91,7 @@ export async function getManualCatalog(locale,{includeBody=false}={}){
  const paths=await getManualPaths();
  const chapters=await Promise.all(paths.map(({book,chapter})=>getManualChapter(book,chapter,locale,{render:false})));
  return manualBooks.map(book=>({
-  id:book,...bookCopy(book,locale),href:`/${locale}/docs/${book}/`,
+  id:book,...bookCopy(book,locale),href:bookHref(book,locale),
   chapters:chapters.filter(item=>item.book===book).sort((a,b)=>a.data.order-b.data.order).map(item=>({
    ...item.data,href:item.href,slug:item.chapter,...includeBody?{body:item.body}:{},
   })),

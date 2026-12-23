@@ -59,7 +59,22 @@ export function initDatabaseBrowse(scope=document) {
     const form=root.querySelector('[data-database-form]');
     const data=root.querySelector('[data-database-record-data]');
     if(!form||!data)return;
-    const {records,facets,copy}=JSON.parse(data.textContent);
+    const parsed=JSON.parse(data.textContent);
+    let records=parsed.records||[];
+    const {facets,copy,recordsUrl}=parsed;
+    const totalCount=Number(parsed.total||records.length);
+    let fullLoaded=!recordsUrl||records.length>=totalCount;
+    let loadingFull=null;
+    const ensureFullRecords=()=>{
+      if(fullLoaded||!recordsUrl)return Promise.resolve(records);
+      if(loadingFull)return loadingFull;
+      loadingFull=fetch(recordsUrl,{headers:{Accept:'application/json'}})
+        .then(res=>{if(!res.ok)throw new Error(`HTTP ${res.status}`);return res.json();})
+        .then(payload=>{if(Array.isArray(payload?.records)){records=payload.records;fullLoaded=true;}return records;})
+        .catch(()=>records)
+        .finally(()=>{loadingFull=null;});
+      return loadingFull;
+    };
     const list=root.querySelector('[data-database-records]');
     const count=root.querySelector('[data-database-count]');
     const more=root.querySelector('[data-database-more]');
@@ -126,13 +141,21 @@ export function initDatabaseBrowse(scope=document) {
       activeFiltersRoot.replaceChildren(...buttons);activeFiltersRoot.hidden=!keys.length;
     };
     const updateCount=()=>{
-      count.textContent=`${copy.shown} ${Math.min(limit,matched.length).toLocaleString(root.dataset.locale)} / ${matched.length.toLocaleString(root.dataset.locale)} ${copy.records}`;
-      more.hidden=matched.length<=limit;
+      const visibleTotal=fullLoaded?matched.length:Math.max(matched.length,totalCount);
+      count.textContent=`${copy.shown} ${Math.min(limit,matched.length).toLocaleString(root.dataset.locale)} / ${visibleTotal.toLocaleString(root.dataset.locale)} ${copy.records}`;
+      more.hidden=fullLoaded?matched.length<=limit:limit>=totalCount;
       empty.hidden=matched.length>0;
       clear.hidden=!['q','type','artist','year','genre','project','collection'].some(key=>state[key]);
     };
+    const hasActiveFilter=()=>['q','type','artist','year','genre','project','collection'].some(key=>state[key]);
+    // Sorting needs every record too, so anything but the server order loads the full catalogue.
+    const needsFullRecords=()=>hasActiveFilter()||Boolean(state.sort&&state.sort!=='catalog');
+    const matchRecords=()=>sortDatabaseRecords(filterDatabaseRecords(records,state),state.sort,root.dataset.locale);
     const apply=(save=false,mode='replace')=>{
-      matched=sortDatabaseRecords(filterDatabaseRecords(records,state),state.sort,root.dataset.locale);
+      if(!fullLoaded&&needsFullRecords()){
+        void ensureFullRecords().then(()=>{if(fullLoaded)apply();});
+      }
+      matched=matchRecords();
       list.replaceChildren(...matched.slice(0,limit).map(record=>renderRecord(record,state.view,copy.imagePending)));
       syncControls();updateCount();renderActiveFilters();
       if(save)saveUrl(mode);
@@ -183,7 +206,11 @@ export function initDatabaseBrowse(scope=document) {
       state[button.dataset.databaseRemoveFilter]='';normalizeType();limit=PAGE_SIZE;apply(true,'push');
       (activeFiltersRoot.querySelector('button')||form.querySelector('input[name=q]')).focus({preventScroll:true});
     });
-    more.addEventListener('click',()=>{
+    more.addEventListener('click',async()=>{
+      if(!fullLoaded){
+        await ensureFullRecords();
+        matched=matchRecords();
+      }
       const start=limit;limit+=PAGE_SIZE;
       const additions=matched.slice(start,limit).map(record=>renderRecord(record,state.view,copy.imagePending));
       list.append(...additions);updateCount();

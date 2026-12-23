@@ -352,12 +352,24 @@ test('manual community events use the administrative index, built-in cities and 
 });
 
 test('the map and sidebar count a multi-day official exhibition once and skip broadcasts', async () => {
+  const jstDay = offset => {
+    const parts = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit'})
+      .formatToParts(new Date(Date.now() + offset * 86_400_000));
+    const pick = type => parts.find(p => p.type === type).value;
+    return `${pick('year')}-${pick('month')}-${pick('day')}`;
+  };
+  const firstDay = jstDay(-1), today = jstDay(0), midDay = jstDay(1), lastDay = jstDay(2);
+  const [y1, m1, d1] = firstDay.split('-').map(Number);
+  const [y2, m2, d2] = lastDay.split('-').map(Number);
+  const expectedRange = y1 === y2
+    ? `${y1}年${m1}月${d1}日 — ${m2}月${d2}日`
+    : `${y1}年${m1}月${d1}日 — ${y2}年${m2}月${d2}日`;
   const items = [
-    officialOccurrence('exhibition-last', '2026-12-14'),
-    officialOccurrence('exhibition-first', '2026-12-09', {status: 'ended'}),
-    officialOccurrence('exhibition-second', '2026-12-10', {status: 'ongoing'}),
-    officialOccurrence('broadcast', '2026-12-11', {title: 'テレビ番組', location: 'テレビ愛知（テレビ放送）'}),
-    officialOccurrence('ended-show', '2026-12-09', {title: 'One-day concert', status: 'ended'}),
+    officialOccurrence('exhibition-last', lastDay),
+    officialOccurrence('exhibition-first', firstDay, {status: 'ended'}),
+    officialOccurrence('exhibition-second', today, {status: 'ongoing'}),
+    officialOccurrence('broadcast', midDay, {title: 'テレビ番組', location: 'テレビ愛知（テレビ放送）'}),
+    officialOccurrence('ended-show', firstDay, {title: 'One-day concert', status: 'ended'}),
   ];
   const {query, close} = harness({
     url: 'https://wiki.example/zh/nearby/?country=JP&subdivision=JP-13',
@@ -371,7 +383,7 @@ test('the map and sidebar count a multi-day official exhibition once and skip br
     assert.equal(query('[data-subdivision="JP-23"]').dataset.eventCount, '0');
     const cards = [...query('[data-group-event-list]').querySelectorAll('.activity-card')];
     assert.deepEqual(cards.map(card => card.dataset.activityId), ['exhibition-first']);
-    assert.equal(cards[0].querySelector('.activity-date').textContent, '2026年12月9日 — 12月14日');
+    assert.equal(cards[0].querySelector('.activity-date').textContent, expectedRange);
     assert.equal(cards[0].querySelector('[data-state="ongoing"]').dataset.state, 'ongoing');
   } finally {
     await close();

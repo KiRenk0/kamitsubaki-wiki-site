@@ -20,7 +20,7 @@ test('all five languages publish the same ordered chapters and local search reco
   const repowiki=books.find(book=>book.id==='repowiki');
   assert.deepEqual(repowiki.chapters.map(chapter=>chapter.order),[1,2,3,4,5,6,7,8,9,10],locale);
   assert.ok(searchDocs(index.entries,'entityRegistry').some(item=>item.href.startsWith(`/${locale}/docs/repowiki/`)),locale);
-  for(const entry of index.entries){assert.ok(entry.href.startsWith(`/${locale}/docs/`));assert.ok(entry.title&&entry.summary&&entry.body);assert.ok(!entry.href.includes('legacy'));}
+  for(const entry of index.entries){assert.ok(entry.href.startsWith(`/${locale}/docs/`));assert.ok(entry.title&&entry.summary&&entry.body&&entry.group);assert.ok(!entry.href.includes('legacy'));}
   const guide=await getManualChapter('contribute','syntax',locale,{render:false});assert.match(guide.body,/:::speech speaker_1/);
   assert.match(guide.body,/@\[youtube\]\(3Wtx6k2vInU/,'Migration must preserve media identifiers inside examples');
   assert.doesNotMatch(guide.body,/blob\/e505ecd93\/docs\/manuals\/contribute\/syntax\//);
