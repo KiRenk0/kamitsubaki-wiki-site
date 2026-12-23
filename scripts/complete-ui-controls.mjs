@@ -4,7 +4,12 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {parse}=require(require.resolve('@astrojs/compiler',{paths:[require.resolve('astro')]}));
 const check=process.argv.includes('--check');
-const root=resolve('src'),exceptions=new Set(['WorkspaceButton.astro','WorkspaceControl.astro']);
+const root=resolve('src');
+const customComponents = new Set([
+ 'WorkspaceButton.astro', 'WorkspaceControl.astro',
+ 'HomeCommandBar.astro', 'HomeAiStage.astro', 'ObserverDashboard.astro',
+ 'HelpTip.astro', 'SupportHero.astro', 'Reader.astro', 'TableOfContents.astro',
+].map(file => resolve(root, 'components', file)));
 const report=[];
 async function files(dir){const result=[];for(const f of await readdir(dir,{withFileTypes:true})){const p=resolve(dir,f.name);if(f.isDirectory())result.push(...await files(p));else if(f.name.endsWith('.astro'))result.push(p);}return result;}
 function openEnd(source,offset){let quote='',depth=0;for(let i=offset;i<source.length;i++){const c=source[i];if(quote){if(c===quote&&source[i-1]!=='\\')quote='';continue;}if(c==='"'||c==="'"||c==='`'){quote=c;continue;}if(c==='{')depth++;else if(c==='}')depth--;else if(c==='>'&&depth===0)return i;}throw Error('Unclosed tag at '+offset+' '+JSON.stringify(source.slice(offset,offset+120)));}
@@ -12,6 +17,7 @@ for(const path of await files(root)){
  if(exceptions.has(basename(path)))continue;
  const source=await readFile(path,'utf8'),{ast}=await parse(source,{position:true});const changes=[];let buttons=0,controls=0;
  function walk(node){
+  if (node.attributes?.some(attribute => attribute.name === 'data-ui-custom')) return;
   const anchor=node.type==='element'&&node.name==='a'&&(node.attributes||[]).some(a=>a.name==='class'&&typeof a.value==='string'&&/(?:^|\s)(?:button|account-button|cg-button|sponsor-button|workspace-button)(?:\s|$)/.test(a.value));
   if(node.type==='element'&&(['button','input','select','textarea'].includes(node.name)||anchor)){
    const attrs=node.attributes||[],type=attrs.find(a=>a.name==='type')?.value;
