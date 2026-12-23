@@ -4,7 +4,7 @@ import { dirname, resolve, relative, extname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
-export const THUMBNAIL_WIDTHS = [96, 192, 480, 960];
+export const THUMBNAIL_WIDTHS = [192, 480, 960];
 const RECIPE = `webp-q78-effort4-auto-orient-v1-sharp${sharp.versions.sharp}`;
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const formats = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.tif', '.tiff', '.gif']);
@@ -82,11 +82,16 @@ export async function generateThumbnails({ root = projectRoot, concurrency = 4, 
       const input = await readFile(path);
       const hash = createHash('sha256').update(RECIPE).update(input).digest('hex').slice(0, 20);
       const cached = previous.recipe === RECIPE && previous.images?.[source];
-      if (cached?.hash === hash && (await Promise.all(cached.variants.map(v => exists(resolve(publicDir, v.src.slice(1)))))).every(Boolean)) {
-        manifest.images[source] = cached;
-        report.cached += 1; report.sourceBytes += cached.bytes;
-        report.thumbnailBytes += cached.variants[0].bytes;
-        continue;
+      if (cached?.hash === hash) {
+        const expectedWidths = [...new Set(THUMBNAIL_WIDTHS.map(w => Math.min(w, cached.width)))];
+        const byWidth = new Map((cached.variants || []).map(v => [v.width, v]));
+        const selected = expectedWidths.map(w => byWidth.get(w)).filter(Boolean);
+        if (selected.length === expectedWidths.length && (await Promise.all(selected.map(v => exists(resolve(publicDir, v.src.slice(1)))))).every(Boolean)) {
+          manifest.images[source] = { ...cached, variants: selected };
+          report.cached += 1; report.sourceBytes += cached.bytes;
+          report.thumbnailBytes += selected[0].bytes;
+          continue;
+        }
       }
       const alreadyGenerated = generatedByHash.get(hash);
       if (alreadyGenerated) {
@@ -132,14 +137,21 @@ export async function generateThumbnails({ root = projectRoot, concurrency = 4, 
   // A restored durable manifest still needs its local copy for imageAssets.mjs.
   if (serialized !== localManifest) await atomicWrite(manifestPath, serialized);
   await atomicWrite(durableManifestPath, serialized);
+  const referencedSrcs = new Set();
   for (const info of Object.values(manifest.images)) {
     for (const variant of info.variants || []) {
+      referencedSrcs.add(variant.src);
       const publicPath = resolve(publicDir, variant.src.slice(1));
       const cachePath = resolve(durableCacheDir, 'files', variant.src.replace(/^\//, ''));
       if (await exists(publicPath) && !(await exists(cachePath))) {
         await mkdir(dirname(cachePath), { recursive: true });
         await copyFile(publicPath, cachePath);
       }
+    }
+  }
+  for (const name of await readdir(outputDir)) {
+    if (!referencedSrcs.has(`/thumbnails/${name}`)) {
+      await rm(resolve(outputDir, name), { force: true });
     }
   }
   log(`[thumbnails] ${report.sources} sources; ${report.generated} generated; ${report.cached} unchanged; ${report.skipped.length} skipped`);

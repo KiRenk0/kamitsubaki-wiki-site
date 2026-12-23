@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {auditMigratedBodies} from '../scripts/v3/body-audit.mjs';
+import {auditMigratedBodies,auditSourceFiles} from '../scripts/v3/body-audit.mjs';
 import {hash} from '../scripts/v3/io.mjs';
 
 const original = '\nOld entry.\n';
@@ -30,4 +30,15 @@ test('the migration gate accepts only the reviewed text and the original baselin
   assert.match((await audit(`${revised}Unreviewed edit.`,[amendment])).errors[0], /Amended body changed/);
   assert.match((await audit(revised,[{...amendment,originalHash:hash('unrelated')}])).errors[0], /Invalid body amendment/);
   assert.match((await audit(revised,[{...amendment,sourceUrls:[]}])).errors[0], /Invalid body amendment/);
+});
+
+test('checks new source files and rejects later changes and duplicate registrations',async()=>{
+ const original='Title\nBody\n';
+ const amendment={path:'src/content/lives/test/en.md',originalHash:null,revisedHash:hash(original),reason:'Add a verified record.',reviewedAt:'2026-12-05',sourceUrls:['https://example.com/source']};
+ const audited=await auditSourceFiles({files:[amendment,amendment],readText:async()=>original.replaceAll('\n','\r\n')});
+ assert.equal(audited.registered,1);
+ assert.equal(audited.errors.length,1);
+ const changed=await auditSourceFiles({files:[amendment],readText:async()=>original+'Unexpected text'});
+ assert.equal(changed.registered,0);
+ assert.deepEqual(changed.errors,['Audited source file changed '+amendment.path]);
 });

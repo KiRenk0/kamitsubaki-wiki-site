@@ -8,219 +8,275 @@ eventType: "oneman-live"
 dateRange:
   start: "2022-08-24"
 venue:
-  name: "日本武道馆"
-  city: "东京"
-  country: "日本"
+  name: 日本武道馆
+  city: 东京
+  country: 日本
   isVirtual: false
+  sourceIds:
+    - official-fukakai-iii-bd
+    - nippon-budokan-access
 headliners:
   - "kaf"
 guestPerformers:
-  - "vwp"
-  - "kafu"
-  - "valis"
-  - "rim"
-  - "harusaruhi"
-  - "isekaijoucho"
-  - "koko"
+  - vwp
+  - kafu
+  - valis
+  - rim
+  - harusaruhi
+  - isekaijoucho
+  - koko
 organizer: "kamitsubaki-studio"
 contentStatus: published
 locale: "zh"
-summary: "史上首位登上日本武道馆举办个人单独公演的虚拟歌手现场，改写数字演艺历史的里程碑之夜。"
+summary: 花譜于 2022 年 8 月 24 日在日本武道馆举行的第三次个人专场。
 startTime: "18:00"
 timeZone: "Asia/Tokyo"
 sources:
-  - title: "花譜 3rd ONE-MAN LIVE「不可解参(狂)」Blu-ray 収録曲"
-    publisher: "花譜 Official Website"
-    url: "https://kaf.kamitsubaki.jp/discography/20230601/213/"
-  - title: "花譜 3rd ONE-MAN LIVE「不可解参（狂）」ライブレポート"
-    publisher: "OTOTOY"
-    url: "https://ototoy.jp/news/108362"
-  - title: "花譜 3rd ONE-MAN LIVE「不可解参（狂）」公演情報"
-    publisher: "KAMITSUBAKI STUDIO"
-    url: "https://fukakai3.kamitsubaki.jp/"
-  - title: "流線形メーデー feat. 可不"
-    publisher: "花譜 Official Website"
-    url: "https://kaf.kamitsubaki.jp/discography/20220713/196/"
+  - title: 3rd ONE-MAN LIVE「不可解参(狂)」Blu-ray · 花譜 Official Website
+    publisher: KAMITSUBAKI STUDIO
+    url: https://kaf.kamitsubaki.jp/discography/20230601/213/
+    id: official-fukakai-iii-bd
+    type: official
+  - id: nippon-budokan-access
+    title: "日本武道館: access and official venue map"
+    url: https://www.nipponbudokan.or.jp/about/access
+    type: official
+    publisher: 日本武道館
+  - title: 花譜 3rd ONE-MAN LIVE「不可解参（狂）」ライブレポート
+    publisher: OTOTOY
+    url: https://ototoy.jp/news/108362
+  - title: 花譜 3rd ONE-MAN LIVE「不可解参（狂）」公演情報
+    publisher: KAMITSUBAKI STUDIO
+    url: https://fukakai3.kamitsubaki.jp/
+  - title: 流線形メーデー feat. 可不
+    publisher: 花譜 Official Website
+    url: https://kaf.kamitsubaki.jp/discography/20220713/196/
 setlist:
   - order: 1
-    songSlug: "kaf-majo"
+    songSlug: kaf-majo
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 03
   - order: 2
-    songSlug: "kaf-originals-track-1688520970"
+    songSlug: kaf-originals-track-1688520970
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 04
   - order: 3
-    songSlug: "kaf-yoru-ga-furiyamu-mae-ni-songs"
+    songSlug: kaf-yoru-ga-furiyamu-mae-ni-songs
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 05
   - order: 4
-    songSlug: "kaf-originals-track-1674704371"
+    songSlug: kaf-originals-track-1674704371
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 07
   - order: 5
-    songSlug: "kaf-originals-track-1688520966"
+    songSlug: kaf-originals-track-1688520966
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 08
   - order: 6
-    title: "命に嫌われている"
+    title: 命に嫌われている
     performers:
-      - "kaf"
-    part: "main"
-    note: "翻唱カンザキイオリ的作品。"
+      - kaf
+    part: main
+    note: 翻唱カンザキイオリ的作品。
+    number: BD 09
   - order: 7
-    songSlug: "kaf-originals-track-1688520967"
+    songSlug: kaf-originals-track-1688520967
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 11
   - order: 8
-    songSlug: "kaf-originals-track-1688524198"
+    songSlug: kaf-originals-track-1688524198
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 12
   - order: 9
-    songSlug: "shi-kaf"
+    songSlug: shi-kaf
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 13
   - order: 10
-    title: "化孵化"
+    title: 化孵化
     performers:
-      - "kaf"
-      - "kafu"
-    part: "main"
-    note: "与可不合唱 sasakure.UK 为可不创作的作品。"
+      - kaf
+      - kafu
+    part: main
+    note: 与可不合唱 sasakure.UK 为可不创作的作品。
+    number: BD 17
   - order: 11
-    songSlug: "kaf-suites-track-1689187750"
+    songSlug: kaf-suites-track-1689187750
     performers:
-      - "kaf"
-      - "kafu"
-    part: "main"
+      - kaf
+      - kafu
+    part: main
+    number: BD 18
   - order: 12
-    songSlug: "kaf-suites-track-1688514096"
+    songSlug: kaf-suites-track-1688514096
     performers:
-      - "kaf"
-    part: "main"
-    note: "与たなか同台。"
+      - kaf
+    part: main
+    note: 与たなか同台。
+    number: BD 21
   - order: 13
-    songSlug: "kaf-suites-track-1688348617"
+    songSlug: kaf-suites-track-1688348617
     performers:
-      - "kaf"
-    part: "main"
-    note: "与大森靖子同台。"
+      - kaf
+    part: main
+    note: 与大森靖子同台。
+    number: BD 22
   - order: 14
-    songSlug: "kaf-originals-track-1674704376"
+    songSlug: kaf-originals-track-1674704376
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 24
   - order: 15
-    title: "K.A.F DISCOTHEQUE"
+    title: K.A.F DISCOTHEQUE
     performers:
-      - "kaf"
-    part: "interlude"
+      - kaf
+    part: interlude
+    number: BD 26
   - order: 16
-    title: "ダンスが僕の恋人"
+    title: ダンスが僕の恋人
     performers:
-      - "kaf"
-    part: "main"
-    note: "翻唱东京 Gegegay 的作品，与该团的 MIKEY 同台。"
+      - kaf
+    part: main
+    note: 翻唱东京 Gegegay 的作品，与该团的 MIKEY 同台。
+    number: BD 27
   - order: 17
-    songSlug: "kaf-suites-track-1688524557"
+    songSlug: kaf-suites-track-1688524557
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
     isDebut: true
-    note: "与ORESAMA同台。"
+    note: 与ORESAMA同台。
+    number: BD 29
   - order: 18
-    title: "神聖革命バーチャルリアリティー"
+    title: 神聖革命バーチャルリアリティー
     performers:
-      - "kaf"
-      - "valis"
-    part: "main"
+      - kaf
+      - valis
+    part: main
+    number: BD 30
   - order: 19
-    songSlug: "isekaijoucho-song-track-1678038939"
+    songSlug: isekaijoucho-song-track-1678038939
     performers:
-      - "kaf"
-      - "isekaijoucho"
-    part: "main"
+      - kaf
+      - isekaijoucho
+    part: main
+    number: BD 34
   - order: 20
-    songSlug: "rim-song-track-1688521748"
+    songSlug: rim-song-track-1688521748
     performers:
-      - "kaf"
-      - "rim"
-    part: "main"
+      - kaf
+      - rim
+    part: main
+    number: BD 35
   - order: 21
-    songSlug: "vwp-song-track-1801409168"
+    songSlug: vwp-song-track-1801409168
     performers:
-      - "kaf"
-      - "harusaruhi"
-    part: "main"
+      - kaf
+      - harusaruhi
+    part: main
+    number: BD 36
   - order: 22
-    songSlug: "vwp-song-track-1708174777"
+    songSlug: vwp-song-track-1708174777
     performers:
-      - "kaf"
-      - "koko"
-    part: "main"
+      - kaf
+      - koko
+    part: main
     isDebut: true
+    number: BD 37
   - order: 23
-    songSlug: "vwp-song-track-1700379460"
+    songSlug: vwp-song-track-1700379460
     performers:
-      - "vwp"
-    part: "main"
+      - vwp
+    part: main
+    number: BD 39
   - order: 24
-    songSlug: "kaf-kako-wo-kurau"
+    songSlug: kaf-kako-wo-kurau
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 43
   - order: 25
-    songSlug: "kaf-originals-track-1687477846"
+    songSlug: kaf-originals-track-1687477846
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 44
   - order: 26
-    songSlug: "kaf-originals-track-1674704367"
+    songSlug: kaf-originals-track-1674704367
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
     isDebut: true
+    number: BD 45
   - order: 27
-    songSlug: "kaf-originals-track-1688351157"
+    songSlug: kaf-originals-track-1688351157
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 47
   - order: 28
-    songSlug: "kaf-originals-track-1674704369"
+    songSlug: kaf-originals-track-1674704369
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
+    number: BD 48
   - order: 29
-    songSlug: "kaf-originals-track-1674704377"
+    songSlug: kaf-originals-track-1674704377
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
     isDebut: true
+    number: BD 49
   - order: 30
-    title: "マイディア"
+    title: マイディア
     performers:
-      - "kaf"
-    part: "main"
+      - kaf
+    part: main
     isDebut: true
-    note: "花譜首次在现场公开由自己作词、作曲的作品。"
+    note: 花譜首次在现场公开由自己作词、作曲的作品。
+    number: BD 51
+setlistStatus: partial
+liveInfo:
+  reports:
+    - title: 3rd ONE-MAN LIVE「不可解参(狂)」Blu-ray · 花譜 Official Website
+      url: https://kaf.kamitsubaki.jp/discography/20230601/213/
+      sourceIds:
+        - official-fukakai-iii-bd
+  access:
+    - title: 日本武道馆官方交通与地图
+      url: https://www.nipponbudokan.or.jp/about/access
+      sourceIds:
+        - nippon-budokan-access
+evidence:
+  - id: recording-excerpt
+    field: setlist
+    sourceIds:
+      - official-fukakai-iii-bd
+    checkedAt: 2026-11-15
+    status: reviewed
+    note: Thirty musical chapters from the official Blu-ray main programme, retaining BD chapter numbers and named guests. MC, interludes and the separately labelled bonus section are excluded. The edited recording does not prove a complete original live set. Ambiguous work versions and different live recordings remain unlinked.
 ---
 
-## 演出现场概述
+## 演出概述
 
-**花譜 3rd ONE-MAN LIVE「不可解参（狂）」**是虚拟歌手 [花譜（KAF）](/zh/artists/vwp/kaf) 于 2022 年 8 月 24 日在**日本武道馆**举办的第三次个人专场公演。
+花譜 3rd ONE-MAN LIVE「不可解参（狂）」于 2022 年 8 月 24 日在日本武道馆举行。官方 Blu-ray 收录本篇、另列的 BONUS TRACK、制作花絮及纪录片。
 
----
+## 曲目范围
 
-## 历史意义与舞台纪实
-
-- **虚拟演艺的历史性突破**：花譜以此公演成为**人类演艺史上首位登上日本传统音乐殿堂“日本武道馆”举办单人专场演唱会的虚拟歌手**，将虚拟演艺从网络屏幕推向了主流最高殿堂；
-- **全息舞美革新**：在武道馆八角形剧场中心，通过 360 度悬浮全息巨幕、实体乐队交响与实时粒子光效联动，完成长达近 3 小时的史诗级演出；
-- **全魔女助阵共振**：[V.W.P](/zh/artists/vwp/vwp) 全员、Kizuna AI 等作为特别嘉宾登台共鸣合唱，被权威日媒评选为虚拟演艺发展的关键分水岭。
+本页按官方 Blu-ray 本篇目录整理 30 个音乐章节，保留 BD 章节号及嘉宾名称。MC、过场及另列的特典段落不在本次摘录内，因此仍标记为部分曲目，不能由剪辑版录像推定原始现场完整顺序。不能确定对应作品版本的曲目仅显示标题。

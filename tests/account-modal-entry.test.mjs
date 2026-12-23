@@ -1,8 +1,8 @@
-import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
 import {JSDOM} from 'jsdom';
 const require=createRequire(import.meta.url),{build}=createRequire(require.resolve('vite'))('esbuild');
 const original=await readFile('src/scripts/accountStore.js','utf8');

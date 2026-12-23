@@ -27,22 +27,63 @@ license:
   sourceUrl: "https://mzh.moegirl.org.cn/zh-hans/大沼Paseri"
   modifications: "早期三语条目整理过该百科的年表及统计。本次已用可核对的官方资料重写。"
 sources:
-  - id: "allt-artist-profile"
-    title: "大沼パセリ - ALLT STUDIO artist profile"
-    url: "https://alltstudio.jp/artist/parsleyonuma/"
-    type: "official"
-  - id: "early-creator-upload"
+  - id: thinkr-studio-reform
+    title: "THINKR: New Studio Announcement"
+    url: https://newstudio.thinkr.jp/
+    type: official
+  - id: kamitsubaki-studio-chronology
+    title: "KAMITSUBAKI STUDIO: studio chronology"
+    url: https://kamitsubaki.jp/what_we_are/
+    type: official
+  - id: allt-artist-profile
+    title: 大沼パセリ - ALLT STUDIO artist profile
+    url: https://alltstudio.jp/artist/parsleyonuma/
+    type: official
+  - id: early-creator-upload
     title: "大沼パセリ: ピーターパン・シンドローム"
-    url: "https://www.youtube.com/watch?v=qUDwRYbssnU"
-    type: "official"
-  - id: "piedpiper-label-reorganization"
+    url: https://www.youtube.com/watch?v=qUDwRYbssnU
+    type: official
+  - id: piedpiper-label-reorganization
     title: "PIEDPIPER: 2026 studio and label reorganization"
-    url: "https://note.com/futashika/n/n4fdca2f7b788"
-    type: "official"
-  - id: "moegirl-previous-article"
-    title: "萌娘百科「大沼パセリ」"
-    url: "https://mzh.moegirl.org.cn/zh-hans/大沼Paseri"
-    type: "external-wiki"
+    url: https://note.com/futashika/n/n4fdca2f7b788
+    type: official
+  - id: moegirl-previous-article
+    title: 萌娘百科「大沼パセリ」
+    url: https://mzh.moegirl.org.cn/zh-hans/大沼Paseri
+    type: external-wiki
+presentation:
+  image: /images/artists/onuma-parsley.jpg
+evidence:
+  - id: reviewed-creator-roles
+    field: roles
+    sourceIds:
+      - allt-artist-profile
+    checkedAt: 2026-11-15
+    status: reviewed
+    note: The official biography documents VOCALOID production from 2017, self-vocal performances and composition/arrangement for other artists. It does not establish an exact first-post day.
+  - id: reviewed-activity
+    field: lifecycle
+    sourceIds:
+      - allt-artist-profile
+    checkedAt: 2026-11-15
+    status: reviewed
+    note: The current official profile and releases show continued activity. The start is recorded at year precision only.
+  - id: surviving-2017-upload
+    field: lifecycle.startedAt
+    sourceIds:
+      - early-creator-upload
+    checkedAt: 2026-12-05
+    status: reviewed
+    note: The artist’s surviving 2017-10-07 upload establishes activity by that date. The proposed earlier NicoNico upload sm31476360 returns 404. Keep the year precision.
+  - id: label-reorganization-scope
+    field: affiliations
+    sourceIds:
+      - piedpiper-label-reorganization
+      - kamitsubaki-studio-chronology
+      - allt-artist-profile
+    checkedAt: 2026-12-05
+    status: reviewed
+    note: The studio chronology and founder distinguish ALLT STUDIO’s 2024 launch from the retirement of the SINSEKAI and ANARCHIC RECORD labels announced in September 2026. The ALLT artist profile confirms current affiliation. Individual transfer and past label signing dates remain unknown.
 ---
 
 ## 概述

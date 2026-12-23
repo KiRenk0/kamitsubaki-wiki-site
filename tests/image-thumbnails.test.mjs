@@ -42,7 +42,7 @@ test('thumbnail generation preserves sources, dimensions, transparency, cache an
   assert.equal(result.skipped.length, 1);
   assert.deepEqual(await readFile(join(images, '花 譜.jpg')), original);
   const first = (await manifest()).images;
-  assert.deepEqual(first['/images/花 譜.jpg'].variants.map(v => v.width), [96, 192, 480, 960]);
+  assert.deepEqual(first['/images/花 譜.jpg'].variants.map(v => v.width), [192, 480, 960]);
   assert.deepEqual(first['/images/花 譜.jpg'].variants, first['/images/same.jpg'].variants);
   const tiny = first['/images/small.png'].variants;
   assert.equal(tiny.length, 1);
@@ -94,7 +94,7 @@ test('EXIF rotation is applied before responsive dimensions are recorded', async
   const entry = JSON.parse(await readFile(join(root, '.cache/image-thumbnails/manifest.json'), 'utf8')).images['/images/rotate.jpg'];
   assert.equal(entry.width, 600); assert.equal(entry.height, 300);
   const output = await sharp(join(root, 'public', entry.variants[0].src)).metadata();
-  assert.equal(output.width, 96); assert.equal(output.height, 48);
+  assert.equal(output.width, 192); assert.equal(output.height, 96);
 });
 
 test('small slots expose only small candidates; high-density displays and originals have safe fallbacks', () => {

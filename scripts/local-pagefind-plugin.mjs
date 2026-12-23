@@ -1,8 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-const FRAGMENT_ROUTE_PATTERN =
-  /^\/pagefind\/(zh|zh-tw|zh-hk|ja|en)\/fragment\/((?:zh|ja|en)_([a-f0-9]{7,64})\.pf_fragment)$/u;
+const PACKED_ROUTE_PATTERN =
+  /^\/pagefind\/(zh|zh-tw|zh-hk|ja|en)\/(fragment|index)\/((?:zh|ja|en)_([a-f0-9]{7,64})\.pf_\2)$/u;
+const PACK_DIRECTORIES = { fragment: 'pagefind-packs', index: 'pagefind-index-packs' };
 
 function contentTypeFor(pathname) {
   if (pathname.endsWith('.js')) return 'text/javascript; charset=utf-8';
@@ -11,13 +12,13 @@ function contentTypeFor(pathname) {
   return 'application/octet-stream';
 }
 
-async function resolvePackedFragment(pathname) {
-  const match = FRAGMENT_ROUTE_PATTERN.exec(pathname);
+async function resolvePackedAsset(pathname) {
+  const match = PACKED_ROUTE_PATTERN.exec(pathname);
   if (!match) return null;
-  const [, locale, fragmentName, hash] = match;
-  const packPath = resolve('dist', 'pagefind-packs', locale, `${hash.slice(0, 2)}.json`);
+  const [, locale, kind, assetName, hash] = match;
+  const packPath = resolve('dist', PACK_DIRECTORIES[kind], locale, `${hash.slice(0, 1)}.json`);
   const pack = JSON.parse(await readFile(packPath, 'utf8'));
-  const encoded = pack?.[fragmentName];
+  const encoded = pack?.[assetName];
   if (typeof encoded !== 'string') return null;
   return Buffer.from(encoded, 'base64');
 }
@@ -40,7 +41,7 @@ function createMiddleware() {
       return;
     } catch {
       try {
-        const unpacked = await resolvePackedFragment(pathname);
+        const unpacked = await resolvePackedAsset(pathname);
         if (unpacked) {
           response.setHeader('Content-Type', 'application/octet-stream');
           response.setHeader('Cache-Control', 'no-store');

@@ -21,15 +21,19 @@ summary: "虚拟魔女现象（V.W.P）五人结成后的首场全量线下单�
 startTime: "18:00"
 timeZone: "Asia/Tokyo"
 sources:
-  - title: "V.W.P 1st ONE-MAN LIVE「現象」ライブレポート・セットリスト"
-    publisher: "SPICE"
-    url: "https://spice.eplus.jp/articles/302326"
-  - title: "V.W.P 1st ONE-MAN LIVE「現象」ライブレポート"
-    publisher: "KAI-YOU"
-    url: "https://kai-you.net/article/83482"
-  - title: "V.W.P 1st ONE-MAN LIVE「現象」開催情報"
-    publisher: "KAMITSUBAKI STUDIO"
-    url: "https://kamitsubaki.jp/news/2022/01/22/1113/"
+  - id: official-phenomenon-2022
+    title: V.W.P 1st ONE-MAN LIVE「現象」
+    url: https://kamitsubaki.jp/event/2022/04/16/1109/
+    type: official
+  - title: V.W.P 1st ONE-MAN LIVE「現象」ライブレポート・セットリスト
+    publisher: SPICE
+    url: https://spice.eplus.jp/articles/302326
+  - title: V.W.P 1st ONE-MAN LIVE「現象」ライブレポート
+    publisher: KAI-YOU
+    url: https://kai-you.net/article/83482
+  - title: V.W.P 1st ONE-MAN LIVE「現象」開催情報
+    publisher: KAMITSUBAKI STUDIO
+    url: https://kamitsubaki.jp/news/2022/01/22/1113/
 setlist:
   - order: 1
     songSlug: "harusaruhi-song-track-1678038919"
@@ -145,6 +149,36 @@ setlist:
     performers:
       - "vwp"
     part: "main"
+evidence:
+  - id: official-live-type
+    field: eventType
+    sourceIds:
+      - official-phenomenon-2022
+    checkedAt: 2026-11-15
+    status: reviewed
+    note: Official event listing identifies this as the first V.W.P ONE-MAN LIVE.
+liveInfo:
+  announcements:
+    - title: V.W.P 1st ONE-MAN LIVE「現象」
+      url: https://kamitsubaki.jp/event/2022/04/16/1109/
+      sourceIds:
+        - official-phenomenon-2022
+  tickets:
+    - name: 最前ブロック（グッズ付き／着席指定）
+      price: JPY 15,000; teens JPY 13,500
+      url: https://kamitsubaki.jp/event/2022/04/16/1109/
+      sourceIds:
+        - official-phenomenon-2022
+    - name: プレミアムエリア（グッズ付き）
+      price: JPY 15,000; teens JPY 13,500
+      url: https://kamitsubaki.jp/event/2022/04/16/1109/
+      sourceIds:
+        - official-phenomenon-2022
+    - name: 一般席
+      price: JPY 8,500; teens JPY 7,000
+      url: https://kamitsubaki.jp/event/2022/04/16/1109/
+      sourceIds:
+        - official-phenomenon-2022
 ---
 
 ## 演出现场概述

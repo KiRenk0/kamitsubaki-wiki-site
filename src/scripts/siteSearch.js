@@ -548,13 +548,13 @@ function initializeSearch(root) {
     }
   };
 
-  const openSearch = async () => {
+  const openSearch = async (trigger) => {
     window.clearTimeout(closeAnimationTimer);
     const wasHidden = root.hidden;
     root.classList.remove('is-closing');
     warmSearchEngine(root.dataset.locale || 'zh');
     if (wasHidden) {
-      previouslyFocused = document.activeElement;
+      previouslyFocused = trigger instanceof HTMLElement ? trigger : document.activeElement;
       root.hidden = false;
       releaseScroll = lockModalScroll();
       try {
@@ -567,7 +567,9 @@ function initializeSearch(root) {
       }
       document.documentElement.classList.add('site-search-open');
     }
-    window.requestAnimationFrame(() => input.focus());
+    window.requestAnimationFrame(() => {
+      if (isOpen()) input.focus();
+    });
 
     await render();
   };
@@ -580,7 +582,7 @@ function initializeSearch(root) {
       event.stopPropagation();
       const menu = trigger.closest('details');
       if (menu instanceof HTMLDetailsElement) menu.open = false;
-      openSearch();
+      openSearch(menu instanceof HTMLDetailsElement ? menu.querySelector('summary') : trigger);
     });
   });
 

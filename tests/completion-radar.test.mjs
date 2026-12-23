@@ -24,7 +24,7 @@ test('index summarizes every entry and keeps only actionable tasks with canonica
 
   assert.equal(index.version, 1);
   assert.equal(index.summary.total, 6);
-  assert.deepEqual(index.summary.tiers, { complete: 2, good: 3, brief: 0, stub: 1 });
+  assert.deepEqual(index.summary.tiers, { complete: 2, good: 2, brief: 1, stub: 1 });
   assert.equal(index.summary.issues['missing-sources'], 3);
   for (const issue of ['stub', 'missing-translation', 'missing-summary', 'missing-credits', 'missing-lyrics-sources', 'missing-image', 'missing-tracks']) {
     assert.equal(index.summary.issues[issue], 1, issue);

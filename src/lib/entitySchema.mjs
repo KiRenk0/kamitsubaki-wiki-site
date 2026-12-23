@@ -1,5 +1,6 @@
 import {authorableRelations} from './entityContract.mjs';
 import {navigationCategories,classificationNodeIds} from './classificationRules.mjs';
+import {validBarcode} from './archiveResearch.mjs';
 /** Schema v2 is the only authored encyclopedia model; no legacy transforms. */
 export function createEntitySchema(z){
  const id=z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -21,6 +22,9 @@ export function createEntitySchema(z){
   debutLiveSlug:id.optional(),debutDate:date.optional(),era:id.optional(),representativeSongs:z.array(id).optional(),
   galleryTag:text.optional(),summary:text.optional(),
  }).strict()).optional();
+ const sourceIds=z.array(text).min(1);
+ const credit=z.object({role:text,entity:id.optional(),name:text.optional(),sourceIds:sourceIds.optional()}).refine(c=>!!(c.entity||c.name),'Credit requires entity or name');
+ const coordinates=z.object({lat:z.number().min(-90).max(90),lng:z.number().min(-180).max(180),sourceIds});
  const base={generated:z.boolean().optional(),generatedFrom:z.string().optional(),generatedFromHash:z.string().optional(),schemaVersion:z.literal(2),id,locale:z.enum(['zh','ja','en','zh-tw','zh-hk']),
   name:text.optional(),title:text.optional(),romanizedName:text.optional(),romanizedTitle:text.optional(),ruby:z.string().optional(),summary:z.string().optional(),aliases:z.array(z.string()).optional(),relations:relations.optional(),sources:z.array(z.object({id:z.string().optional(),title:text,url:url.optional(),type:z.string().optional(),publisher:z.string().optional(),page:z.string().optional(),publishedAt:date.optional()}).strict()).optional(),
   presentation:z.object({image:url.optional(),sortOrder:z.number().optional(),badge:z.string().optional(),theme:z.object({name:z.string().optional(),accentColor:z.string(),mutedColor:z.string().optional(),surfaceColor:z.string().optional(),highlightColor:z.string().optional(),palette:z.array(z.object({label:z.string(),value:z.string()})).optional()}).optional(),morphing:z.object({group:id,slot:z.string(),label:text.optional(),order:z.number().optional()}).optional()}).optional(),
@@ -30,22 +34,30 @@ export function createEntitySchema(z){
   contentStatus:z.enum(['stub','published']).optional(),researchImport:z.object({source:z.string(),sha256:z.string(),importedAt:date}).optional(),
   classification:z.object({primary:id.optional(),additional:z.array(id).optional(),group:id.optional()}).strict().optional(),
   tags:z.array(z.string()).optional(),
+  credits:z.array(credit).optional(),
+  evidence:z.array(z.object({id,field:text,sourceIds,checkedAt:date.optional(),status:z.enum(['unreviewed','reviewed','disputed']).default('unreviewed'),note:z.string().optional()})).optional(),
+  visualHistory:z.array(z.object({id,title:text,date:date.optional(),image:url.optional(),designer:id.optional(),sourceIds,uses:z.array(z.object({entity:id,date:date.optional(),note:z.string().optional()})).optional()})).optional(),
+  sourceHistory:z.array(z.object({id,url,title:text,capturedAt:z.string().datetime(),archiveUrl:url,sourceIds,note:z.string().optional()})).optional(),
  };
  const companionArtist={penlightColor:z.string().regex(/^#[0-9a-f]{6}$/i).optional(),cheerNote:text.optional()};
  const entity=(type,fields)=>z.object({...base,entityType:z.literal(type),...fields}).strict();
- const person={...companionArtist,name:text,romanizedName:text,roles:roles.min(1),lifecycle,affiliations:affiliations.optional()};
+ const person={...companionArtist,name:text,romanizedName:text,roles,lifecycle,affiliations:affiliations.optional()};
  return z.discriminatedUnion('entityType',[
   entity('person',{...person,forms}),entity('virtual-avatar',{...person,forms}),entity('unit',person),
   entity('software-voice',{...companionArtist,forms,name:text,romanizedName:text,voiceEngines:z.array(z.object({engine:text,releaseDate:date.optional()})),relations,commercialLicense:z.object({url:url.optional(),summary:z.string().optional()}).optional(),roles:roles.optional(),lifecycle:lifecycle.optional(),affiliations:affiliations.optional()}),
-  entity('work-track',{title:text,romanizedTitle:text,releaseDate:date.optional(),bpm:z.number().positive().max(400).optional(),duration:z.string().regex(/^\d{1,3}:\d{2}(?::\d{2})?$/).optional(),performers:z.array(z.object({entity:id,role:text})),credits:z.array(z.object({role:text,entity:id.optional(),name:text.optional()}).refine(c=>!!(c.entity||c.name),'Credit requires entity or name')),genres:z.array(z.string()).optional(),media:z.array(z.object({platform:text,type:text,id:z.string().optional(),url:url.optional()})).optional(),lyricsSources:z.array(z.object({label:text,href:url,provider:z.string(),checkedAt:date})).optional()}),
-  entity('work-release',{title:text,romanizedTitle:z.string().optional(),releaseType:z.enum(['album','ep','single','soundtrack','live-album']),releaseDate:date.optional(),primaryArtist:id.optional(),label:id.optional(),catalogNumber:z.string().optional(),duration:z.string().optional(),tracks:z.array(track),editions:z.array(z.object({id,name:text,format:text,catalogNumber:z.string().optional(),bonusItems:z.array(z.string()).optional()})).optional()}),
+  entity('work-track',{title:text,romanizedTitle:text,releaseDate:date.optional(),bpm:z.number().positive().max(400).optional(),duration:z.string().regex(/^\d{1,3}:\d{2}(?::\d{2})?$/).optional(),performers:z.array(z.object({entity:id,role:text})),credits:z.array(credit),genres:z.array(z.string()).optional(),media:z.array(z.object({platform:text,type:text,id:z.string().optional(),url:url.optional()})).optional(),lyricsSources:z.array(z.object({label:text,href:url,provider:z.string(),checkedAt:date})).optional(),
+   versions:z.array(z.object({entity:id,type:z.enum(['cover','remix','live','acoustic','instrumental','alternate']),sourceIds})).optional(),
+   genome:z.object({bpm:z.object({value:z.number().positive().max(1000),sourceIds}).optional(),tags:z.array(z.object({dimension:z.enum(['mood','theme','tempo','style']),value:text,sourceIds})).optional()}).optional()}),
+  entity('work-release',{title:text,romanizedTitle:z.string().optional(),releaseType:z.enum(['album','ep','single','soundtrack','live-album']),releaseDate:date.optional(),primaryArtist:id.optional(),label:id.optional(),catalogNumber:z.string().optional(),duration:z.string().optional(),tracks:z.array(track),editions:z.array(z.object({id,name:text,format:text,catalogNumber:z.string().optional(),barcode:z.string().regex(/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/).optional(),sourceIds:sourceIds.optional(),bonusItems:z.array(z.string()).optional()})).optional()}),
   entity('project',{status:z.enum(['active','completed','frozen']).optional(),subProjects:z.array(z.object({id:id.optional(),entity:id.optional(),name:z.string().optional(),type:z.string().optional(),url:url.optional()})).optional(),releaseDate:date.optional()}),
   entity('organization',{orgType:z.enum(['parent-company','creative-studio','creative-network','record-label','platform']),parentOrg:id.optional()}),
-  entity('live-event',{startTime:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/).optional(),timeZone:z.string().refine(value=>{try{new Intl.DateTimeFormat('en',{timeZone:value});return true;}catch{return false;}},'Expected an IANA time zone').optional(),eventType:z.enum(['oneman-live','joint-live','xr-sinka-live','exhibition','event']),dateRange:z.object({start:date,end:date.optional()}).optional(),venue:z.object({name:text,city:z.string().optional(),country:z.string().optional(),isVirtual:z.boolean().optional()}).optional(),headliners:z.array(id),guestPerformers:z.array(id).optional(),organizer:id.optional(),setlist:z.array(setlistItem).optional()}),
+  entity('live-event',{startTime:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/).optional(),timeZone:z.string().refine(value=>{try{new Intl.DateTimeFormat('en',{timeZone:value});return true;}catch{return false;}},'Expected an IANA time zone').optional(),eventType:z.enum(['oneman-live','joint-live','xr-sinka-live','exhibition','event']),dateRange:z.object({start:date,end:date.optional()}).optional(),venue:z.object({name:text,city:z.string().optional(),country:z.string().optional(),isVirtual:z.boolean().optional(),coordinates:coordinates.optional(),sourceIds:sourceIds.optional()}).optional(),headliners:z.array(id),guestPerformers:z.array(id).optional(),organizer:id.optional(),setlist:z.array(setlistItem).optional(),setlistStatus:z.enum(['partial','complete','unknown']).optional(),
+   liveInfo:z.object({announcements:z.array(z.object({title:text,url,sourceIds})).optional(),tickets:z.array(z.object({name:text,url:url.optional(),price:z.string().optional(),sourceIds})).optional(),goods:z.array(z.object({name:text,url:url.optional(),sourceIds})).optional(),reports:z.array(z.object({title:text,url,sourceIds})).optional(),access:z.array(z.object({title:text,url,sourceIds})).optional()}).optional()}),
   entity('lore-concept',{loreCategory:z.enum(['glossary-term','fictional-resident','geography','concept']),belongToUniverse:id.optional()}),
   entity('editorial-article',{title:text,articleCategory:z.enum(['business','art-philosophy','profile','infrastructure','archival']),author:text.optional(),publishDate:date.optional(),relatedEntities:z.array(id).optional()}),
  ]).superRefine((d,c)=>{
   if(d.contentStatus!=='stub'){
+   if(['person','virtual-avatar','unit'].includes(d.entityType)&&!d.roles.length)c.addIssue({code:'custom',path:['roles'],message:'A published entry requires at least one role'});
    for(const key of ({'work-release':['releaseDate'],'project':['status'],'live-event':['dateRange'],'editorial-article':['author','publishDate']}[d.entityType]||[]))if(d[key]===undefined)c.addIssue({code:'custom',path:[key],message:'Required for published entries'});
   }
   const placement=d.classification;
@@ -57,5 +69,16 @@ export function createEntitySchema(z){
   }
   if(!d.name&&!d.title)c.addIssue({code:'custom',path:['name'],message:'An entity requires a name or title'});
   if(d.entityType==='software-voice'&&!d.relations.some(r=>r.type==='based-on-voice'))c.addIssue({code:'custom',path:['relations'],message:'Voice source required'});
+  const knownSources=new Set((d.sources||[]).map((source,index)=>source.id||'source-'+index));
+  if(knownSources.size!==(d.sources||[]).length)c.addIssue({code:'custom',path:['sources'],message:'Source IDs must be unique'});
+  const inspect=(value,path=[])=>{
+   if(!value||typeof value!=='object')return;
+   for(const [key,item]of Object.entries(value)){
+    if(key==='sourceIds'&&Array.isArray(item)){for(const [index,sourceId]of item.entries())if(!knownSources.has(sourceId))c.addIssue({code:'custom',path:[...path,key,index],message:'Unknown source ID: '+sourceId});}
+    else if(item&&typeof item==='object')inspect(item,[...path,key]);
+   }
+  };
+  inspect(d);
+  for(const [index,edition]of (d.editions||[]).entries())if(edition.barcode&&!validBarcode(edition.barcode))c.addIssue({code:'custom',path:['editions',index,'barcode'],message:'Invalid barcode checksum'});
  });
 }

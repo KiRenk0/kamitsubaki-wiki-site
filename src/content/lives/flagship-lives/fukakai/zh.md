@@ -8,10 +8,17 @@ eventType: "oneman-live"
 dateRange:
   start: "2019-08-01"
 venue:
-  name: "LIQUIDROOM 恵比寿"
-  city: "东京"
-  country: "日本"
+  name: LIQUIDROOM 恵比寿
+  city: 东京
+  country: 日本
   isVirtual: false
+  coordinates:
+    lat: 35.6490399
+    lng: 139.710584
+    sourceIds:
+      - official-liquidroom-access
+  sourceIds:
+    - official-liquidroom-access
 headliners:
   - "kaf"
 organizer: "kamitsubaki-studio"
@@ -21,15 +28,20 @@ summary: "花譜个人演艺生涯的首次单人专场演出，Campfire 众筹�
 startTime: "19:00"
 timeZone: "Asia/Tokyo"
 sources:
-  - title: "花譜 1st ONE-MAN LIVE「不可解」セットリスト"
-    publisher: "JOYSOUND / PR TIMES"
-    url: "https://prtimes.jp/main/html/rd/p/000001467.000004747.html"
-  - title: "花譜 1st ONE-MAN LIVE「不可解」公演情報"
-    publisher: "花譜 Official Website"
-    url: "https://kaf.kamitsubaki.jp/schedule/20190801/565/"
-  - title: "花譜 5th ONE-MAN LIVE「宿声 / 深愛」ライブレポート"
-    publisher: "PANORA"
-    url: "https://panora.tokyo/archives/134557"
+  - id: official-liquidroom-access
+    title: ACCESS · LIQUIDROOM
+    url: https://www.liquidroom.net/access
+    type: official
+    publisher: LIQUIDROOM
+  - title: 花譜 1st ONE-MAN LIVE「不可解」セットリスト
+    publisher: JOYSOUND / PR TIMES
+    url: https://prtimes.jp/main/html/rd/p/000001467.000004747.html
+  - title: 花譜 1st ONE-MAN LIVE「不可解」公演情報
+    publisher: 花譜 Official Website
+    url: https://kaf.kamitsubaki.jp/schedule/20190801/565/
+  - title: 花譜 5th ONE-MAN LIVE「宿声 / 深愛」ライブレポート
+    publisher: PANORA
+    url: https://panora.tokyo/archives/134557
 setlist:
   - order: 1
     songSlug: "shi-kaf"
@@ -146,6 +158,20 @@ setlist:
       - "kaf"
     part: "encore"
     isDebut: true
+liveInfo:
+  access:
+    - title: LIQUIDROOM · official access information
+      url: https://www.liquidroom.net/access
+      sourceIds:
+        - official-liquidroom-access
+evidence:
+  - id: venue-coordinates
+    field: venue.coordinates
+    sourceIds:
+      - official-liquidroom-access
+    checkedAt: 2026-10-13
+    status: reviewed
+    note: Coordinates read from the official access page’s linked Google Maps place marker, not its viewport center.
 ---
 
 ## 演出现场概述

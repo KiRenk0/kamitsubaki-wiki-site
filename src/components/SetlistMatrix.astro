@@ -33,8 +33,8 @@ for (const row of items) {
     </section>
   ))}
 </section>}
-{records.length > 0 && <section class="live-records" aria-labelledby="entry-live-lineage">
-  <h3 id="entry-live-lineage">{copy.lineage} ({records.length})</h3>
+{records.length > 0 && <section class="live-records" aria-labelledby="entry-performances">
+  <h3 id="entry-performances">{copy.lineage} ({records.length})</h3>
   <ol class="lineage" role="list">{records.map(record => <li class="record-row">
     <span class="record-gutter">{record.date && <time datetime={record.date}>{record.date}</time>}</span>
     <div><div class="record-heading">

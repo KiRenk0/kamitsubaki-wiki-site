@@ -42,3 +42,12 @@
 
 /maps/community-groups/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/api/archive/v1/*
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  X-Content-Type-Options: nosniff
+/api/archive/v1/:resource.json
+  Cache-Control: public, max-age=0, must-revalidate
+/api/archive/v1/snapshots/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -84,3 +84,32 @@ export async function auditMigratedBodies({files, moves, amendments, readText}) 
   }
   return {preserved,amended,errors};
 }
+
+const hashPattern=/^[a-f0-9]{64}$/;
+
+function hasReviewMetadata(row){
+ return typeof row?.reason==='string'&&row.reason.trim().length>0
+  &&/^\d{4}-\d{2}-\d{2}$/.test(row.reviewedAt||'')&&Number.isFinite(Date.parse(row.reviewedAt))&&new Date(row.reviewedAt).toISOString().slice(0,10)===row.reviewedAt
+  &&Array.isArray(row.sourceUrls)&&row.sourceUrls.length>0&&row.sourceUrls.every(validSource);
+}
+
+export async function auditSourceFiles({files=[],readText}){
+ const errors=[],seen=new Set();
+ let registered=0;
+ for(const row of files){
+  const path=row?.path;
+  if(typeof path!=='string'||!/^(?:src\/content\/.+\.md|src\/data\/(?:chronicle\/\d{4}\.yml|physical-items\.json))$/u.test(path)
+   ||path.includes('\\')||path.split('/').some(part=>part==='..'||part==='.')
+   ||seen.has(path)||!(row.originalHash===null||hashPattern.test(row.originalHash))
+   ||!hashPattern.test(row.revisedHash)||row.originalHash===row.revisedHash||!hasReviewMetadata(row)){
+   errors.push('Invalid source file amendment '+(path||'(missing path)'));
+   continue;
+  }
+  seen.add(path);
+  try{
+   if(hash((await readText(path)).replaceAll('\r\n','\n'))===row.revisedHash)registered++;
+   else errors.push('Audited source file changed '+path);
+  }catch(error){errors.push('Audited source file unavailable '+path+': '+error.message);}
+ }
+ return {registered,errors};
+}

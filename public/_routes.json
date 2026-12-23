@@ -3,6 +3,7 @@
   "include": [
     "/_AMapService/*",
     "/pagefind/*/fragment/*",
+    "/pagefind/*/index/*",
     "/articles-dynamic-sitemap.xml",
     "/*/articles/read",
     "/*/articles/read/*",

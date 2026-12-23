@@ -588,3 +588,10 @@ html[data-theme='light'] .database-catalog[data-view='grid'] .database-record[da
     transform: none;
   }
 }
+
+.database-sort{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;color:var(--database-muted)}
+.database-sort select{min-width:0;max-width:240px;min-height:var(--ui-hit-target,44px);padding:8px 28px 8px 10px;background:var(--theme-bg);color:var(--theme-fg);border:1px solid var(--database-line);border-radius:var(--ui-radius-control,4px);font:13px/1.5 var(--font-sans)}
+.database-active-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.database-active-filters[hidden]{display:none}
+.database-active-filters button{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:var(--ui-hit-target,44px);padding:8px 12px;border:1px solid var(--database-line);border-radius:var(--ui-radius-control,4px);background:transparent;color:var(--theme-fg);font:12px/1.6 var(--font-sans)}
+.database-active-filters button>span:first-child{overflow-wrap:anywhere;min-width:0}.database-active-filters button svg{flex-shrink:0;width:14px;height:14px}
+@media(max-width:760px){.database-sort{margin-left:0;flex:1 1 100%;justify-content:space-between}.database-sort select{max-width:min(75%,260px);font-size:16px}}
