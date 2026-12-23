@@ -57,9 +57,9 @@ lifecycle:
   startedAt: "2022-10-25"
 voiceEngines:
   - engine: CeVIO AI
-    releaseDate: 2022-10-25
+    releaseDate: "2022-10-25"
   - engine: VOICEPEAK
-    releaseDate: 2024-02-26
+    releaseDate: "2024-02-26"
 sources:
   - id: rime-song-product
     title: "RIME: official CeVIO AI song product"
@@ -103,7 +103,7 @@ evidence:
     field: relations.based-on-voice
     sourceIds:
       - rime-song-product
-    checkedAt: 2026-11-15
+    checkedAt: "2026-11-15"
     status: reviewed
     note: The official product identifies RIM as the original voice source.
   - id: documented-products
@@ -114,7 +114,7 @@ evidence:
       - rime-talk-product
       - rime-talk-release
       - rime-talk-retailer-catalogue
-    checkedAt: 2026-11-15
+    checkedAt: "2026-11-15"
     status: reviewed
     note: The CeVIO AI release is dated 2022-10-25. The VOICEPEAK notice title, publication date and information index say 2024-02-26; its body contains an inconsistent January 25 sentence. The February date is also corroborated by the retailer catalogue. No Synthesizer V release is established.
   - id: design-attribution-review
@@ -123,13 +123,13 @@ evidence:
       - palow-rime-reference-sheets
       - palow-official-profile
       - rime-contest-palow
-    checkedAt: 2026-12-05
+    checkedAt: "2026-12-05"
     status: unreviewed
     note: The official contest names PALOW. as a judge, and earlier reference material corroborates visual work. The reviewed sources do not give a direct credit for design of the original voicebank character.
 visualHistory:
   - id: rime-release-reference-sheets
     title: 裏命发售时设定图
-    date: 2022-10-25
+    date: "2022-10-25"
     sourceIds:
       - palow-rime-reference-sheets
 ---

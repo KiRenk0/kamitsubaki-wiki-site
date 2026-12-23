@@ -58,21 +58,21 @@ evidence:
     field: roles
     sourceIds:
       - allt-artist-profile
-    checkedAt: 2026-11-15
+    checkedAt: "2026-11-15"
     status: reviewed
     note: The official biography documents VOCALOID production from 2017, self-vocal performances and composition/arrangement for other artists. It does not establish an exact first-post day.
   - id: reviewed-activity
     field: lifecycle
     sourceIds:
       - allt-artist-profile
-    checkedAt: 2026-11-15
+    checkedAt: "2026-11-15"
     status: reviewed
     note: The current official profile and releases show continued activity. The start is recorded at year precision only.
   - id: surviving-2017-upload
     field: lifecycle.startedAt
     sourceIds:
       - early-creator-upload
-    checkedAt: 2026-12-05
+    checkedAt: "2026-12-05"
     status: reviewed
     note: The artist’s surviving 2017-10-07 upload establishes activity by that date. The proposed earlier NicoNico upload sm31476360 returns 404. Keep the year precision.
   - id: label-reorganization-scope
@@ -81,7 +81,7 @@ evidence:
       - piedpiper-label-reorganization
       - kamitsubaki-studio-chronology
       - allt-artist-profile
-    checkedAt: 2026-12-05
+    checkedAt: "2026-12-05"
     status: reviewed
     note: The studio chronology and founder distinguish ALLT STUDIO’s 2024 launch from the retirement of the SINSEKAI and ANARCHIC RECORD labels announced in September 2026. The ALLT artist profile confirms current affiliation. Individual transfer and past label signing dates remain unknown.
 ---

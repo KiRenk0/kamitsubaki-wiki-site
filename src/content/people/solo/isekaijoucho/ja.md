@@ -63,7 +63,7 @@ sources:
 visualHistory:
   - id: anima-iv-key-visual
     title: Anima Ⅳ key visual
-    date: 2026-10-09
+    date: "2026-10-09"
     sourceIds:
       - anima-iv-key-visual
 evidence:
@@ -71,7 +71,7 @@ evidence:
     field: visualHistory
     sourceIds:
       - anima-iv-key-visual
-    checkedAt: 2026-12-05
+    checkedAt: "2026-12-05"
     status: reviewed
     note: Date of the public artist announcement containing the image. The image is referenced via the official source.
 ---

@@ -266,7 +266,7 @@ evidence:
     field: setlist
     sourceIds:
       - official-fukakai-iii-bd
-    checkedAt: 2026-11-15
+    checkedAt: "2026-11-15"
     status: reviewed
     note: Thirty musical chapters from the official Blu-ray main programme, retaining BD chapter numbers and named guests. MC, interludes and the separately labelled bonus section are excluded. The edited recording does not prove a complete original live set. Ambiguous work versions and different live recordings remain unlinked.
 ---

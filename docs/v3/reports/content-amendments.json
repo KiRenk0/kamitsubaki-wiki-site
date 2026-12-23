@@ -197,7 +197,7 @@
     {
       "path": "src/content/isotopes/rime/en.md",
       "originalHash": "42bd1640e58b2fed86385159a7c7a89ef26f902b4734b8b0f16ad75a53b72ab8",
-      "revisedHash": "ab139dea514f191a8e7f5861eb8ac9a4c87804e754fde84cff9de0eec7b70a4e",
+      "revisedHash": "cc409d24a4e021861fd54af3a3377bd63f530886c0daaa77cff602c47b9bd8db",
       "reason": "Record the official contest evidence for PALOW.’s documented involvement and retain the unresolved original-design credit.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
@@ -214,7 +214,7 @@
     {
       "path": "src/content/isotopes/rime/ja.md",
       "originalHash": "8adb53d0cda636cdfcd724607addbffad39158a01aa79dd8eb81c8204e7a3f4a",
-      "revisedHash": "a997889197cbf7262d4cb2b07f31334bced022e6a1af41927c16700d59372068",
+      "revisedHash": "57a24c5b7e4a927b5896ebfc221fb08e43d3f32cd290000fe907a4bb473e97b7",
       "reason": "Record the official contest evidence for PALOW.’s documented involvement and retain the unresolved original-design credit.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
@@ -231,7 +231,7 @@
     {
       "path": "src/content/isotopes/rime/zh.md",
       "originalHash": "38cf07f329a842762b02a8652fae4ef6d8f31aab9c7d11da480583d2c55b3c19",
-      "revisedHash": "776fe4254029ce31ba125fd3e183cd80b25e84934b70f19ac0c986237d76f015",
+      "revisedHash": "8f72ce228db4ec4a76b61eb99aeb1a286752f8a0c7657424f8d0dcca03dcdfd3",
       "reason": "Record the official contest evidence for PALOW.’s documented involvement and retain the unresolved original-design credit.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
@@ -752,7 +752,7 @@
     {
       "path": "src/content/people/creators/onuma-parsley/en.md",
       "originalHash": "d80223f3f2bdedf1512525d881728e2702284d5abb6e067a65f0a87fcdb8195d",
-      "revisedHash": "4a3b4b08f4d9d5df28a0b6c889480055008cde1fb26c04275930a60b805fe16e",
+      "revisedHash": "b868f9e6b4c0be6ef138cc64d272762597d00670c60f5adb71a3ccfd05281831",
       "reason": "Credit the previously adapted Moegirlpedia chronology, replace unsupported biography details, and record the first surviving evidence and label reorganization.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
@@ -767,7 +767,7 @@
     {
       "path": "src/content/people/creators/onuma-parsley/ja.md",
       "originalHash": "74931620b388a67311b5b31ce2762cb6cd280467b534ec0fd9e451f516c06cdc",
-      "revisedHash": "b801a23e761f4a4d4de71525d50f12671cbd80f5bf00efcb51c2c9caa1bb0cd9",
+      "revisedHash": "8cff5ef9155f95303c71ec5cf3f3dd0e6afde840ba733116da11647f32dc921b",
       "reason": "Credit the previously adapted Moegirlpedia chronology, replace unsupported biography details, and record the first surviving evidence and label reorganization.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
@@ -782,7 +782,7 @@
     {
       "path": "src/content/people/creators/onuma-parsley/zh.md",
       "originalHash": "388bbdd33328df44a6aab6f2a95fb9bb7bda2e7f1f3d73545ce64d27bb0c0e78",
-      "revisedHash": "2a1e72d8f2d85ac06a959ce90ab042c13b61637a79939b10228c2eba41bbb65e",
+      "revisedHash": "a5a4dced800f791b1c3db1bcd87cd388c8e3047b13d14203327b86bcf49be469",
       "reason": "Credit the previously adapted Moegirlpedia chronology, replace unsupported biography details, and record the first surviving evidence and label reorganization.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
@@ -797,7 +797,7 @@
     {
       "path": "src/content/people/solo/isekaijoucho/en.md",
       "originalHash": "b6881574d763f607014addd67aeb2139ae75bea6fdc9d625f373db128a212303",
-      "revisedHash": "3534ed41f236aa038516c13aa4a646120b8dc6b631df0ad319385c04a0e018f3",
+      "revisedHash": "c534010e6683ed3746e8646778a4a78a943532b31470ac58ed9d7579daae3eb7",
       "reason": "Add the publication date of the Anima IV key visual from the artist’s announcement.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
@@ -807,7 +807,7 @@
     {
       "path": "src/content/people/solo/isekaijoucho/ja.md",
       "originalHash": "bc3ab8673d959f00912f9365df56e55256f4159bda315729d4352a813f1d7efb",
-      "revisedHash": "c2f4ee848b6559bb9b6e091e68e77ef6f6b104b1be4edd0c158c27b2de1776f1",
+      "revisedHash": "fd4f3b78851b33b0961d750747078d20e343cd77b27bb7ba1eeaf61f78cf3e75",
       "reason": "Add the publication date of the Anima IV key visual from the artist’s announcement.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [
@@ -817,7 +817,7 @@
     {
       "path": "src/content/people/solo/isekaijoucho/zh.md",
       "originalHash": "9baa0c68cb685544dbfe38c08c015c88f37e8de97f90bf2d6180cc8b8c73a33b",
-      "revisedHash": "74cffbc693e72be2903da1392835af99e5c0f98b7ebe298b0758cc2cd397e6df",
+      "revisedHash": "77f51e3a9cf91ab5a2ca7418c20bd4740b8b4574da6c10da5b029a6135db7c64",
       "reason": "Add the publication date of the Anima IV key visual from the artist’s announcement.",
       "reviewedAt": "2026-12-05",
       "sourceUrls": [

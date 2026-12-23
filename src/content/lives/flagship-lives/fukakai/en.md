@@ -167,7 +167,7 @@ evidence:
     field: venue.coordinates
     sourceIds:
       - official-liquidroom-access
-    checkedAt: 2026-10-13
+    checkedAt: "2026-10-13"
     status: reviewed
     note: Coordinates read from the official access page’s linked Google Maps place marker, not its viewport center.
 ---
