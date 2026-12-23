@@ -3,7 +3,10 @@ import Icon from './Icon.astro';
 import {featuresFor} from '../lib/siteFeatures.mjs';
 import WorkspaceLinkCard from './WorkspaceLinkCard.astro';
 const {locale='zh'}=Astro.props;
-const paths=featuresFor(locale,'explore');
+// A short starting set; the explore page linked in the header lists every destination.
+const startIds=['stories','chronicle','gallery','archive-music','archive-atlas','archive-statistics','archive-observatory','archive-ask'];
+const features=featuresFor(locale,'explore');
+const paths=startIds.map(id=>features.find(item=>item.id===id)!);
 const section=featuresFor(locale,'main').find(item=>item.id==='explore')!;
 ---
 <section id="explore" class="home-explore relative mx-auto max-w-7xl border-b border-[rgb(var(--theme-fg-rgb)/0.1)] px-4 py-20 ui-crosshair bl br sm:px-6 sm:py-28">

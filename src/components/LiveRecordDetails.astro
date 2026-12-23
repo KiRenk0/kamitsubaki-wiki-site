@@ -8,7 +8,7 @@ const {entry,registry,locale}=Astro.props as {entry:ResolvedEntity;registry:Enti
 const r=liveArchiveRecord(entry,registry,locale),c=archiveCopy(locale);
 ---
 <section class="live-record-details" data-live-details>
-  <div class="live-record-link"><ContextAction href={`/${locale}/explore/lives/`} tone="quiet">{c.live.browse} ↗</ContextAction></div>
+  <div class="live-record-link"><ContextAction href={`/${locale}/explore/lives/`} tone="quiet">{c.live.browse}</ContextAction></div>
   <dl class="live-record-facts">
     <dt>{c.dates}</dt><dd>{r.date||c.unknownDate}{r.endDate&&r.endDate!==r.date?` — ${r.endDate}`:''}</dd>
     {r.venue&&<><dt>{c.venue}</dt><dd>{r.venue}{r.location?` · ${r.location}`:''} · {c.live.modes[r.mode]}</dd></>}
@@ -16,7 +16,7 @@ const r=liveArchiveRecord(entry,registry,locale),c=archiveCopy(locale);
   </dl>
   {r.needsSetlist&&<ReaderDisclosure id="entry-setlist" title={c.live.setlist} count={0}>
     <p class="live-record-note">{c.live.noSetlistNote}</p>
-    {r.editHref&&<ContextAction href={r.editHref} tone="quiet">{c.live.add} →</ContextAction>}
+    {r.editHref&&<ContextAction href={r.editHref} tone="quiet">{c.live.add}</ContextAction>}
   </ReaderDisclosure>}
 </section>
 <style>
