@@ -80,7 +80,7 @@
     "@uppy/status-bar": "6.0.0",
     "@uppy/xhr-upload": "6.0.1",
     "@vitalets/google-translate-api": "^9.2.1",
-    "astro": "latest",
+    "astro": "6.4.8",
     "dexie": "4.4.6",
     "dompurify": "^3.5.1",
     "eventsource-parser": "3.0.6",
