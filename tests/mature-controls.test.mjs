@@ -27,7 +27,7 @@ test('the mature controls migration respects custom components and marked subtre
   const withExample = check();
   assert.equal(withExample.status, 1, withExample.stderr);
   assert.deepEqual(JSON.parse(withExample.stdout).report, [
-    { file: join('src', 'components', 'Example.astro'), buttons: 1, controls: 0 },
+    { file: 'src/components/Example.astro', buttons: 1, controls: 0 },
   ]);
   const migration = spawnSync(process.execPath, [script], { cwd, encoding: 'utf8' });
   assert.equal(migration.status, 0, migration.stdout + migration.stderr);
