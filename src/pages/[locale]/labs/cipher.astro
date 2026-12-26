@@ -1,0 +1,68 @@
+---
+import WorkspaceLayout from '../../../layouts/WorkspaceLayout.astro';
+import WorkspaceControl from '../../../components/WorkspaceControl.astro';
+import WorkspaceButton from '../../../components/WorkspaceButton.astro';
+import CipherTool from '../../../components/CipherTool.astro';
+import { supportedLocales } from '../../../lib/i18n.mjs';
+import { validateCipherArchive, cipherTools } from '../../../lib/cipherVault.mjs';
+import { cipherCopy } from '../../../lib/cipherCopy.mjs';
+import { featureText } from '../../../lib/featureData.mjs';
+import { getEntityRegistry } from '../../../lib/entityRegistry.mjs';
+import { cipherVaultPath } from '../../../lib/labsNavigation.mjs';
+
+export function getStaticPaths() {
+  return supportedLocales.map(locale => ({params:{locale}}));
+}
+const archives = Object.entries(import.meta.glob('../../../data/cipher-archives/*.json', {eager:true, import:'default'}))
+  .sort(([a],[b]) => a < b ? -1 : Number(a > b)).map(([,archive]) => validateCipherArchive(archive));
+const { locale = 'zh' } = Astro.params;
+const c = cipherCopy(locale);
+const registry = archives.length ? await getEntityRegistry() : undefined;
+const local = (value: unknown) => String(featureText(value as Record<string,string>, locale));
+---
+<WorkspaceLayout locale={locale} path={cipherVaultPath} title={c.title} intro={c.intro} backHref={`/${locale}/labs/`} backLabel={c.back}>
+  <div data-cipher-vault data-incorrect={c.incorrect} data-invalid={c.invalid}>
+    {archives.length > 0 ? <label class="cipher-toggle"><WorkspaceControl type="checkbox" data-cipher-all/> {c.all}</label>
+      : <p class="archive-empty">{c.empty}</p>}
+    {archives.map(archive => <section class="archive" id={archive.id}>
+      <h2>{local(archive.title)}</h2><p>{local(archive.era)} · {archive.status === 'resolved' ? c.resolved : c.observing}</p>
+      {archive.relatedEntities.map((id: string) => {
+        const entry = registry?.resolveEntity(id, locale);
+        return entry && <p><a href={entry.url}>{entry.data.title || entry.data.name || id}</a></p>;
+      })}
+      {archive.stages.map((stage: any, index: number) => <section data-cipher-stage data-phrase={stage.passphrase}>
+        <details open><summary>{index + 1}. {c.clue}</summary><p>{local(stage.clue)}</p></details>
+        <details><summary>{c.hint}</summary><p>{local(stage.hint)}</p>
+          <CipherTool locale={locale} tool={stage.toolType} config={stage.toolConfig}/>
+        </details>
+        <details><summary>{c.deduction}</summary><ol class="deduction">{stage.deductionSteps.map((step: unknown) => <li>{local(step)}</li>)}</ol></details>
+        <details><summary>{c.passphrase}</summary>
+          <form><label>{c.passphrase} <WorkspaceControl name="phrase" type="text" required maxlength="128" autocomplete="off"/></label>
+            <WorkspaceButton type="submit">{c.check}</WorkspaceButton><output aria-live="polite"/></form>
+        </details>
+        <details><summary>{c.reveal}</summary><p>{local(stage.unlockedLore)}</p></details>
+      </section>)}
+    </section>)}
+    <section class="cipher-workbench" aria-labelledby="cipher-workbench-title">
+      <h2 id="cipher-workbench-title">{c.workbench}</h2>
+      <div class="cipher-workbench-tools">
+        {cipherTools.map(tool => <CipherTool locale={locale} tool={tool} workbench/>)}
+      </div>
+    </section>
+  </div>
+</WorkspaceLayout>
+<script>
+  import '../../../scripts/cipherVault.js';
+</script>
+<style>
+  .archive,[data-cipher-stage] {margin-block:1rem;padding:1rem;border:1px solid var(--workspace-line);border-radius:var(--obs-radius-card)}
+  .archive-empty {margin:0;padding:1rem;border:1px solid var(--workspace-line);border-radius:var(--obs-radius-card);background:var(--workspace-surface)}
+  h2 {margin:0 0 .65rem;font:600 1.3rem/1.45 var(--font-serif)}
+  .cipher-workbench {margin-block-start:1.5rem}
+  .cipher-workbench-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  @media (max-width:46rem) {.cipher-workbench-tools {grid-template-columns:minmax(0,1fr)}}
+  .deduction {list-style:decimal;padding-inline-start:1.4rem;display:grid;gap:.35rem}
+  .cipher-toggle {display:inline-flex;align-items:center;gap:.5rem}
+  .cipher-toggle :global(input) {width:1.05rem;height:1.05rem;flex:none}
+  summary {cursor:pointer;padding:.35rem 0}
+</style>

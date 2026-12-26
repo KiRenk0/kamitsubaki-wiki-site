@@ -1,8 +1,8 @@
-import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { installDetailsMotion } from '../src/lib/detailsMotion.mjs';
 

@@ -9,6 +9,12 @@ events:
       zh:
         title: "【空爽】CIEL&Soodaによる新バーチャルユニット・空爽 デビュー曲「透明流星ラプソディ」リリース"
         summary: "【空爽】CIEL&Soodaによる新バーチャルユニット・空爽 デビュー曲「透明流星ラプソディ」リリース"
+      ja:
+        title: "新ユニット「空爽」（CIEL×Sooda）がデビュー曲を公開"
+        summary: "1月14日、CIELとSoodaによる新バーチャルユニット「空爽」がデビュー曲「透明流星ラプソディ」をリリースした。"
+      en:
+        title: "New unit KUUSOU (CIEL & Sooda) releases debut single"
+        summary: "On January 14, new virtual unit KUUSOU—formed by CIEL and Sooda—released its debut song \"Toumei Ryuusei Rhapsody\"."
     tracks:
       - "music-live"
     eventTypes:
@@ -20,6 +26,9 @@ events:
       - entity: "ciel"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/01/14/9817/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -32,6 +41,12 @@ events:
       zh:
         title: "【少女革命計画】少女革命計画  × 岡田美術館  「少女革命計画×岡田美術館 ー絢爛革命 心・罪ー」 開催決定"
         summary: "【少女革命計画】少女革命計画  × 岡田美術館  「少女革命計画×岡田美術館 ー絢爛革命 心・罪ー」 開催決定"
+      ja:
+        title: "少女革命計画 × 岡田美術館コラボ企画が開催決定"
+        summary: "1月17日、「少女革命計画×岡田美術館 ー絢爛革命 心・罪ー」の開催が発表された。"
+      en:
+        title: "Girls Revolution Project x Okada Museum of Art collab announced"
+        summary: "On January 17, the collaboration exhibition \"Girls Revolution Project x Okada Museum of Art: Kenran Kakumei Shin/Zai\" was announced."
     tracks:
       - "project-verse"
     eventTypes:
@@ -39,6 +54,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/01/17/9849/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -51,6 +69,12 @@ events:
       zh:
         title: "神椿ゲームタイトルを無料で遊べるイベントを2月14日(土)・15日(日) 新宿で開催"
         summary: "神椿ゲームタイトルを無料で遊べるイベントを2月14日(土)・15日(日) 新宿で開催"
+      ja:
+        title: "新宿で神椿ゲーム作品の無料体験イベントを開催"
+        summary: "2月12日、2月14日・15日に新宿で神椿ゲームタイトルを無料で遊べるイベントを開催すると発表した。"
+      en:
+        title: "Free Kamitsubaki game showcase in Shinjuku announced"
+        summary: "On February 12, a free-to-play event for Kamitsubaki game titles in Shinjuku on February 14–15 was announced."
     tracks:
       - "project-verse"
     eventTypes:
@@ -58,6 +82,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/02/12/10194/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -70,6 +97,12 @@ events:
       zh:
         title: "【理芽】理芽展 開催決定"
         summary: "【理芽】理芽展 開催決定"
+      ja:
+        title: "「理芽展」の開催が決定"
+        summary: "2月17日、理芽の展示イベント「理芽展」の開催が発表された。"
+      en:
+        title: "RIM’s solo exhibition \"RIM Exhibition\" announced"
+        summary: "On February 17, RIM announced her solo exhibition event, \"RIM Exhibition\"."
     tracks:
       - "music-live"
     eventTypes:
@@ -79,6 +112,9 @@ events:
       - entity: "rim"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/02/17/10262/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -91,6 +127,12 @@ events:
       zh:
         title: "【花譜】展示イベント「奇跡は地続き、ぼくらの現在地〜花譜展5〜」開催決定"
         summary: "【花譜】展示イベント「奇跡は地続き、ぼくらの現在地〜花譜展5〜」開催決定"
+      ja:
+        title: "花譜展5「奇跡は地続き、ぼくらの現在地」開催決定"
+        summary: "2月21日、花譜の展示イベント「奇跡は地続き、ぼくらの現在地〜花譜展5〜」の開催が発表された。"
+      en:
+        title: "KAF announces 5th exhibition \"Kaf-ten 5\""
+        summary: "On February 21, KAF announced her fifth exhibition event, \"Kiseki wa Jitsuzuki, Bokura no Genzaichi ~Kaf-ten 5~\"."
     tracks:
       - "music-live"
     eventTypes:
@@ -100,6 +142,9 @@ events:
       - entity: "kaf"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/02/21/10300/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -112,6 +157,12 @@ events:
       zh:
         title: "【ゲーム】新作ボードゲーム 『KAMITSUBAKI FES Star Reach WARS』 2026年10月 発売決定"
         summary: "【ゲーム】新作ボードゲーム 『KAMITSUBAKI FES Star Reach WARS』 2026年10月 発売決定"
+      ja:
+        title: "新作ボードゲーム『KAMITSUBAKI FES Star Reach WARS』発表"
+        summary: "3月13日、新作ボードゲーム『KAMITSUBAKI FES Star Reach WARS』の2026年10月発売が発表された。"
+      en:
+        title: "Board game \"KAMITSUBAKI FES Star Reach WARS\" set for Oct 2026"
+        summary: "On March 13, new board game KAMITSUBAKI FES Star Reach WARS was announced for an October 2026 release."
     tracks:
       - "project-verse"
     eventTypes:
@@ -119,6 +170,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/03/13/10475/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -131,6 +185,12 @@ events:
       zh:
         title: "【ANMC】少女バイク旅ADV『ガールズメイドプディング』 1周年記念セール&コラボカフェ開催決定"
         summary: "【ANMC】少女バイク旅ADV『ガールズメイドプディング』 1周年記念セール&コラボカフェ開催決定"
+      ja:
+        title: "『ガールズメイドプディング』1周年セール＆カフェコラボ決定"
+        summary: "3月20日、ANMCのADV『ガールズメイドプディング』の1周年記念セールとコラボカフェ開催が発表された。"
+      en:
+        title: "Girls Made Pudding 1st anniversary sale & cafe collab announced"
+        summary: "On March 20, ANMC announced a first-anniversary sale and collaboration cafe for Girls Made Pudding."
     tracks:
       - "music-live"
     eventTypes:
@@ -140,6 +200,9 @@ events:
       - entity: "anmc"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/03/20/10546/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -152,6 +215,12 @@ events:
       zh:
         title: "【Empty old City】Empty old City 2nd ALBUM「Strings in Owl」 4月22日(水)にリリース決定"
         summary: "【Empty old City】Empty old City 2nd ALBUM「Strings in Owl」 4月22日(水)にリリース決定"
+      ja:
+        title: "Empty old City 2ndアルバム「Strings in Owl」4月発売決定"
+        summary: "3月29日、Empty old Cityの2ndアルバム「Strings in Owl」を4月22日にリリースすると発表した。"
+      en:
+        title: "Empty old City announces 2nd album \"Strings in Owl\" for April 22"
+        summary: "On March 29, Empty old City announced its second album, \"Strings in Owl\", for release on April 22."
     tracks:
       - "music-live"
     eventTypes:
@@ -161,6 +230,9 @@ events:
       - entity: "empty-old-city"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/03/29/10609/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -173,6 +245,12 @@ events:
       zh:
         title: "【梓川】梓川、トイズファクトリーからのメジャー1stデジタルシングル「Navy」をリリース&MV公開"
         summary: "【梓川】梓川、トイズファクトリーからのメジャー1stデジタルシングル「Navy」をリリース&MV公開"
+      ja:
+        title: "梓川メジャー1stシングル「Navy」配信＆MV公開"
+        summary: "4月8日、梓川がトイズファクトリーからのメジャー1stデジタルシングル「Navy」をリリースしMVを公開した。"
+      en:
+        title: "Azsagawa releases major debut digital single \"Navy\" and MV"
+        summary: "On April 8, Azsagawa released his major-label first digital single \"Navy\" under TOY’S FACTORY alongside its music video."
     tracks:
       - "music-live"
     eventTypes:
@@ -180,6 +258,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/04/08/10705/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -192,6 +273,12 @@ events:
       zh:
         title: "【少女革命計画】少女革命計画、セルフフォトブース「Photomatic」とのコラボレーション決定"
         summary: "【少女革命計画】少女革命計画、セルフフォトブース「Photomatic」とのコラボレーション決定"
+      ja:
+        title: "少女革命計画 × セルフ写真館「Photomatic」コラボ決定"
+        summary: "4月9日、少女革命計画とセルフフォトブース「Photomatic」のコラボレーションが決定した。"
+      en:
+        title: "Girls Revolution Project x Photomatic collaboration announced"
+        summary: "On April 9, a collaboration between Girls Revolution Project and self-photo booth brand Photomatic was announced."
     tracks:
       - "project-verse"
     eventTypes:
@@ -199,6 +286,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/04/09/10712/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -211,6 +301,12 @@ events:
       zh:
         title: "【春猿火】春猿火 Remix Album「GLITCH STAGE」 6月24日(水)発売決定"
         summary: "【春猿火】春猿火 Remix Album「GLITCH STAGE」 6月24日(水)発売決定"
+      ja:
+        title: "春猿火リミックスアルバム「GLITCH STAGE」6月発売決定"
+        summary: "4月10日、春猿火のRemix Album「GLITCH STAGE」を6月24日に発売すると発表した。"
+      en:
+        title: "HARUSARUHI announces remix album \"GLITCH STAGE\" for June 24"
+        summary: "On April 10, HARUSARUHI announced her remix album \"GLITCH STAGE\" for release on June 24."
     tracks:
       - "music-live"
     eventTypes:
@@ -220,6 +316,9 @@ events:
       - entity: "harusaruhi"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/04/10/10724/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -232,6 +331,12 @@ events:
       zh:
         title: "【Empty old City】Empty old City 2nd Album 『Strings in Owl』リリース"
         summary: "【Empty old City】Empty old City 2nd Album 『Strings in Owl』リリース"
+      ja:
+        title: "Empty old City 2ndアルバム『Strings in Owl』リリース"
+        summary: "4月22日、Empty old Cityの2nd Album『Strings in Owl』が発売された。"
+      en:
+        title: "Empty old City releases 2nd album \"Strings in Owl\""
+        summary: "On April 22, Empty old City officially released its second album, \"Strings in Owl\"."
     tracks:
       - "music-live"
     eventTypes:
@@ -241,6 +346,9 @@ events:
       - entity: "empty-old-city"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/04/22/10803/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -253,6 +361,12 @@ events:
       zh:
         title: "【少女革命計画】神椿渋谷戦線2026 少女革命計画 2nd LIVE 『Revolutio』8月8日(土)開催決定！"
         summary: "【少女革命計画】神椿渋谷戦線2026 少女革命計画 2nd LIVE 『Revolutio』8月8日(土)開催決定！"
+      ja:
+        title: "少女革命計画 2nd LIVE『Revolutio』8月開催決定"
+        summary: "5月3日、「神椿渋谷戦線2026 少女革命計画 2nd LIVE『Revolutio』」を8月8日に開催すると発表した。"
+      en:
+        title: "Girls Revolution Project 2nd live \"Revolutio\" set for August 8"
+        summary: "On May 3, Girls Revolution Project announced its 2nd live concert, \"Revolutio\", as part of Kamitsubaki Shibuya Front 2026 on August 8."
     tracks:
       - "project-verse"
       - "music-live"
@@ -261,6 +375,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/05/03/10908/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -273,6 +390,12 @@ events:
       zh:
         title: "【少女革命計画】「少女革命計画」アニメイトフェアが 6月5日(金)より開催決定"
         summary: "【少女革命計画】「少女革命計画」アニメイトフェアが 6月5日(金)より開催決定"
+      ja:
+        title: "「少女革命計画」アニメイトフェア開催決定"
+        summary: "5月3日、6月5日より「少女革命計画」のアニメイトフェアを開催すると発表した。"
+      en:
+        title: "Girls Revolution Project Animate Fair announced for June 5"
+        summary: "On May 3, an Animate fair for Girls Revolution Project starting June 5 was announced."
     tracks:
       - "project-verse"
     eventTypes:
@@ -280,6 +403,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/05/03/10917/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -292,6 +418,12 @@ events:
       zh:
         title: "【Empty old City】Empty old City 2nd ONE-MAN LIVE 追加公演「Strings in Owl //:echo://」開催決定"
         summary: "【Empty old City】Empty old City 2nd ONE-MAN LIVE 追加公演「Strings in Owl //:echo://」開催決定"
+      ja:
+        title: "Empty old City 2ndワンマン追加公演「//:echo://」開催決定"
+        summary: "5月8日、Empty old City 2nd ONE-MAN LIVEの追加公演「Strings in Owl //:echo://」開催が発表された。"
+      en:
+        title: "Empty old City announces encore show \"Strings in Owl //:echo://\""
+        summary: "On May 8, Empty old City announced an additional performance, \"Strings in Owl //:echo://\", for its 2nd one-man live."
     tracks:
       - "music-live"
     eventTypes:
@@ -301,6 +433,9 @@ events:
       - entity: "empty-old-city"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/05/08/10992/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -313,6 +448,12 @@ events:
       zh:
         title: "KAMITSUBAKI WARS 2026 神椿横浜戦線 at パシフィコ横浜 9月5日(土)・6日(日)開催決定！"
         summary: "KAMITSUBAKI WARS 2026 神椿横浜戦線 at パシフィコ横浜 9月5日(土)・6日(日)開催決定！"
+      ja:
+        title: "「KAMITSUBAKI WARS 2026 神椿横浜戦線」開催決定"
+        summary: "5月12日、9月5日・6日にパシフィコ横浜で「KAMITSUBAKI WARS 2026 神椿横浜戦線」を開催すると発表した。"
+      en:
+        title: "\"KAMITSUBAKI WARS 2026 Yokohama Front\" set for Sept 5–6"
+        summary: "On May 12, KAMITSUBAKI announced \"KAMITSUBAKI WARS 2026 Yokohama Front\" at Pacifico Yokohama on September 5 and 6."
     tracks:
       - "music-live"
     eventTypes:
@@ -320,6 +461,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/05/12/11008/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -332,6 +476,12 @@ events:
       zh:
         title: "【空爽】KUUSOU VIRTUAL MINI LIVE『空爽パレット』開催決定"
         summary: "【空爽】KUUSOU VIRTUAL MINI LIVE『空爽パレット』開催決定"
+      ja:
+        title: "空爽バーチャルミニライブ『空爽パレット』開催決定"
+        summary: "6月10日、空爽によるKUUSOU VIRTUAL MINI LIVE『空爽パレット』の開催が発表された。"
+      en:
+        title: "KUUSOU announces virtual mini-live \"KUUSOU Palette\""
+        summary: "On June 10, KUUSOU announced its virtual mini-live concert, \"KUUSOU Palette\"."
     tracks:
       - "music-live"
     eventTypes:
@@ -341,6 +491,9 @@ events:
       - entity: "kuusou"
         role: "subject"
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/06/10/11238/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -353,6 +506,12 @@ events:
       zh:
         title: "【空爽】1st EP 『CYAN』リリース"
         summary: "【空爽】1st EP 『CYAN』リリース"
+      ja:
+        title: "空爽 1st EP『CYAN』リリース"
+        summary: "6月17日、空爽の1st EP『CYAN』がリリースされた。"
+      en:
+        title: "KUUSOU releases debut EP \"CYAN\""
+        summary: "On June 17, KUUSOU released its first EP, \"CYAN\"."
     tracks:
       - "music-live"
     eventTypes:
@@ -360,6 +519,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/06/17/11335/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -372,6 +534,12 @@ events:
       zh:
         title: "【少女革命計画】カラオケ館コラボキャンペーン開催"
         summary: "【少女革命計画】カラオケ館コラボキャンペーン開催"
+      ja:
+        title: "少女革命計画 × カラオケ館コラボキャンペーン開催"
+        summary: "6月19日、少女革命計画とカラオケ館のコラボキャンペーンが開催された。"
+      en:
+        title: "Girls Revolution Project x Karaoke Kan collaboration begins"
+        summary: "On June 19, a collaborative campaign between Girls Revolution Project and Karaoke Kan launched."
     tracks:
       - "project-verse"
     eventTypes:
@@ -379,6 +547,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/06/19/11365/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -391,6 +562,12 @@ events:
       zh:
         title: "米国チャリティーイベント「VTuber Summer Slam 2026」に参加決定"
         summary: "米国チャリティーイベント「VTuber Summer Slam 2026」に参加決定"
+      ja:
+        title: "米国チャリティーイベント「VTuber Summer Slam 2026」参加決定"
+        summary: "6月19日、米国のチャリティー配信イベント「VTuber Summer Slam 2026」への参加が発表された。"
+      en:
+        title: "Participation in US charity event \"VTuber Summer Slam 2026\" announced"
+        summary: "On June 19, participation in the US charity livestream event \"VTuber Summer Slam 2026\" was announced."
     tracks:
       - "music-live"
     eventTypes:
@@ -398,6 +575,9 @@ events:
     importance: "regular"
     related: []
     sources:
+      - title: "KAMITSUBAKI STUDIO news"
+        type: "official-site"
+        url: "https://kamitsubaki.jp/news/2026/06/19/11374/"
       - title: "神椿全景编年大事记总表"
         type: "compiled-research"
         reference: "citiao_consolidated/OBJECTIVE_WIKI_DATABASE/04_TIMELINE_CHRONOLOGY/00_MASTER_TIMELINE_TABLE.md"
@@ -410,6 +590,12 @@ events:
       zh:
         title: "KAMITSUBAKI Fan Wiki 全站统一账号系统与 AI 观测终端生态正式发布上线"
         summary: "KAMITSUBAKI Fan Wiki 全站统一账号系统与 AI 观测终端生态正式发布上线"
+      ja:
+        title: "KAMITSUBAKI Fan Wiki 統一アカウントとAI観測端末を公開"
+        summary: "9月8日、KAMITSUBAKI Fan Wikiのサイト全体統一アカウントシステムとAI観測端末機能が正式公開された。"
+      en:
+        title: "KAMITSUBAKI Fan Wiki launches unified accounts and AI terminal"
+        summary: "On September 8, KAMITSUBAKI Fan Wiki launched its site-wide unified account system and AI observation terminal."
     tracks:
       - "music-live"
     eventTypes:

@@ -1,3 +1,4 @@
+import { getLiveSetlistIndex, liveFilters, matchesLiveFilter } from './liveSetlists.mjs';
 import { foldCjkSearchText } from './cjkSearch.mjs';
 import { stableIdPattern } from './entityModel.mjs';
 
@@ -128,7 +129,7 @@ export function buildMusicAtlas(registry, locale) {
   const trackEntries = ofType('work-track');
   const trackIds = new Set(trackEntries.map(({ data }) => data.id));
   const releaseLinks = reverseLinks(ofType('work-release'), 'tracks', trackIds);
-  const liveLinks = reverseLinks(ofType('live-event'), 'setlist', trackIds);
+  const liveIndex = getLiveSetlistIndex(registry, locale).bySong;
   const creatorKey = creatorIdentities(registry.entities);
   const rawVariants = id => [...(registry.entities.get(id)?.values() || [])].map(({ data }) => data);
   const artists = Object.create(null);
@@ -162,7 +163,10 @@ export function buildMusicAtlas(registry, locale) {
       const entry = byId.get(key);
       releases[key] ??= { ...dictionaryEntry(entry), type: entry.data.releaseType };
     }
-    const lives = [...(liveLinks.get(id) || [])];
+    const liveLineage = liveIndex.get(id);
+    const appearances = new Map();
+    for (const record of liveLineage?.records || []) appearances.set(record.id, (appearances.get(record.id) || 0) + 1);
+    const lives = [...appearances];
     for (const [key] of lives) events[key] ??= dictionaryEntry(byId.get(key));
 
     return {
@@ -171,7 +175,7 @@ export function buildMusicAtlas(registry, locale) {
       duration: durationSeconds(data.duration),
       performers, credits, genres,
       hasLyricsSources: Boolean(data.lyricsSources?.length),
-      releases: trackReleases, lives,
+      releases: trackReleases, lives, liveLineage,
       search: searchText([id, ...rawVariants(id).flatMap(terms), title, ...(genres || [])]),
     };
   });
@@ -215,6 +219,7 @@ export function normalizeAtlasState(value = {}, atlas) {
   const role = typeof value.role === 'string' && value.role.length <= 100 && !/[\u0000-\u001f\u007f]/u.test(value.role)
     && (!atlas || atlas.creditRoles.includes(value.role)) ? value.role : '';
   return {
+    ...(liveFilters.includes(value.liveFilter) ? { liveFilter: value.liveFilter } : {}),
     q, artists, mode: value.mode === 'or' ? 'or' : 'and',
     creator: knownKey(value.creator, atlas?.creators), role, from, to,
     live: value.live === true, album: value.album === true, duet: value.duet === true,
@@ -229,7 +234,7 @@ export function parseAtlasQuery(query, atlas) {
   return normalizeAtlasState({
     q: p.get('q'), artists: (p.get('artists') || '').split(',', 250), mode: p.get('mode'),
     creator: p.get('creator'), role: p.get('role'), from: p.get('from'), to: p.get('to'),
-    live: p.get('live') === '1', album: p.get('album') === '1', duet: p.get('duet') === '1',
+    liveFilter: p.get('liveFilter'), live: p.get('live') === '1', album: p.get('album') === '1', duet: p.get('duet') === '1',
     release: p.get('release'), event: p.get('event'), sort: p.get('sort'), view: p.get('view'),
   }, atlas);
 }
@@ -258,6 +263,7 @@ export function filterMusicAtlas(atlas, value) {
       (!state.creator || state.creator === id) && (!state.role || state.role === role))) return false;
     if (state.from && !(track.year >= state.from) || state.to && !(track.year && track.year <= state.to)) return false;
     if (state.live && !track.lives.length || state.event && !track.lives.some(([id]) => id === state.event)) return false;
+    if (!matchesLiveFilter(track.liveLineage, state.liveFilter)) return false;
     if (state.release && !track.releases.includes(state.release)) return false;
     if (state.album && !track.releases.some(id => albumTypes.has(atlas.releases[id].type))) return false;
     if (state.duet && !atlasTrackIsDuet(track)) return false;

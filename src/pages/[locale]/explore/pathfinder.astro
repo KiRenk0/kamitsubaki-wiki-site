@@ -1,0 +1,59 @@
+---
+import WorkspaceLayout from '../../../layouts/WorkspaceLayout.astro';
+import WorkspaceControl from '../../../components/WorkspaceControl.astro';
+import WorkspaceButton from '../../../components/WorkspaceButton.astro';
+import SharePopover from '../../../components/SharePopover.astro';
+import { supportedLocales } from '../../../lib/i18n.mjs';
+import { pathfinderPath, pathfinderQuestions } from '../../../lib/pathfinderFlow.mjs';
+import { pathfinderCopy } from '../../../lib/pathfinderCopy.mjs';
+export function getStaticPaths() { return supportedLocales.map(locale=>({params:{locale}})); }
+const {locale='zh'} = Astro.params;
+const c = pathfinderCopy(locale);
+---
+<WorkspaceLayout locale={locale} title={c.title} intro={c.intro} path={pathfinderPath} backHref={`/${locale}/explore/`} backLabel={c.explore}>
+  <section data-pathfinder data-endpoint={`/${locale}/explore/pathfinder-index.json`} data-copy={JSON.stringify(c)}>
+    <form>
+      {Object.entries(pathfinderQuestions).map(([key,options],index) => <fieldset data-pathfinder-step hidden={index!==0}>
+        <legend tabindex="-1">{c[key as keyof typeof c]}</legend>
+        {options.map(option => <label><WorkspaceControl type="radio" name={key} value={option}/> {c[option as keyof typeof c]}</label>)}
+      </fieldset>)}
+      <div class="actions">
+        <WorkspaceButton data-pathfinder-prev hidden>{c.previous}</WorkspaceButton>
+        <WorkspaceButton type="submit" tone="primary" data-pathfinder-next data-next={c.next} data-generate={c.generate}>{c.next}</WorkspaceButton>
+      </div>
+    </form>
+    <p role="status" data-pathfinder-status></p>
+    <section data-pathfinder-result hidden>
+      <h2 tabindex="-1">{c.route}</h2>
+      <section class="route-panel"><h3>{c.songs}</h3><ol data-pathfinder-songs></ol></section>
+      <div class="route-details">
+        <section class="route-panel"><h3>{c.show}</h3><p data-pathfinder-live></p></section>
+        <section class="route-panel"><h3>{c.read}</h3><p data-pathfinder-reading></p></section>
+      </div>
+      <div class="actions">
+        <WorkspaceButton data-pathfinder-save tone="primary">{c.save}</WorkspaceButton>
+        <SharePopover locale={locale} includeQuery/>
+        <WorkspaceButton data-pathfinder-reset>{c.reset}</WorkspaceButton>
+      </div>
+    </section>
+  </section>
+</WorkspaceLayout>
+<script>
+  import '../../../scripts/pathfinder.js';
+</script>
+<style>
+  fieldset {border:1px solid var(--workspace-line);padding:1rem;border-radius:var(--obs-radius-card)}
+  legend {padding-inline:.35rem;font-weight:700}
+  fieldset label {display:flex;align-items:center;gap:.75rem;margin:.4rem 0;padding:.7rem .95rem;cursor:pointer;border:1px solid var(--workspace-line);border-radius:var(--obs-radius-control);transition:border-color 160ms ease,background-color 160ms ease}
+  fieldset label:has(input:checked) {border-color:var(--theme-accent-color);background:var(--obs-surface-2)}
+  fieldset :global(input[type="radio"]) {width:1.1rem;height:1.1rem;flex:none}
+  [data-pathfinder-result] {padding:1rem;border:1px solid var(--obs-border);border-radius:var(--obs-radius-card);background:var(--obs-surface-1)}
+  [data-pathfinder-result] h2 {margin-bottom:.85rem;font:500 1.35rem/1.45 var(--font-serif)}
+  .route-panel {padding:.75rem .85rem;border:1px solid var(--obs-border);border-radius:var(--obs-radius-control)}
+  .route-panel h3 {margin:0 0 .35rem;color:var(--workspace-muted);font:600 .75rem/1.5 var(--font-mono)}
+  .route-details {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem;margin-top:.65rem}
+  [data-pathfinder-songs] {list-style:decimal;padding-inline-start:1.5rem;margin:0}
+  [data-pathfinder-songs] :global(li) {padding-block:.2rem}
+  [data-pathfinder-status]:empty {display:none}
+  .actions {display:flex;flex-wrap:wrap;gap:.65rem;margin-block:1rem}
+</style>

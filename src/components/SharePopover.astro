@@ -8,9 +8,10 @@ interface Props {
   locale: string;
   path?: string;
   deferred?: boolean;
+  includeQuery?: boolean;
 }
 
-const { locale, path = '', deferred = false } = Astro.props as Props;
+const { locale, path = '', deferred = false, includeQuery = false } = Astro.props as Props;
 const copy = resolveLocaleCopy({
   zh: { share: '分享', heading: '分享此页面', anchor: '包含当前小节锚点', copy: '复制链接', copied: '链接已复制', failed: '自动复制失败，请手动复制显示的链接。', link: '分享链接' },
   ja: { share: '共有', heading: 'このページを共有', anchor: '現在の見出しへのリンクを含める', copy: 'リンクをコピー', copied: 'リンクをコピーしました', failed: '自動コピーできませんでした。表示されたリンクを手動でコピーしてください。', link: '共有リンク' },
@@ -18,7 +19,7 @@ const copy = resolveLocaleCopy({
 }, locale);
 ---
 
-<div class="share-popover" data-share-popover data-share-path={path} data-copy={JSON.stringify(copy)} hidden={deferred}>
+<div class="share-popover" data-share-popover data-share-path={path} data-share-query={includeQuery?'true':undefined} data-copy={JSON.stringify(copy)} hidden={deferred}>
   <WorkspaceButton tone="quiet" type="button" class="share-popover__trigger" data-share-trigger aria-expanded="false" aria-controls="reader-share-panel" aria-haspopup="true">
     <Icon name="share" size={14} />
     <span>{copy.share}</span>
@@ -60,6 +61,7 @@ const copy = resolveLocaleCopy({
     };
     const shareUrl = () => {
       const url = new URL(root.dataset.sharePath || location.pathname, location.origin);
+      if (root.dataset.shareQuery === 'true') url.search = location.search;
       url.hash = anchor.checked ? currentHeadingHash() : '';
       return url.href;
     };

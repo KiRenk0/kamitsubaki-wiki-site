@@ -155,6 +155,78 @@ const metadata = {
         <li><a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener noreferrer">{localeCode==='en'?'Japan vector map · GSI Global Map Japan, via dataofjapan/land':localeCode==='ja'?'日本ベクター地図 · 国土地理院「地球地図日本」（dataofjapan/land 経由）':'日本矢量地图 · 国土地理院「地球地図日本」（经 dataofjapan/land 转换）'} ↗</a></li>
         <li><a href="https://github.com/youzan/vant/tree/main/packages/vant-area-data" target="_blank" rel="noopener noreferrer">Vant · MIT</a></li></ul></section>
 </WorkspaceShell>
+<style>
+  .license-card {
+    padding: 20px 22px;
+    border: 1px solid var(--obs-border);
+    border-radius: var(--obs-radius-card, 12px);
+    background: var(--obs-surface-1);
+    box-shadow: var(--obs-card-shadow);
+  }
+  .license-card__links {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .license-card__links .license-panel__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1px solid var(--obs-border);
+    border-radius: var(--obs-radius-control, 8px);
+    background: var(--obs-surface-2);
+    font-size: 13.5px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  .license-card__links .license-panel__link:hover {
+    border-color: var(--obs-border-strong);
+    background: var(--obs-surface-hover);
+  }
+  .license-open-data {
+    margin-top: 40px;
+  }
+  .license-open-data h2 {
+    margin: 0 0 10px;
+    font: 500 20px/1.45 var(--font-serif);
+    color: var(--theme-fg);
+  }
+  .license-open-data p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ui-color-muted);
+  }
+  .license-open-data__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .license-open-data__list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+    padding: 8px 13px;
+    border: 1px solid var(--obs-border);
+    border-radius: var(--obs-radius-control, 8px);
+    background: var(--obs-surface-2);
+    color: var(--theme-fg);
+    font: 500 13px/1.4 var(--font-sans);
+    text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .license-open-data__list a:hover {
+    border-color: var(--obs-border-strong);
+    background: var(--obs-surface-hover);
+  }
+</style>
 
   <SiteFooter footer={homeContent.footer} />
 </BaseLayout>

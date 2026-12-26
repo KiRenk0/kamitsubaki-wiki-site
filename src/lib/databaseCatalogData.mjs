@@ -1,7 +1,7 @@
 import { entityLabel } from './entityLabels.mjs';
 import { imageAttributes } from './imageAssets.mjs';
 import { DATABASE_ARTWORK_FALLBACKS } from './databaseArtwork.mjs';
-import { toDatabaseRecord, collectDatabaseFacets } from './databaseBrowse.mjs';
+import { toDatabaseRecord, collectDatabaseFacets, databaseCollectionCounts } from './databaseBrowse.mjs';
 import { databaseBrowseCopy } from './databaseBrowseCopy.mjs';
 import { foldCjkSearchText } from './cjkSearch.mjs';
 
@@ -54,12 +54,6 @@ export function buildDatabaseCatalogData(registry, locale = 'zh') {
         a.title.localeCompare(b.title, locale),
     );
   const facets = collectDatabaseFacets(records);
-  const collections = DATABASE_COLLECTION_ORDER.filter((id) => records.some((record) => record.collection === id)).map(
-    (id) => ({
-      id,
-      label: copy.collections[id],
-      count: records.filter((record) => record.collection === id).length,
-    }),
-  );
+  const collections = databaseCollectionCounts(records).map((row) => ({ ...row, label: copy.collections[row.id] }));
   return { records, facets, collections, copy };
 }

@@ -56,6 +56,8 @@ lifecycle:
   startedAt: "2023-01-25"
 voiceEngines: []
 summary: "幸祜の歌声をもとに開発された CeVIO AI 音楽的同位体。パワフルでキレのある歌声が、デジタル・ロック調の音楽制作に新たな可能性をもたらす。"
+penlightColor: "#8A5CFF"
+cheerNote: "この手帳では音声のもととなった幸祜と同じ紫を使用。V.I.Pが登場するライブでも、公演ごとの案内に従うこと。"
 ---
 ## 概要
 

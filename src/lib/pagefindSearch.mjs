@@ -15,6 +15,11 @@ async function loadIdentityIndex(identityIndexUrl) {
   return identityIndexByKey.get(identityIndexUrl);
 }
 
+function hiraganaToKatakana(value) {
+  return value.replace(/[ぁ-ゖ]/gu, (character) =>
+    String.fromCharCode(character.charCodeAt(0) + 0x60));
+}
+
 async function legacyFuzzyIdentities(engine, query) {
   const characters = Array.from(query);
   const cjk = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(query);
@@ -126,7 +131,13 @@ export async function searchPagefind(engine, query, kinds, locale = 'zh', option
   }
 
   // Fallback path for isolated Pagefind-only instances without identity-index.json.
-  const full = await engine.search(normalizedQuery, { filters });
+  // Folding turns katakana into hiragana, while titles keep their original kana.
+  const katakana = hiraganaToKatakana(normalizedQuery);
+  const [full, native] = await Promise.all([
+    engine.search(normalizedQuery, { filters }),
+    katakana === normalizedQuery ? null : engine.search(katakana, { filters }),
+  ]);
+  const nativeResults = native?.results || [];
   const availableFilters = typeof engine.filters === 'function' ? await engine.filters() : {};
   const hasLegacyIdentityFilter = Boolean(
     availableFilters?.identity && Object.keys(availableFilters.identity).length > 0,
@@ -139,7 +150,7 @@ export async function searchPagefind(engine, query, kinds, locale = 'zh', option
       sort: { identityPriority: 'desc' },
     });
     identities = exact.results || [];
-    if (!identities.length && !(full.results || []).length) {
+    if (!identities.length && !nativeResults.length && !(full.results || []).length) {
       const names = await legacyFuzzyIdentities(engine, normalizedQuery);
       if (names.length) {
         const fuzzy = await engine.search(null, {
@@ -152,7 +163,7 @@ export async function searchPagefind(engine, query, kinds, locale = 'zh', option
   }
 
   const seen = new Set();
-  return [...identities, ...(full.results || [])].filter((result) => {
+  return [...identities, ...nativeResults, ...(full.results || [])].filter((result) => {
     if (seen.has(result.id)) return false;
     seen.add(result.id);
     return true;

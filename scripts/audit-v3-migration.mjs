@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { auditMigratedBodies, auditReviewedBodies } from './v3/body-audit.mjs';
+import { auditMigratedBodies, auditReviewedBodies, auditSourceFiles } from './v3/body-audit.mjs';
 
 const [report, relocation, amendments] = await Promise.all(
   ['migration-report', 'content-layout', 'content-amendments'].map(async (name) =>
@@ -7,7 +7,7 @@ const [report, relocation, amendments] = await Promise.all(
   ),
 );
 const readText = (path) => readFile(path, 'utf8');
-const [audit, review] = await Promise.all([
+const [audit, review, sources] = await Promise.all([
   auditMigratedBodies({
     files: report.files,
     moves: relocation.moves,
@@ -18,14 +18,16 @@ const [audit, review] = await Promise.all([
     files: amendments.reviewedBodies,
     readText,
   }),
+  auditSourceFiles({ files: amendments.sourceFiles, readText }),
 ]);
-const errors = [...audit.errors, ...review.errors];
+const errors = [...audit.errors, ...review.errors, ...sources.errors];
 console.log(
   JSON.stringify(
     {
       preserved: audit.preserved,
       amended: audit.amended,
       registered: review.registered,
+      sourceFiles: sources.registered,
       errors: errors.length,
     },
     null,

@@ -51,6 +51,8 @@ lifecycle:
   startedAt: "2021-06-04"
 sources: []
 summary: "通过神椿市异住定兽课选拔出道的虚拟歌手，以象征天空的蓝发为标志，从低头不前到迈出第一步。"
+penlightColor: "#6EB4F7"
+cheerNote: "本站手帐以天空蓝标记 CIEL。现场用灯请遵循当场安排。"
 ---
 ## 概述
 

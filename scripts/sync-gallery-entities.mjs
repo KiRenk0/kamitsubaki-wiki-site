@@ -5,14 +5,14 @@ import {getEntityRegistry} from '../src/lib/entityRegistry.mjs';
 const registry=await getEntityRegistry();
 const backend=resolve('../kamitsubaki-wiki-site-backend/src/gallery');
 const frontendTarget=resolve('src/data/gallery-entities.json');
-const backendCharacters=await readFile(resolve(backend,'characters.json'),'utf8').catch(error=>{
+const frontendOnly=process.argv.includes('--frontend-only');
+const backendCharacters=frontendOnly?null:await readFile(resolve(backend,'characters.json'),'utf8').catch(error=>{
  if(error.code==='ENOENT')return null;
  throw error;
 });
 const check=process.argv.includes('--check');
-const frontendOnly=process.argv.includes('--frontend-only');
-if(!backendCharacters&&!check&&!frontendOnly)throw Error('同步图库词条目录需要后端仓库');
-const previous=JSON.parse((frontendOnly?null:backendCharacters)??await readFile(frontendTarget,'utf8'));
+if(!backendCharacters&&!check&&!frontendOnly)throw Error('同步图库词条目录需要后端仓库；仅更新本站目录时使用 --frontend-only');
+const previous=JSON.parse(backendCharacters??await readFile(frontendTarget,'utf8'));
 const retained=new Set(previous.map(row=>row.id));
 const eligible=new Set(['person','virtual-avatar','software-voice','unit']);
 const entities=registry.list('zh').filter(entry=>eligible.has(entry.data.entityType)||retained.has(entry.data.id)).map(entry=>{

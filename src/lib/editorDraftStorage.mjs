@@ -1,3 +1,29 @@
+import {sourceRequest} from './editorSource.mjs';
+
+const microPatchKey = id => 'kamitsubaki-editor-micro-patch:' + id;
+const validMicroPatchId = /^[a-f0-9-]{36}$/;
+const maxMicroPatchBytes = 2 * 1024 * 1024;
+
+export function stageMicroPatchDraft(storage, {path, source, baseSource}) {
+  if (!sourceRequest(path) || typeof source !== 'string' || typeof baseSource !== 'string'
+      || new TextEncoder().encode(source+baseSource).length > maxMicroPatchBytes) throw Error('Invalid draft');
+  const id = crypto.randomUUID();
+  storage.setItem(microPatchKey(id),JSON.stringify({path,source,baseSource}));
+  return id;
+}
+
+export function readMicroPatchDraft(storage,id,target) {
+  if (!validMicroPatchId.test(id || '') || !sourceRequest(target)) return null;
+  try {
+    const raw = storage.getItem(microPatchKey(id));
+    if (!raw || raw.length>maxMicroPatchBytes*2) return null;
+    const draft = JSON.parse(raw);
+    return draft.path===target && typeof draft.source==='string' && typeof draft.baseSource==='string' ? draft : null;
+  } catch { return null; }
+}
+
+export const clearMicroPatchDraft = (storage,id) => storage.removeItem(microPatchKey(id));
+
 const legacyPrefix = prDemo => prDemo
   ? 'kamitsubaki-visual-editor-pr-demo-v1'
   : 'kamitsubaki-visual-editor-v1';

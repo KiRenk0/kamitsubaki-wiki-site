@@ -9,6 +9,11 @@ import {
   flattenIndexMetadata,
 } from './searchIndex.mjs';
 
+/** Shared typed adjacency for the full observer graph and bounded entry lenses. */
+export function buildTypedEntityNeighbors(registry, entries) {
+  return new Map(entries.map(({data}) => [data.id, registry.getRelations(data.id)]));
+}
+
 export const aiIndexCollections = Object.freeze(['entities','logs']);
 
 const textLimits = Object.freeze({
@@ -31,7 +36,7 @@ export function buildAiIndexShardDescriptors(locales) {
 }
 
 function articleRoute(collection, id) {
-  const parts = id.split('/');
+  const parts = id.normalize('NFC').split('/');
   const locale = parts.pop() || 'zh';
   return `/${locale}/${collection}/${parts.join('/')}/`;
 }

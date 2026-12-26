@@ -7,7 +7,7 @@ import {newDocumentSource} from './wiki-document';
 import {articleSourceWithContent} from './article-document';
 import {readLastLocalDraft,readLocalDraft,saveLocalDraft,unclaimedLocalDrafts} from './local-drafts';
 import {exportMarkdown} from '../../../../src/lib/visualEditor.mjs';
-import {entryDraftStorageKeys,mayOpenScopedEntryDraft,legacyEntryDraftDisposition} from '../../../../src/lib/editorDraftStorage.mjs';
+import {entryDraftStorageKeys,mayOpenScopedEntryDraft,legacyEntryDraftDisposition,readMicroPatchDraft,clearMicroPatchDraft} from '../../../../src/lib/editorDraftStorage.mjs';
 import {articleLocalDraftRecord} from '../../../../src/lib/articleDraftStorage.mjs';
 import {attachmentFile} from '../../../../src/lib/editorAttachments.mjs';
 async function json(path:string){const r=await editorFetch(path,{signal:AbortSignal.timeout(15000)}),d=await r.json();if(!r.ok)throw Error(typeof d.error==='string'?d.error:d.error?.message||'无法读取原有记录。');return d;}
@@ -64,7 +64,25 @@ export async function initializeWebsiteDocument(){
  const host=editorHost();if(!host)return;
  const query=new URLSearchParams(location.search),candidates=classicDrafts();setupRecovery(candidates);
  const revisionId=query.get('revision'),reviewId=query.get('reviewId'),articleId=query.get('id'),submissionId=query.get('submission'),draftPath=query.get('draftPath');
- if(!readLastLocalDraft()&&!revisionId&&!reviewId&&!articleId&&!submissionId&&!draftPath){const identity=query.get('draft');const known=candidates.find(item=>item.automatic&&(!host.initialTarget||item.raw.path===host.initialTarget)&&(!identity||item.identity===identity));if(known)host.initialDocument=await restoreClassicDraft(known);}
+ const patchId=query.get('microPatch'),target=host.initialTarget;
+ if(host.mode==='entry'&&patchId&&target&&!submissionId&&!reviewId&&!draftPath){
+  const patch=readMicroPatchDraft(sessionStorage,patchId,target);
+  if(patch){
+   const match=patch.source.match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+   const metadata=match?parseDocument(match[1]).toJS():null;
+   if(metadata){
+    const draft:LocalDraft={...patch,key:'micro-patch:'+patchId,locale:metadata.locale,
+     title:metadata.title||metadata.name||target,savedAt:Date.now()};
+    saveLocalDraft(draft);
+    host.initialDocument=draft;
+    host.initialTarget=undefined;
+    clearMicroPatchDraft(sessionStorage,patchId);
+    const url=new URL(location.href);url.searchParams.delete('microPatch');
+    history.replaceState(history.state,'',url);
+   }
+  }
+ }
+ if(!host.initialDocument&&!readLastLocalDraft()&&!revisionId&&!reviewId&&!articleId&&!submissionId&&!draftPath){const identity=query.get('draft');const known=candidates.find(item=>item.automatic&&(!host.initialTarget||item.raw.path===host.initialTarget)&&(!identity||item.identity===identity));if(known)host.initialDocument=await restoreClassicDraft(known);}
  if(host.mode==='article'&&host.admin&&reviewId){
   const {revision:r,original}=await json('/api/articles/revisions/'+encodeURIComponent(reviewId));
   const locale=r.locale||host.contentLocale||'zh';

@@ -53,6 +53,8 @@ lifecycle:
   activity: "active"
   startedAt: "2019-11-15"
 summary: "A virtual singer driven by explosive emotional force, able to swing between raw power and youthful directness."
+penlightColor: "#E51F2F"
+cheerNote: "The penlight color is red. Where venue guidance permits, wave it in time during rap and other beat-driven numbers."
 ---
 ## Overview
 

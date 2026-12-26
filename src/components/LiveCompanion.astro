@@ -1,0 +1,40 @@
+---
+import WorkspaceButton from './WorkspaceButton.astro';
+import { liveCompanionCopy } from '../lib/liveCompanionCopy.mjs';
+import { companionPath, companionEndpoint } from '../lib/liveCompanion.mjs';
+const { locale, id } = Astro.props;
+const c = liveCompanionCopy(locale);
+const reader = companionPath(locale)+(id ? '?live='+encodeURIComponent(id) : '');
+---
+<section data-live-companion data-locale={locale} data-id={id} data-source={id && companionEndpoint(locale,id)} data-copy={JSON.stringify(c)}>
+  {id && <WorkspaceButton data-companion-cache disabled>{c.save}</WorkspaceButton>}
+  <WorkspaceButton href={reader} tone="quiet">{id ? c.open : c.title}</WorkspaceButton>
+  {id && <p role="status" data-companion-status></p>}
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-live-companion][data-source]')) {
+    const button = root.querySelector<HTMLButtonElement>('[data-companion-cache]')!;
+    const status = root.querySelector<HTMLElement>('[data-companion-status]')!;
+    const c = JSON.parse(root.dataset.copy || '{}');
+    button.disabled = false;
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = c.caching;
+      try {
+        const { saveCompanionPack } = await import('../lib/liveCompanion.mjs');
+        const {offlineShellReady} = await saveCompanionPack(root.dataset.source,root.dataset.locale,root.dataset.id);
+        status.textContent = offlineShellReady ? c.saved : c.savedWithoutShell;
+        button.textContent = c.update;
+      } catch {
+        status.textContent = c.error;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+<style>
+  [data-live-companion] {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem .85rem;margin-block:1rem;padding:.85rem 1rem;border:1px solid var(--reader-line,var(--obs-border));border-radius:var(--obs-radius-card);background:var(--obs-surface-1)}
+  [data-companion-status] {margin:0;color:var(--reader-muted,var(--theme-fg));font-size:.82rem}
+  [data-companion-status]:empty {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>

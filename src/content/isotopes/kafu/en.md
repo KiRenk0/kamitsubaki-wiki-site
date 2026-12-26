@@ -54,6 +54,8 @@ lifecycle:
   startedAt: "2021-07-07"
 voiceEngines: []
 summary: "The inaugural Musical Isotope CeVIO AI vocal software based on KAF's voicebank."
+penlightColor: "#F29AC2"
+cheerNote: "This guide uses pink to match the voice provider, KAF. For V.I.P appearances, follow the show’s penlight guidance."
 ---
 ## Overview
 

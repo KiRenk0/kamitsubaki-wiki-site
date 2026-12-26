@@ -57,6 +57,8 @@ lifecycle:
 voiceEngines: []
 sources: []
 summary: "基于花谱歌声打造的首款 CeVIO AI / Synthesizer V 音乐同位体声库，引爆 VOCALOID 现象级创作狂潮。"
+penlightColor: "#F29AC2"
+cheerNote: "本站手帐沿用声音原型花譜的粉色。与 V.I.P 同台时，以该场的用灯指引为准。"
 ---
 ## 概述
 

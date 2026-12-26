@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "snapshot": "c0a618c05c978ceb38dc7b2ce5b85b3dd8a2a83b718a20f16057764766a136bd",
+  "modules": [
+    "music",
+    "atlas",
+    "visual",
+    "statistics",
+    "observatory",
+    "collections",
+    "challenges",
+    "ask",
+    "compare",
+    "evidence",
+    "languages",
+    "radio",
+    "rooms",
+    "physical",
+    "today",
+    "museum",
+    "live-mode",
+    "open-data"
+  ],
+  "coverage": {
+    "entities": 1853,
+    "relations": 3920,
+    "events": 518,
+    "songs": {
+      "total": 1559,
+      "withCredits": 155,
+      "withRecordedMedia": 807,
+      "withBpm": 1,
+      "withSourcedTags": 1
+    },
+    "lives": {
+      "total": 26,
+      "withSetlists": 10,
+      "withCompleteSetlists": 2,
+      "withCoordinates": 3,
+      "withTickets": 7
+    },
+    "physical": {
+      "items": 6,
+      "editions": 4,
+      "withBarcode": 2
+    },
+    "sources": {
+      "entities": 58,
+      "fieldClaims": 92
+    },
+    "visuals": {
+      "withDates": 3
+    }
+  },
+  "unresolved": {
+    "relations": [],
+    "factDrift": [],
+    "identities": [
+      {
+        "id": "ichinose-ruri",
+        "field": "identity",
+        "kind": "unverified-record"
+      },
+      {
+        "id": "official-fan-salons",
+        "field": "identity",
+        "kind": "unverified-record"
+      },
+      {
+        "id": "radio-recordings",
+        "field": "identity",
+        "kind": "unverified-record"
+      },
+      {
+        "id": "release-presentations",
+        "field": "identity",
+        "kind": "unverified-record"
+      }
+    ],
+    "fieldClaims": [
+      {
+        "id": "myu:personal-activity-unresolved",
+        "entityId": "myu",
+        "field": "lifecycle.activity",
+        "status": "unreviewed",
+        "sourceIds": [
+          "valis-solo-announcement-2026"
+        ],
+        "note": "Personal activity after project graduation is not established by this notice. Keep it unknown rather than treating graduation as retirement."
+      },
+      {
+        "id": "rime:design-attribution-review",
+        "entityId": "rime",
+        "field": "relations.character-designed-by",
+        "status": "unreviewed",
+        "sourceIds": [
+          "palow-rime-reference-sheets",
+          "palow-official-profile",
+          "rime-contest-palow"
+        ],
+        "note": "The official contest names PALOW. as a judge, and earlier reference material corroborates visual work. The reviewed sources do not give a direct credit for design of the original voicebank character."
+      }
+    ]
+  },
+  "acceptance": {
+    "local": "See the dated QA report for commands and actual results.",
+    "online": "Not assessed by this read-only inventory. Record environment and normal-account validation separately.",
+    "device": "Real camera, media provider and physical-device acceptance remain separate from fixtures."
+  }
+}

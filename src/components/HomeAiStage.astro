@@ -140,7 +140,7 @@ const copy = resolveLocaleCopy({
 
   <header class="home-ai-stage__topbar">
     <div class="home-ai-stage__topbar-left">
-      <button type="button" class="home-ai-stage__back" data-stage-close>
+      <button data-ui-custom type="button" class="home-ai-stage__back" data-stage-close>
         <Icon name="arrow-left" />
         <span>{copy.backHome}</span>
         <kbd>ESC</kbd>
@@ -154,7 +154,7 @@ const copy = resolveLocaleCopy({
     </div>
 
     <div class="home-ai-stage__topbar-right">
-      <button
+      <button data-ui-custom
         type="button"
         class="home-ai-stage__tool"
         data-stage-retrieval
@@ -164,11 +164,11 @@ const copy = resolveLocaleCopy({
         <Icon name="globe" />
         <span data-stage-retrieval-label>{copy.retrievalAuto}</span>
       </button>
-      <button type="button" class="home-ai-stage__tool" data-stage-new title={copy.newChat}>
+      <button data-ui-custom type="button" class="home-ai-stage__tool" data-stage-new title={copy.newChat}>
         <Icon name="plus" />
         <span>{copy.newChat}</span>
       </button>
-      <button
+      <button data-ui-custom
         type="button"
         class="home-ai-stage__tool"
         data-stage-history-toggle
@@ -185,7 +185,7 @@ const copy = resolveLocaleCopy({
   <aside class="home-ai-stage__history" data-stage-history aria-label={copy.historyTitle} hidden>
     <header class="home-ai-stage__history-head">
       <span>{copy.historyTitle}</span>
-      <button type="button" class="home-ai-stage__history-close" data-stage-history-close aria-label={copy.backHome}>
+      <button data-ui-custom type="button" class="home-ai-stage__history-close" data-stage-history-close aria-label={copy.backHome}>
         <Icon name="x" />
       </button>
     </header>
@@ -204,7 +204,7 @@ const copy = resolveLocaleCopy({
       <span class="home-ai-stage__composer-icon" aria-hidden="true">
         <Icon name="sparkles" />
       </span>
-      <textarea
+      <textarea data-ui-custom
         class="home-ai-stage__composer-input"
         data-stage-input
         rows="1"
@@ -212,11 +212,11 @@ const copy = resolveLocaleCopy({
         aria-label={copy.inputPlaceholder}
         spellcheck="false"
       ></textarea>
-      <button type="button" class="home-ai-stage__stop-btn" data-stage-stop hidden>
+      <button data-ui-custom type="button" class="home-ai-stage__stop-btn" data-stage-stop hidden>
         <Icon name="x" />
         <span>{copy.stop}</span>
       </button>
-      <button type="submit" class="home-ai-stage__send-btn" data-stage-send>
+      <button data-ui-custom type="submit" class="home-ai-stage__send-btn" data-stage-send>
         <span>{copy.send}</span>
         <Icon name="arrow-up" />
       </button>

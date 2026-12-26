@@ -1,0 +1,100 @@
+---
+import WorkspaceButton from './WorkspaceButton.astro';
+import WorkspaceControl from './WorkspaceControl.astro';
+import { cipherBlendModes } from '../lib/cipherVault.mjs';
+import { cipherCopy } from '../lib/cipherCopy.mjs';
+
+interface Props {
+  locale: string;
+  tool: 'caesar' | 'encoding' | 'music' | 'layers';
+  config?: { text?: string; bpm?: number; tonic?: string; layers?: (string | string[])[] };
+  workbench?: boolean;
+}
+const { locale, tool, config = {}, workbench = false } = Astro.props;
+const c = cipherCopy(locale);
+const title = { caesar:c.caesar, encoding:c.encoding, music:c.music, layers:c.layers }[tool];
+const localImages = workbench && tool === 'layers';
+const layers = config.layers ?? [];
+const layerCount = localImages ? 6 : layers.length;
+---
+<div class:list={['tools', { 'workbench-tool':workbench }]} data-cipher-tool={tool}
+  data-config={tool === 'layers' && !localImages ? JSON.stringify(layers) : undefined}>
+  {workbench && <h3>{title}</h3>}
+  {localImages && <>
+    <label>{c.files}
+      <WorkspaceControl name="images" type="file" accept="image/png,image/jpeg,image/webp" multiple aria-describedby="cipher-image-rules"/>
+    </label>
+    <p class="image-rules" id="cipher-image-rules">{c.imageRules}</p>
+  </>}
+  {['caesar','encoding'].includes(tool) &&
+    <label>{c.input}<WorkspaceControl as="textarea" rows={2} name="text" maxlength={4096}>{config.text ?? ''}</WorkspaceControl></label>}
+  {tool === 'caesar' &&
+    <label>{workbench ? c.offset : c.shift} <b data-shift-value>0</b>
+      <WorkspaceControl name="shift" type="range" min="-25" max="25" value="0" step="1"/>
+    </label>}
+  {tool === 'encoding' && <div class="fields">
+    <label>{c.encoding}
+      <WorkspaceControl as="select" name="encoding"><option value="hex">Hex</option><option value="base64">Base64</option></WorkspaceControl>
+    </label>
+    {workbench && <label>{c.direction}
+      <WorkspaceControl as="select" name="direction">
+        <option value="decode">{c.decode}</option><option value="encode">{c.encode}</option>
+      </WorkspaceControl>
+    </label>}
+  </div>}
+  {tool === 'music' && <div class="fields">
+    <label>{c.bpm}<WorkspaceControl name="bpm" type="number" min="1" max="400" step="1" value={config.bpm}/></label>
+    <label>{c.tonic}
+      <WorkspaceControl as="select" name="tonic">
+        {workbench && <option value="" selected disabled>{c.chooseTonic}</option>}
+        {[...'ABCDEFG'].map(note => <option value={note} selected={note === config.tonic}>{note}</option>)}
+      </WorkspaceControl>
+    </label>
+  </div>}
+  {tool === 'layers' ? <>
+    <div class="fields">
+      <label>{c.blend}
+        <WorkspaceControl as="select" name="blend">
+          {cipherBlendModes.map(mode => <option value={mode}>{c.modes[mode]}</option>)}
+        </WorkspaceControl>
+      </label>
+      {localImages && <WorkspaceButton data-cipher-layer-reset disabled>{c.reset}</WorkspaceButton>}
+    </div>
+    <canvas width="320" height="240" class:list={{ pixelated:!localImages && layers.every(Array.isArray) }}
+      aria-label={c.canvas} role="img">{c.canvas}</canvas>
+    <output aria-live="polite" data-cipher-layer-status
+      data-invalid-files={localImages ? c.invalidFiles : undefined}
+      data-reading={localImages ? c.reading : undefined}
+      data-ready={localImages ? c.ready : undefined}></output>
+    {Array.from({ length:layerCount }, (_, index) => <div class="layer" data-cipher-layer hidden={localImages}>
+      <div class="layer-name">
+        <label class="toggle"><WorkspaceControl type="checkbox" name={`layer-${index}`} checked/> {c.layer} {index + 1}</label>
+        {localImages && <span data-cipher-file-name></span>}
+      </div>
+      <label>{c.opacity} {index + 1}
+        <WorkspaceControl type="range" name={`opacity-${index}`} min="0" max="100" value="100"/>
+      </label>
+    </div>)}
+  </> : <div class="result">
+    <span>{c.output}</span>
+    <output aria-live="polite" aria-label={c.output}></output>
+  </div>}
+</div>
+<style>
+  .tools {display:grid;align-content:start;gap:.75rem;min-width:0;padding:1rem;background:var(--workspace-surface)}
+  .workbench-tool {border:1px solid var(--workspace-line);border-radius:var(--obs-radius-card)}
+  h3 {margin:0;font:600 1.08rem/1.4 var(--font-serif)}
+  label,.result {display:grid;gap:.3rem;min-width:0}
+  .fields,.layer {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.55rem .75rem}
+  .fields > :global(button) {justify-self:start;white-space:normal}
+  .image-rules,.layer-name span {margin:0;color:var(--reader-muted,var(--theme-fg));font-size:.875rem}
+  .layer-name {display:grid;gap:.25rem;min-width:0;overflow-wrap:anywhere}
+  .toggle {display:inline-flex;align-items:center;gap:.5rem}
+  .toggle :global(input) {width:1.05rem;height:1.05rem;flex:none}
+  .layer[hidden] {display:none}
+  output {display:block;overflow-wrap:anywhere;white-space:pre-wrap}
+  [data-cipher-layer-status]:empty {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .result output {min-height:2.75rem;padding:.45rem .6rem;border:1px solid var(--workspace-line);border-radius:var(--obs-radius-control)}
+  canvas {width:100%;max-width:20rem;height:auto;background:var(--obs-surface-2);border:1px solid var(--workspace-line);border-radius:var(--obs-radius-control)}
+  canvas.pixelated {image-rendering:pixelated}
+</style>

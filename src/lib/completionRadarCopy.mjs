@@ -96,4 +96,14 @@ const copy = {
   },
 };
 
-export const completionRadarCopy = locale => resolveLocaleCopy(copy, locale);
+const driftCopy = {
+  zh:{issue:['多语种失步','对照人工译稿，检查章节、篇幅或元数据差异。'],compare:'双语对照阅读',heading:'章节数差',body:'正文长度比',metadata:'元数据差异数',status:'发布状态不一致',levels:{low:'轻度失步',medium:'中度失步',high:'显著失步'}},
+  ja:{issue:['言語版の差異','手動翻訳版の章立て、本文量、メタデータを確認します。'],compare:'対訳を開く',heading:'見出し数の差',body:'本文量の比率',metadata:'メタデータの差分',status:'公開状況に差があります',levels:{low:'小さな差異',medium:'中程度の差異',high:'大きな差異'}},
+  en:{issue:['Locale drift','Compare authored languages for differences in sections, length, and metadata.'],compare:'Read side by side',heading:'Heading count difference',body:'Body length ratio',metadata:'Metadata differences',status:'Publication status differs',levels:{low:'Minor drift',medium:'Moderate drift',high:'Significant drift'}},
+};
+
+export function completionRadarCopy(locale) {
+  const base = resolveLocaleCopy(copy,locale);
+  const drift = resolveLocaleCopy(driftCopy,locale);
+  return {...base,drift,issues:{...base.issues,'locale-drift':drift.issue}};
+}

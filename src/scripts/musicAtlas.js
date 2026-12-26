@@ -91,6 +91,7 @@ function mount(root) {
 
   function syncControls() {
     for (const name of ['mode', 'creator', 'role', 'from', 'to', 'release', 'event', 'sort']) field(name).value = state[name] ?? '';
+    if (field('liveFilter')) field('liveFilter').value = state.liveFilter || '';
     for (const name of ['duet', 'live', 'album']) field(name).checked = state[name];
     field('addArtist').value = '';
     for (const option of field('addArtist').options) option.disabled = state.artists.includes(option.value);

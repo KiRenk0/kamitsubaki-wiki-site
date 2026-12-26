@@ -57,9 +57,11 @@ const payload=JSON.stringify({records:initial,total:records.length,recordsUrl:`/
             <label class="database-filter-chip" data-active="false"><span>{copy.project}</span><WorkspaceControl as="select" class="dui-select" name="project" aria-label={copy.project}><option value="">{copy.allValues}</option>{facets.projects.map(project=><option value={project.id}>{project.label}</option>)}</WorkspaceControl></label>
             <WorkspaceButton type="reset" class="database-clear dui-btn dui-btn-ghost" data-database-clear hidden>{copy.clear}</WorkspaceButton>
           </div>
+          <label class="database-sort"><span>{copy.sort}</span><WorkspaceControl as="select" name="sort">{Object.entries(copy.sortOptions).map(([value,label])=><option value={value}>{label}</option>)}</WorkspaceControl></label>
           <p class="database-count" data-database-count role="status" aria-live="polite">{copy.shown} {initial.length} / {records.length} {copy.records}</p>
         </div>
       </form>
+      <div class="database-active-filters" data-database-active-filters aria-label={copy.activeFilters} hidden></div>
       <div class="database-list-heading" aria-hidden="true"><span>{copy.record}</span><span>{copy.type}</span><span>{copy.artist}</span><span>{copy.year}</span></div>
       <ul class="database-records" data-database-records>{initial.map(record=><DatabaseRecord record={record} placeholderLabel={copy.imagePending}/>)}</ul>
       <div class="database-empty" data-database-empty hidden><p>{copy.empty}</p><span>{copy.emptyHint}</span><WorkspaceButton type="button" data-database-empty-clear>{copy.clear}</WorkspaceButton></div>

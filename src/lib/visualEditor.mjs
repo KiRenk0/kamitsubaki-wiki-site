@@ -195,7 +195,7 @@ function mediaBlock(text) {
   const media = resolveMediaEmbed(match[1],target);
   return media ? {...newBlock('media'),provider:media.provider,url:target,caption:caption?.[2] || ''} : null;
 }
-function lyricBlock(source) {
+export function parseLyricsBlock(source) {
   const rows = [];
   for (const segment of source.split(/<div\s+class=["']lyric-line["'][^>]*>/).slice(1)) {
     const jp = segment.match(/<div\s+class=["']jp-lyric["'][^>]*>([\s\S]*?)<\/div>/)?.[1];
@@ -256,7 +256,7 @@ export function parseVisualBlocks(body) {
     else if(/^\{\{lyrics-controls::/.test(line)||/<div\s+class=["']my-lyric-box["']/.test(line)) {
       let depth=0,opened=false;
       do {const current=lines[i++];depth+=(current.match(/<div\b/g)||[]).length-(current.match(/<\/div>/g)||[]).length;if(current.includes('my-lyric-box'))opened=true;} while(i<lines.length&&(!opened||depth>0));
-      const source=lines.slice(start,i).join('\n');block=lyricBlock(source)||{...newBlock('preserved'),text:source};
+      const source=lines.slice(start,i).join('\n');block=parseLyricsBlock(source)||{...newBlock('preserved'),text:source};
     }
     else if(/^#{2,6} /.test(line)) {const match=line.match(/^(#{2,6}) ([\s\S]*)$/);block={...newBlock('heading'),level:String(match[1].length),text:match[2]};i++;}
     else if(mediaBlock(line)){block=mediaBlock(line);i++;}

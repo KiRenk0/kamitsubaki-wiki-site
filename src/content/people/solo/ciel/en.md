@@ -49,6 +49,8 @@ lifecycle:
   activity: "active"
   startedAt: "2021-06-04"
 summary: "A virtual singer discovered through KAMITSUBAKI STUDIO's internal audition, known for blue hair symbolizing the sky and a story of looking up for the first time."
+penlightColor: "#6EB4F7"
+cheerNote: "This guide marks CIEL in sky blue. Follow the show’s guidance on penlight use."
 ---
 ## Overview
 

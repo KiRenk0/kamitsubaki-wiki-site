@@ -21,7 +21,9 @@ const path=`/docs/${book?book+'/':''}${chapter?chapter+'/':''}`;
    <a class="docs-brand" href={`/${locale}/docs/`}>{copy.title}</a>
    <DocsSearch locale={locale}/>
    <details open class="docs-navigation"><summary>{copy.navigation}</summary>
-    <nav aria-label={copy.navigation}>{books.map(group=><section><a class="docs-group" href={group.href} aria-current={book===group.id&&!chapter?'page':undefined}>{copy.books[group.id]}</a><ul>{group.chapters.map(item=><li><a href={item.href} aria-current={book===group.id&&chapter===item.slug?'page':undefined}>{item.title}</a></li>)}</ul></section>)}</nav>
+    <nav aria-label={copy.navigation}>{books.map(group=><section><a class="docs-group" href={group.href} aria-current={book===group.id&&!chapter?'page':undefined}>{copy.books[group.id]}</a>
+     {(group.id!=='repowiki'||book==='repowiki')&&<ul>{group.chapters.map(item=><li><a href={item.href} aria-current={book===group.id&&chapter===item.slug?'page':undefined}>{item.title}</a></li>)}</ul>}
+    </section>)}</nav>
    </details>
   </aside>
   <div class="docs-main">

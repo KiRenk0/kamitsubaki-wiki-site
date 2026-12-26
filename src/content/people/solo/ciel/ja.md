@@ -50,6 +50,8 @@ lifecycle:
   activity: "active"
   startedAt: "2021-06-04"
 summary: "神椿市異住定獣課のオーディションでデビューしたバーチャルシンガー。空を象徴する青い髪がトレードマーク。"
+penlightColor: "#6EB4F7"
+cheerNote: "この手帳ではCIELの色をスカイブルーとしている。ペンライトの使用は当日の案内に従うこと。"
 ---
 ## 概要
 

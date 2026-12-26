@@ -116,8 +116,10 @@ const filters = [
           <div class="radar-record-score" data-radar-score><strong></strong><small></small></div>
         </div>
         <ul class="radar-missing" data-radar-missing></ul>
+        <p data-radar-drift hidden></p>
         <div class="radar-actions">
           <WorkspaceButton href="#radar-tasks" tone="quiet" data-radar-read>{c.read}</WorkspaceButton>
+          <WorkspaceButton href="#radar-tasks" tone="quiet" data-radar-compare hidden>{c.drift.compare}</WorkspaceButton>
           <WorkspaceButton href="#radar-tasks" tone="secondary" data-radar-edit>{c.edit}</WorkspaceButton>
         </div>
       </li>

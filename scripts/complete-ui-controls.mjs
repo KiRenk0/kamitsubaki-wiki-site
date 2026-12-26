@@ -4,18 +4,24 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {parse}=require(require.resolve('@astrojs/compiler',{paths:[require.resolve('astro')]}));
 const check=process.argv.includes('--check');
-const root=resolve('src'),exceptions=new Set(['WorkspaceButton.astro','WorkspaceControl.astro']);
+const root=resolve('src');
+const customComponents=new Set([
+ 'WorkspaceButton.astro','WorkspaceControl.astro',
+ 'HomeCommandBar.astro','HomeAiStage.astro','ObserverDashboard.astro',
+ 'HelpTip.astro','SupportHero.astro','Reader.astro','TableOfContents.astro',
+].map(file=>resolve(root,'components',file)));
 const report=[];
 async function files(dir){const result=[];for(const f of await readdir(dir,{withFileTypes:true})){const p=resolve(dir,f.name);if(f.isDirectory())result.push(...await files(p));else if(f.name.endsWith('.astro'))result.push(p);}return result;}
 function openEnd(source,offset){let quote='',depth=0;for(let i=offset;i<source.length;i++){const c=source[i];if(quote){if(c===quote&&source[i-1]!=='\\')quote='';continue;}if(c==='"'||c==="'"||c==='`'){quote=c;continue;}if(c==='{')depth++;else if(c==='}')depth--;else if(c==='>'&&depth===0)return i;}throw Error('Unclosed tag at '+offset+' '+JSON.stringify(source.slice(offset,offset+120)));}
 for(const path of await files(root)){
- if(exceptions.has(path.split('/').at(-1)))continue;
+ if(customComponents.has(path))continue;
  const source=await readFile(path,'utf8'),{ast}=await parse(source,{position:true});const changes=[];let buttons=0,controls=0;
  function walk(node){
+  if(node.attributes?.some(attribute=>attribute.name==='data-ui-custom'))return;
   const anchor=node.type==='element'&&node.name==='a'&&(node.attributes||[]).some(a=>a.name==='class'&&typeof a.value==='string'&&/(?:^|\s)(?:button|account-button|cg-button|sponsor-button|workspace-button)(?:\s|$)/.test(a.value));
   if(node.type==='element'&&(['button','input','select','textarea'].includes(node.name)||anchor)){
    const attrs=node.attributes||[],type=attrs.find(a=>a.name==='type')?.value;
-   if(node.name==='input'&&type==='hidden')return;
+   if(attrs.some(a=>a.name==='data-ui-kit')||node.name==='input'&&type==='hidden')return;
    const from=Buffer.from(source).subarray(0,node.position.start.offset).toString('utf8').length;if(source.slice(from,from+node.name.length+1)!=='<'+node.name)throw Error(path+' Invalid source position');const open=openEnd(source,from),replacement=node.name==='button'||anchor?'WorkspaceButton':'WorkspaceControl';
    changes.push({start:from+1,end:from+1+node.name.length,value:replacement});
    let extra=node.name==='select'?' as="select"':node.name==='textarea'?' as="textarea"':'';
@@ -30,7 +36,7 @@ for(const path of await files(root)){
   for(const child of node.children||[])walk(child);
  }
  walk(ast);if(!changes.length)continue;
- report.push({file:relative(resolve('.'),path),buttons,controls});
+ report.push({file:relative(resolve('.'),path).replaceAll('\\','/'),buttons,controls});
  if(check)continue;
  let next=source;for(const c of changes.sort((a,b)=>b.start-a.start||b.end-a.end))next=next.slice(0,c.start)+c.value+next.slice(c.end);
  const imports=[];for(const [name,count] of [['WorkspaceButton',buttons],['WorkspaceControl',controls]])if(count&&!source.includes('import '+name+' ')){

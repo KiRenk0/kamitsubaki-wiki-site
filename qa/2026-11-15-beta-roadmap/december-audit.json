@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "snapshot": "a1dad3f4d9894fd7fbb9ed7a1e7de882797289781de59729b82dad4dcb6edbba",
+  "modules": [
+    "music",
+    "atlas",
+    "visual",
+    "statistics",
+    "observatory",
+    "collections",
+    "challenges",
+    "ask",
+    "compare",
+    "evidence",
+    "languages",
+    "radio",
+    "rooms",
+    "physical",
+    "today",
+    "museum",
+    "live-mode",
+    "open-data"
+  ],
+  "coverage": {
+    "entities": 1841,
+    "relations": 3867,
+    "events": 518,
+    "songs": {
+      "total": 1559,
+      "withCredits": 154,
+      "withRecordedMedia": 806,
+      "withBpm": 0,
+      "withSourcedTags": 0
+    },
+    "lives": {
+      "total": 14,
+      "withSetlists": 3,
+      "withCompleteSetlists": 2,
+      "withCoordinates": 1,
+      "withTickets": 1
+    },
+    "physical": {
+      "items": 2,
+      "editions": 4,
+      "withBarcode": 1
+    },
+    "sources": {
+      "entities": 43,
+      "fieldClaims": 64
+    },
+    "visuals": {
+      "withDates": 2
+    }
+  },
+  "unresolved": {
+    "relations": [],
+    "factDrift": [],
+    "identities": [
+      {
+        "id": "ichinose-ruri",
+        "field": "identity",
+        "kind": "unverified-record"
+      },
+      {
+        "id": "official-fan-salons",
+        "field": "identity",
+        "kind": "unverified-record"
+      },
+      {
+        "id": "radio-recordings",
+        "field": "identity",
+        "kind": "unverified-record"
+      },
+      {
+        "id": "release-presentations",
+        "field": "identity",
+        "kind": "unverified-record"
+      }
+    ],
+    "fieldClaims": [
+      {
+        "id": "myu:personal-activity-unresolved",
+        "entityId": "myu",
+        "field": "lifecycle.activity",
+        "status": "unreviewed",
+        "sourceIds": [
+          "valis-solo-announcement-2026"
+        ],
+        "note": "Personal activity after project graduation is not established by this notice. Keep it unknown rather than treating graduation as retirement."
+      },
+      {
+        "id": "rime:design-attribution-review",
+        "entityId": "rime",
+        "field": "relations.character-designed-by",
+        "status": "unreviewed",
+        "sourceIds": [
+          "palow-rime-reference-sheets",
+          "palow-official-profile"
+        ],
+        "note": "PALOW.’s official account publishes three RIME design reference images. PHASE links the same account. This supports the existing translated attribution, but the post does not explicitly say character-design credit; keep this inference separately unreviewed rather than inventing a credit sentence."
+      }
+    ]
+  },
+  "acceptance": {
+    "local": "See the dated QA report for commands and actual results.",
+    "online": "Not assessed by this read-only inventory. Record environment and normal-account validation separately.",
+    "device": "Real camera, media provider and physical-device acceptance remain separate from fixtures."
+  }
+}

@@ -54,6 +54,8 @@ lifecycle:
   startedAt: "2021-07-07"
 voiceEngines: []
 summary: "花譜の歌声をもとに生まれた音楽的同位体 CeVIO AI / Synthesizer V ライブラリ。"
+penlightColor: "#F29AC2"
+cheerNote: "この手帳では音声のもととなった花譜と同じピンクを使用。V.I.Pが登場するライブでも、公演ごとの案内に従うこと。"
 ---
 ## 概要
 

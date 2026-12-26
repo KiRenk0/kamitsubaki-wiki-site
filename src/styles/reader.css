@@ -730,4 +730,16 @@ html[data-theme='light'] body:has(.reader-artwork) { --reader-art-paper: 252 251
   .wiki-article-actions .labs-bookmark button,
   .wiki-article-actions .labs-bookmark a,
   .wiki-article-actions .share-popover__trigger.workspace-button.dui-btn { flex: 1 1 auto; width: 100%; height: 40px; min-height: 40px; padding-inline: 8px; font-size: 12px; }
+  .wiki-article-actions > .wiki-source-link { height: 40px; min-height: 40px; }
+}
+@media (max-width: 460px) {
+  /* Five labels share one row only without their icons; longer wording wraps inside the frame. */
+  .wiki-article-actions { flex-wrap: wrap; }
+  .wiki-article-actions > :is(button, a),
+  .wiki-article-actions .labs-bookmark > a,
+  .wiki-article-actions .labs-bookmark > button.workspace-button.dui-btn,
+  .wiki-article-actions .share-popover__trigger.workspace-button.dui-btn { width: auto; padding-inline: 6px; }
+  .wiki-article-actions > :is(button, a) svg,
+  .wiki-article-actions .share-popover__trigger svg,
+  .wiki-article-actions .labs-bookmark button:not([aria-pressed='true'])::before { display: none; }
 }

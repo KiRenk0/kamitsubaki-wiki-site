@@ -52,6 +52,8 @@ lifecycle:
   activity: "active"
   startedAt: "2024-01-14"
 summary: "A new-generation virtual singer-songwriter and a new branching point of KAF, channeling impulsive feelings into song."
+penlightColor: "#E8788A"
+cheerNote: "This guide marks Kaika in rose pink. Follow the event’s guidance on penlight use."
 ---
 ## Overview
 

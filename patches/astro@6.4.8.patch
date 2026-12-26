@@ -1,0 +1,35 @@
+diff --git a/dist/content/mutable-data-store.js b/dist/content/mutable-data-store.js
+index 6a86c3ee2b8eb485f9724c9d075decf7d75b1455..5fa64c296d7d3490c14068f45bae28bac198168c 100644
+--- a/dist/content/mutable-data-store.js
++++ b/dist/content/mutable-data-store.js
+@@ -8,6 +8,21 @@ import { ImmutableDataStore } from "./data-store.js";
+ import { contentModuleToId } from "./utils.js";
+ const SAVE_DEBOUNCE_MS = 500;
+ const MAX_DEPTH = 10;
++async function renameWithRetry(source, destination) {
++  // Windows readers can briefly deny replacement. Keep the complete temporary
++  // file and retry only the atomic rename, preserving the previous cache.
++  for (let attempt = 0; ; attempt++) {
++    try {
++      await fs.rename(source, destination);
++      return;
++    } catch (error) {
++      if (process.platform !== "win32" || attempt >= 8 || !["EPERM", "EACCES", "EBUSY"].includes(error?.code)) {
++        throw error;
++      }
++      await new Promise((resolve) => setTimeout(resolve, 50 * (attempt + 1)));
++    }
++  }
++}
+ class MutableDataStore extends ImmutableDataStore {
+   #file;
+   #assetsFile;
+@@ -243,7 +258,7 @@ ${lines.join(",\n")}]);
+         return;
+       }
+       await fs.writeFile(tempFile, data);
+-      await fs.rename(tempFile, filePath);
++      await renameWithRetry(tempFile, filePath);
+     } finally {
+       this.#writing.delete(fileKey);
+       if (this.#pending.has(fileKey)) {

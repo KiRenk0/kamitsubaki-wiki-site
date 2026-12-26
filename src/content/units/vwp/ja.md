@@ -57,6 +57,8 @@ license:
   sourceTitle: "V.W.P"
   sourceUrl: "https://mzh.moegirl.org.cn/V.W.P"
   modifications: "V.G.P. の2回の配信記録を日本語に翻訳・翻案しました。"
+penlightColor: "#9B59B6"
+cheerNote: "グループの応援カラーは紫。派生曲は歌う二人のいずれかの色、全員曲は紫や好きなメンバーの色を選べる。使用は公演ごとの案内に従うこと。"
 ---
 ## 概要
 

@@ -55,6 +55,8 @@ lifecycle:
   startedAt: "2023-01-25"
 voiceEngines: []
 summary: "A CeVIO AI musical isotope built from KOKO's vocal data, bringing the power and clarity of the original voice to synthesized music creation."
+penlightColor: "#8A5CFF"
+cheerNote: "This guide uses purple to match the voice provider, KOKO. For V.I.P appearances, follow the show’s penlight guidance."
 ---
 ## Overview
 

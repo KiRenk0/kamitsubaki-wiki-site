@@ -14,6 +14,20 @@ import { siteMarkdownOptions } from './src/lib/markdown.mjs';
 import thumbnails from './scripts/thumbnail-integration.mjs';
 
 const { PUBLIC_SITE_URL } = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), 'PUBLIC_');
+// Scratch/build trees (hundreds of thousands of files in .local alone) stay
+// unwatched: registering a native watcher for every directory under them
+// starves the dev server until Vite's module runner times out.
+const unwatchedTrees = [
+  '**/.local/**',
+  '**/.pnpm-store/**',
+  '**/.astro/**',
+  '**/.cache/**',
+  '**/.wrangler/**',
+  '**/dist/**',
+  '**/dist-website/**',
+  '**/prototypes/**',
+  '**/public/_editor/**',
+];
 const isPreviewEnv =
   process.env.PUBLIC_PREVIEW_MODE === 'true' ||
   (process.env.CF_PAGES === '1' && Boolean(process.env.CF_PAGES_BRANCH) && process.env.CF_PAGES_BRANCH !== 'main');
@@ -91,7 +105,7 @@ export default defineConfig({
       allowedHosts: ['dev.kamitsubaki.wiki'],
       // Local snapshots, package stores and build output can contain entire
       // project copies. Watching them delays SSR module loads on Windows.
-      watch: { ignored: ['**/.local/**', '**/.pnpm-store/**', '**/.wrangler/**', '**/dist/**'] },
+      watch: { ignored: unwatchedTrees },
       proxy: {...visualExplorerProxy(), ...nearbyDevProxy},
     },
     plugins: [excludeLegacyMapSecret, workspaceBoundary(), localPagefind(), localObserverMap(), fallbackFontDisplay(), tailwindcss()],

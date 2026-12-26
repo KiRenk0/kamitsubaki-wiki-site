@@ -62,7 +62,7 @@ const copy = resolveLocaleCopy({
 >
   <div class="home-command-bar__modes" data-command-modes role="tablist" aria-label={copy.regionLabel}>
     <span class="home-command-bar__indicator" data-command-indicator aria-hidden="true"></span>
-    <button
+    <button data-ui-custom
       type="button"
       role="tab"
       class="home-command-bar__mode is-active"
@@ -72,7 +72,7 @@ const copy = resolveLocaleCopy({
       <Icon name="search" />
       <span>{copy.searchTab}</span>
     </button>
-    <button
+    <button data-ui-custom
       type="button"
       role="tab"
       class="home-command-bar__mode"
@@ -96,7 +96,7 @@ const copy = resolveLocaleCopy({
         </svg>
       </span>
     </span>
-    <input
+    <input data-ui-custom
       type="search"
       class="home-command-bar__input"
       data-command-input
@@ -106,7 +106,7 @@ const copy = resolveLocaleCopy({
       spellcheck="false"
     />
     <kbd class="home-command-bar__shortcut" data-search-shortcut>Ctrl+K</kbd>
-    <button type="submit" class="home-command-bar__submit" data-command-submit>
+    <button data-ui-custom type="submit" class="home-command-bar__submit" data-command-submit>
       <span>{copy.submitSearch}</span>
       <Icon name="arrow-right" />
     </button>
@@ -116,19 +116,19 @@ const copy = resolveLocaleCopy({
     <div class="home-command-bar__suggestions-stage">
       <div class="home-command-bar__suggestions is-visible" data-command-chips="search">
         {copy.suggestions.map((term: string) => (
-          <button type="button" class="home-command-bar__chip" data-command-chip={term}>
+          <button data-ui-custom type="button" class="home-command-bar__chip" data-command-chip={term}>
             {term}
           </button>
         ))}
       </div>
       <div class="home-command-bar__suggestions" data-command-chips="ai" aria-hidden="true">
         {copy.aiSuggestions.map((prompt: string, idx: number) => (
-          <button type="button" class="home-command-bar__chip home-command-bar__chip--ai" data-command-chip={prompt} tabindex="-1">
+          <button data-ui-custom type="button" class="home-command-bar__chip home-command-bar__chip--ai" data-command-chip={prompt} tabindex="-1">
             <span class="home-command-bar__chip-index" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
             <span>{prompt}</span>
           </button>
         ))}
-        <button type="button" class="home-command-bar__chip home-command-bar__chip--resume" data-command-resume hidden tabindex="-1">
+        <button data-ui-custom type="button" class="home-command-bar__chip home-command-bar__chip--resume" data-command-resume hidden tabindex="-1">
           <span>{copy.resumeChat}</span>
           <Icon name="arrow-up-right" />
         </button>
