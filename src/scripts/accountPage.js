@@ -1,4 +1,4 @@
-import {mountProfile,mountSecurity,profileDirty as isProfileDirty,resetProfile,resetSecurity} from './accountComponentBridge.js';
+import {mountProfile,mountSecurity,promptSecuritySudo,profileDirty as isProfileDirty,resetProfile,resetSecurity} from './accountComponentBridge.js';
 import {upgradeSavedEntryLink} from '../lib/savedEntryLink.mjs';
 import {serviceAvailabilityCopy} from '../lib/serviceAvailabilityCopy.mjs';
 import {confirmAccount} from './accountConfirm.js';
@@ -12,7 +12,20 @@ const element=(tag,text)=>{const el=document.createElement(tag);if(text!==undefi
 let rendered=null,loadedOwner=null,loading=false,profileOwner=null;
 const profileHost=$('[data-profile-component]');
 const securityHost=$('[data-security-component]');
-let profileMounted=false,securityMounted=false,activePanel='overview';
+let profileMounted=false,securityMounted=false,activePanel='overview',activeProfileTab=location.hash==='#benefits'?'benefits':'basic';
+const syncProfileSubtabs=()=>{
+  const hasCloudmail=Boolean(state.account?.cloudmailAccounts?.length);
+  const cmTab=$('[data-account-cloudmail-tab]');
+  if(cmTab)cmTab.hidden=!hasCloudmail;
+  if(activeProfileTab==='cloudmail'&&!hasCloudmail)activeProfileTab='basic';
+  root?.querySelectorAll('[data-profile-tab]').forEach(btn=>{
+    btn.setAttribute('aria-selected',String(btn.dataset.profileTab===activeProfileTab));
+  });
+  root?.querySelectorAll('[data-profile-tab-panel]').forEach(panel=>{
+    const key=panel.dataset.profileTabPanel;
+    panel.hidden=key!==activeProfileTab||(key==='cloudmail'&&!hasCloudmail);
+  });
+};
 const ensureProfile=()=>profileMounted?Promise.resolve():mountProfile(profileHost).then(()=>{profileMounted=true;});
 const ensureSecurity=()=>{
   if(!securityHost||!state.viewer||!state.account)return Promise.resolve();
@@ -28,7 +41,26 @@ const ensureSecurity=()=>{
 };
 void ensureProfile().catch(error=>{console.error('Profile component load failed',error);$('[data-profile-status]').textContent=c.loadFailed;$('[data-account-reload]').hidden=false;});
 const date=value=>{if(!value)return '';const iso=value.includes('T')?value:value.replace(' ','T')+'Z';const d=new Date(iso);return Number.isNaN(d.getTime())?'':d.toLocaleString(locale);};
-const message=(target,error)=>{const code=error?.message;$(target).textContent=code==='account_changed'?c.accountChanged:code==='login_with_other_provider'?c.loginWithOther:code==='identity_changed'?c.identityChanged:error?.status===401?c.sessionExpired:c.error;};
+const stepUpCopy=locale==='en'
+  ?{reauth:'Please verify your identity to continue.',cancelled:'Identity verification cancelled.',factorRequired:'Two-factor authentication is enabled. Enter your 6-digit authenticator code or a recovery code to confirm deletion.',factorInvalid:'Invalid authenticator or recovery code. Check and try again.'}
+  :locale==='ja'
+    ?{reauth:'続行するには本人確認を行ってください。',cancelled:'本人確認をキャンセルしました。',factorRequired:'二段階認証が有効です。削除を確定するには認証アプリの6桁コードまたは復旧コードを入力してください。',factorInvalid:'認証コードまたは復旧コードが正しくありません。'}
+    :{reauth:'为保护账号与隐私数据，请先完成身份验证后继续。',cancelled:'已取消身份验证。',factorRequired:'当前账号已开启两步验证，请输入 6 位验证器动态码或恢复码以确认注销。',factorInvalid:'验证码或恢复码无效，请核对后重试。'};
+const message=(target,error)=>{
+  const code=error?.message;
+  $(target).textContent=code==='account_changed'?c.accountChanged:code==='login_with_other_provider'?c.loginWithOther:code==='identity_changed'?c.identityChanged:code==='reauth_required'?stepUpCopy.reauth:code==='reauth_cancelled'?stepUpCopy.cancelled:code==='factor_required'?stepUpCopy.factorRequired:code==='factor_invalid'?stepUpCopy.factorInvalid:error?.status===401?c.sessionExpired:c.error;
+};
+async function withStepUp(fn){
+  try{return await fn();}
+  catch(error){
+    if(error?.message==='reauth_required'&&securityHost){
+      const verified=await promptSecuritySudo(securityHost);
+      if(verified)return fn();
+      throw new Error('reauth_cancelled');
+    }
+    throw error;
+  }
+}
 async function action(button,target,fn){button.disabled=true;try{await fn();}catch(e){message(target,e);}finally{button.disabled=false;}}
 function render() {
   if(!root)return;
@@ -36,6 +68,7 @@ function render() {
   if(recent){recent.replaceChildren();try{const items=readLibrary(localStorage).items.slice(-4).reverse();for(const item of items){const link=element('a',item.title);link.href=item.path;recent.append(link);void upgradeSavedEntryLink(link);}}catch{}if(!recent.children.length)recent.append(element('p',recent.dataset.emptyLabel));}
   if(profileOwner!==(state.viewer?.userId||null)){profileOwner=state.viewer?.userId||null;resetProfile(profileHost);resetSecurity(securityHost);securityMounted=false;rendered=null;}
   root.querySelectorAll('[data-account-member]:not([data-account-panel])').forEach(el=>{el.hidden=!state.viewer || !state.account || (el.hasAttribute('data-account-cloudmail') && !(state.account?.cloudmailAccounts?.length));});
+  syncProfileSubtabs();
   if(!state.viewer){resetProfile(profileHost);resetSecurity(securityHost);securityMounted=false;loadedOwner=null;rendered=null;return;}
   if(activePanel==='security' && state.account)void ensureSecurity();
   if(loadedOwner!==state.viewer.userId && !loading && state.accountLoad!=='loading' && state.accountLoad!=='error'){
@@ -49,9 +82,12 @@ function render() {
     $('[data-deletion-status]').textContent=deletion?c[deletion.status]||c.pending:'';
     $('[data-deletion-cancel]').hidden=deletion?.status!=='pending';
     $('[data-deletion-form]').hidden=['pending','processing'].includes(deletion?.status);
-    const creditToggle=$('[data-credit-visible]');
-    if(creditToggle&&profile){
-      creditToggle.checked=Number(profile.public_credits_visible??1)!==0;
+    const factorField=$('[data-deletion-factor-field]');
+    if(factorField){
+      const needsFactor=Boolean(state.viewer?.twoFactorEnabled);
+      factorField.hidden=!needsFactor;
+      const factorInput=factorField.querySelector('input');
+      if(factorInput)factorInput.required=needsFactor;
     }
     const cmSection=$('[data-account-cloudmail]');
     const cmList=$('[data-account-cloudmail-list]');
@@ -87,40 +123,15 @@ function render() {
         if(portalHref)cmPortal.href=portalHref;
       }
     }
+    syncProfileSubtabs();
   }
 }
 if(root){
-  const creditToggle=$('[data-credit-visible]');
-  creditToggle?.addEventListener('change',async()=>{
-    const owner=state.viewer?.userId,profile=state.account?.profile;
-    const statusEl=$('[data-credit-privacy-status]');
-    if(!owner||!profile){creditToggle.checked=!creditToggle.checked;return;}
-    creditToggle.disabled=true;
-    if(statusEl)statusEl.textContent='';
-    try{
-      const updated=await api('/api/account/profile',{
-        method:'PATCH',
-        owner,
-        body:{
-          displayName:profile.display_name||'Observer',
-          locale:profile.primary_locale||locale||'zh',
-          avatar:'keep',
-          version:Number(profile.profile_version||0),
-          publicCreditsVisible:creditToggle.checked,
-        },
-      });
-      if(state.viewer?.userId===owner){
-        state.account={...updated,currentProvider:state.account?.currentProvider};
-        resetProfile(profileHost);
-        if(statusEl)statusEl.textContent=c.saved;
-      }
-    }catch(error){
-      creditToggle.checked=Number(state.account?.profile?.public_credits_visible??1)!==0;
-      message('[data-credit-privacy-status]',error);
-      if(error?.message==='profile_conflict')await loadAccount();
-    }finally{
-      creditToggle.disabled=false;
-    }
+  root.querySelectorAll('[data-profile-tab]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      activeProfileTab=btn.dataset.profileTab||'basic';
+      syncProfileSubtabs();
+    });
   });
   const authResult=new URL(location.href).searchParams.get('aiAuth');
   if(authResult)$('[data-account-action-status]').textContent=authResult==='success'?c.loginSuccess:new URL(location.href).searchParams.get('aiAuthCode')==='database_daily_limit'?serviceAvailabilityCopy(locale).databaseLimit:c.loginError;
@@ -157,6 +168,10 @@ if(root){
   initializeLibrary($('[data-account-library]'),JSON.parse($('[data-account-library]').dataset.copy));
   window.addEventListener('kamitsubaki-account-panel-change',event=>{
     activePanel=event.detail?.panel||'overview';
+    if(activePanel==='profile'){
+      if(location.hash==='#benefits')activeProfileTab='benefits';
+      syncProfileSubtabs();
+    }
     if(activePanel==='security')void ensureSecurity();
   });
   window.addEventListener('kamitsubaki-account-state',()=>{render();void maybeAcceptTeamInvite();});window.addEventListener('kamitsubaki-library-change',render);window.addEventListener('storage',event=>{if(event.key===libraryStorageKey())render();});render();void maybeAcceptTeamInvite();
@@ -171,9 +186,26 @@ if(root){
   $('[data-guest-cancel]').addEventListener('click',()=>{$('[data-guest-preview-result]').hidden=true;});
   $('[data-guest-merge]').addEventListener('click',event=>void action(event.currentTarget,'[data-account-action-status]',async()=>{mergeGuest();$('[data-guest-preview-result]').hidden=true;$('[data-account-action-status]').textContent=c.merged;}));
   for(const [selector,path,name] of [['[data-account-export]','/api/account/export','kamitsubaki-account.json'],['[data-ai-export]','/api/account/ai-export','kamitsubaki-ai.json']]){
-    $(selector).addEventListener('click',event=>void action(event.currentTarget,'[data-data-status]',async()=>{const data=await api(path);download(name,data);$('[data-data-status]').textContent=c.saved;}));
+    $(selector).addEventListener('click',event=>void action(event.currentTarget,'[data-data-status]',async()=>{const data=await withStepUp(()=>api(path));download(name,data);$('[data-data-status]').textContent=c.saved;}));
   }
-  $('[data-deletion-form]').addEventListener('submit',event=>{event.preventDefault();void action(event.currentTarget.querySelector('button'),'[data-data-status]',async()=>{await api('/api/account/deletion',{method:'POST',body:{confirm:event.currentTarget.elements.confirmation.value}});await loadAccount();});});
+  $('[data-deletion-form]').addEventListener('submit',event=>{
+    event.preventDefault();
+    const form=event.currentTarget;
+    void action(form.querySelector('button'),'[data-data-status]',async()=>{
+      const rawFactor=String(form.elements.factor?.value||'').trim();
+      const factorPayload=!rawFactor?{}:/^\d{6}$/.test(rawFactor)?{code:rawFactor}:{recoveryCode:rawFactor};
+      try{
+        await withStepUp(()=>api('/api/account/deletion',{method:'POST',body:{confirm:form.elements.confirmation.value,...factorPayload}}));
+      }catch(error){
+        if(error?.message==='factor_required'){
+          const factorField=$('[data-deletion-factor-field]');
+          if(factorField){factorField.hidden=false;const input=factorField.querySelector('input');if(input){input.required=true;input.focus();}}
+        }
+        throw error;
+      }
+      await loadAccount();
+    });
+  });
   $('[data-deletion-cancel]').addEventListener('click',event=>void action(event.currentTarget,'[data-data-status]',async()=>{await api('/api/account/deletion/cancel',{method:'POST',body:{}});await loadAccount();}));
 }
 

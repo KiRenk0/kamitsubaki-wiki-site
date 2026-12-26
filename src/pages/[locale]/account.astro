@@ -25,6 +25,7 @@ import {labsCopy} from '../../lib/labsCopy.mjs';
 import '../../styles/account.css';
 import '../../styles/creatorWorkspace.css';
 import '../../styles/labs.css';
+import '../../styles/siteNotifications.css';
 export function getStaticPaths(){return supportedLocales.map(locale=>({params:{locale}}));}
 const locale=Astro.params.locale||'zh', c=accountCopy(locale), site=getLocalizedSite(await getCollection('site'),locale);
 const ui=accountWorkspaceCopy(locale);
@@ -155,11 +156,12 @@ const cloudmailUi = locale === 'ja'
             <div class="account-home-identity-wrap">
               <p class="account-kicker">OBSERVER PROFILE</p>
               <h2 class="account-overview-identity" data-account-identity data-guest-title={ui.welcome}>{ui.welcome}</h2>
-              <p class="account-note">{ui.welcomeNote}</p>
+              <div class="account-overview-badges" data-account-overview-badges hidden></div>
+              <p class="account-note" data-account-overview-bio data-default-note={ui.welcomeNote}>{ui.welcomeNote}</p>
             </div>
             <div class="account-home-header-actions">
               <a class="account-overview-primary" href={`/${locale}/contribute/`}><span>{ui.newSubmission}</span><span aria-hidden="true"><Icon name="arrow-up-right" size={15} /></span></a>
-              <a class="account-overview-secondary" href="#creator"><span>{ui.openCreator}</span><span aria-hidden="true"><Icon name="arrow-right" size={15} /></span></a>
+              <a class="account-overview-secondary" href="#profile"><span>{shortcutCopy.profile}</span><span aria-hidden="true"><Icon name="arrow-right" size={15} /></span></a>
             </div>
           </header>
 
@@ -212,6 +214,97 @@ const cloudmailUi = locale === 'ja'
           </section>
         </section>
 
+        <section data-account-panel="notifications" class="account-section account-surface" data-account-member data-locale={locale} hidden>
+          <header class="account-panel-heading">
+            <span class="account-kicker">NOTIFICATIONS / PREFERENCES</span>
+            <h2>{locale === 'en' ? 'Notification Center & Mail Preferences' : locale === 'ja' ? '通知センター・メール設定' : '通知中心与邮件偏好'}</h2>
+            <p>{locale === 'en' ? 'View submission reviews, replies, and site announcements. Control in-app, email, and browser desktop notifications per category.' : locale === 'ja' ? '投稿の審査状況や返信、重要なお知らせを確認し、カテゴリごとに受信チャネルを細かく設定できます。' : '查看投稿审核进展、讨论回复与站内重要公告，并按分类精细管理站内、系统邮件与浏览器桌面推送偏好。'}</p>
+          </header>
+
+          <div class="acct-notif-alert" data-acct-notif-suppression hidden>
+            <div>
+              <strong>{locale === 'en' ? 'Notification emails paused due to bounce' : locale === 'ja' ? 'バウンス検出により通知メールが一時停止中です' : '你的邮箱近期触发过退信，站内通知邮件已自动暂停'}</strong>
+              <div class="acct-notif-alert__detail">{locale === 'en' ? 'Security verification codes are unaffected. Re-verify or update your email in Security to restore delivery immediately.' : locale === 'ja' ? 'セキュリティ認証コードには影響しません。セキュリティ設定でメールアドレスを再確認すると自動復旧します。' : '账号安全验证码不受影响；前往「账号安全」重新验证或更换邮箱后将自动解除暂停。'}</div>
+            </div>
+            <a class="account-overview-secondary" href="#security">{locale === 'en' ? 'Go to Security' : locale === 'ja' ? 'セキュリティ設定へ' : '前往账号安全'}</a>
+          </div>
+
+          <div class="acct-notif-stats" aria-label={locale === 'en' ? 'Notification summary' : '通知概览'}>
+            <div class="acct-notif-stat">
+              <span class="acct-notif-stat__label">{locale === 'en' ? 'UNREAD' : locale === 'ja' ? '未読' : '未读通知'}</span>
+              <strong class="acct-notif-stat__value" data-acct-notif-stat="unread">—</strong>
+            </div>
+            <div class="acct-notif-stat">
+              <span class="acct-notif-stat__label">{locale === 'en' ? 'RECENT' : locale === 'ja' ? '通知総数' : '近期记录'}</span>
+              <strong class="acct-notif-stat__value" data-acct-notif-stat="total">—</strong>
+            </div>
+            <div class="acct-notif-stat">
+              <span class="acct-notif-stat__label">{locale === 'en' ? 'EMAIL HEALTH' : locale === 'ja' ? 'メール配信' : '邮箱投递'}</span>
+              <strong class="acct-notif-stat__value" data-acct-notif-stat="mail">—</strong>
+            </div>
+          </div>
+
+          <div class="acct-notif-toolbar">
+            <div class="acct-notif-pills" role="group" aria-label={locale === 'en' ? 'Filter notifications' : '通知筛选'}>
+              <WorkspaceButton type="button" tone="quiet" class="acct-notif-pill" data-acct-notif-filter="all" aria-pressed="true">{locale === 'en' ? 'All' : locale === 'ja' ? 'すべて' : '全部通知'}</WorkspaceButton>
+              <WorkspaceButton type="button" tone="quiet" class="acct-notif-pill" data-acct-notif-filter="unread" aria-pressed="false">{locale === 'en' ? 'Unread' : locale === 'ja' ? '未読' : '仅未读'}</WorkspaceButton>
+              <WorkspaceButton type="button" tone="quiet" class="acct-notif-pill" data-acct-notif-filter="archived" aria-pressed="false">{locale === 'en' ? 'Archived' : locale === 'ja' ? 'アーカイブ' : '已归档'}</WorkspaceButton>
+            </div>
+            <WorkspaceButton type="button" class="account-button" data-acct-notif-readall>{locale === 'en' ? 'Mark all read' : locale === 'ja' ? 'すべて既読' : '全部标为已读'}</WorkspaceButton>
+          </div>
+          <p class="account-inline-status" data-acct-notif-status role="status"></p>
+          <div class="acct-notif-list-shell" data-acct-notif-list></div>
+
+          <hr class="acct-notif-divider" />
+
+          <header class="account-panel-heading">
+            <span class="account-kicker">CHANNEL MATRIX / WEB PUSH</span>
+            <h3>{locale === 'en' ? 'Delivery Channels & Desktop Push' : locale === 'ja' ? '受信チャネル・デスクトップ通知' : '通知渠道矩阵与浏览器桌面推送'}</h3>
+            <p>{locale === 'en' ? 'Security verification codes and critical account alerts are always delivered regardless of these toggles.' : locale === 'ja' ? 'ログイン認証コードや重要なセキュリティ通知は設定に関わらず必ず送信されます。' : '账号验证码与高危安全告警始终强制送达，不受下方订阅开关影响。'}</p>
+          </header>
+
+          <div class="acct-notif-matrix-wrap">
+            <table class="acct-notif-matrix">
+              <thead>
+                <tr>
+                  <th>{locale === 'en' ? 'Category' : locale === 'ja' ? '通知カテゴリ' : '通知分类'}</th>
+                  <th>{locale === 'en' ? 'In-App' : locale === 'ja' ? 'サイト内' : '站内通知'}</th>
+                  <th>{locale === 'en' ? 'Email' : locale === 'ja' ? 'メール' : '系统邮件'}</th>
+                  <th>{locale === 'en' ? 'Push' : locale === 'ja' ? 'プッシュ' : '桌面推送'}</th>
+                </tr>
+              </thead>
+              <tbody data-acct-notif-matrix-body></tbody>
+            </table>
+          </div>
+
+          <div class="acct-notif-toolbar">
+            <label class="acct-notif-digest-label">
+              <span>{locale === 'en' ? 'Review mail delivery pace:' : locale === 'ja' ? '審査メール送信頻度：' : '审稿类邮件频率：'}</span>
+              <WorkspaceControl as="select" class="acct-notif-digest-select" data-acct-notif-digest>
+                <option value="batch">{locale === 'en' ? 'Smart 3-min digest (Recommended)' : locale === 'ja' ? '3分間まとめて送信（推奨）' : '智能 3 分钟防轰炸合并（推荐）'}</option>
+                <option value="instant">{locale === 'en' ? 'Instant per event' : locale === 'ja' ? '即時送信' : '每条立即单独发送'}</option>
+              </WorkspaceControl>
+            </label>
+            <div class="acct-notif-save-group">
+              <span class="acct-notif-dirty-hint" data-acct-notif-dirty hidden>{locale === 'en' ? 'Unsaved changes' : locale === 'ja' ? '未保存の変更があります' : '有未保存的更改'}</span>
+              <WorkspaceButton type="button" tone="primary" class="account-button account-primary" data-acct-notif-save-prefs>{locale === 'en' ? 'Save preferences' : locale === 'ja' ? '設定を保存' : '保存通知偏好'}</WorkspaceButton>
+            </div>
+          </div>
+          <p class="account-inline-status" data-acct-notif-pref-status role="status"></p>
+
+          <div class="acct-notif-push-box">
+            <div class="acct-notif-push-copy">
+              <strong>{locale === 'en' ? 'Browser Desktop Notifications (Web Push)' : locale === 'ja' ? 'ブラウザデスクトップ通知（Web Push）' : '浏览器桌面通知（Web Push）'}</strong>
+              <p class="account-inline-status" data-acct-push-status role="status"></p>
+            </div>
+            <div class="acct-notif-push-actions">
+              <WorkspaceButton type="button" class="account-button" data-acct-push-enable hidden>{locale === 'en' ? 'Enable on this device' : locale === 'ja' ? 'この端末でオン' : '开启本设备桌面通知'}</WorkspaceButton>
+              <WorkspaceButton type="button" class="account-button" data-acct-push-disable hidden>{locale === 'en' ? 'Disable' : locale === 'ja' ? 'オフにする' : '关闭桌面通知'}</WorkspaceButton>
+              <WorkspaceButton type="button" class="account-button" data-acct-push-test hidden>{locale === 'en' ? 'Send test' : locale === 'ja' ? 'テスト送信' : '发送测试推送'}</WorkspaceButton>
+            </div>
+          </div>
+        </section>
+
         <section data-account-panel="creator" class="account-section creator-page" data-account-member hidden>
           <CreatorCenterPanel locale={locale} embedded/>
         </section>
@@ -250,51 +343,53 @@ const cloudmailUi = locale === 'ja'
           </details>
         </section>
 
-        <section data-account-panel="profile" class="account-section account-surface" data-account-member hidden>
-          <header class="account-panel-heading">
-            <span class="account-kicker">01 / PROFILE</span>
-            <h2>{c.profile}</h2>
-            <p>{ui.profileNote}</p>
-          </header>
-          <div data-profile-component></div>
-          <p class="account-inline-status" data-profile-status role="status"></p>
-          <div class="account-credit-privacy" data-credit-privacy>
-            <label class="account-credit-privacy__toggle">
-              <input type="checkbox" data-credit-visible checked />
-              <span>
-                <strong>{locale === 'en' ? 'Show my profile on the public contributors list' : locale === 'ja' ? '公開貢献者名簿に自分のプロフィールを表示する' : '在公开共建者名录中展示我的署名与头像'}</strong>
-                <small>{locale === 'en' ? 'When enabled, your approved public edits, articles, gallery sets, events and fan groups appear under your display name. Turn off to stay anonymous.' : locale === 'ja' ? '有効にすると、承認・公開された項目編集、記事、ギャラリー、企画・グループ投稿があなたの表示名で掲載されます。オフにすると匿名になります。' : '开启后，你已过审并公开的词条、文章、图库、时间轴、企划与同好群贡献将以你的公开昵称上榜；关闭后公开榜与动态流将隐去你的署名。'}</small>
-              </span>
-            </label>
-            <p class="account-inline-status" data-credit-privacy-status role="status"></p>
+        <div data-account-panel="profile" class="account-profile-shell" data-account-member hidden>
+          <div class="account-profile-subtabs" role="tablist" aria-label={c.profile} data-profile-subtabs>
+            <button type="button" role="tab" aria-selected="true" class="account-profile-subtab" data-profile-tab="basic">
+              <Icon name="user-round" size={14} />
+              <span>{locale === 'en' ? 'Profile & identity' : locale === 'ja' ? '基本プロフィール' : '基本资料与名片'}</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="account-profile-subtab" data-profile-tab="benefits">
+              <Icon name="sparkles" size={14} />
+              <span>{benefitsCopy(locale).title}</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="account-profile-subtab" data-profile-tab="cloudmail" data-account-cloudmail-tab hidden>
+              <Icon name="mail" size={14} />
+              <span>{cloudmailUi.title}</span>
+            </button>
           </div>
-        </section>
 
-        <section data-account-panel="profile" class="account-section account-surface" data-account-member hidden>
-          <header class="account-panel-heading">
-            <span class="account-kicker">02 / BENEFITS</span>
-            <h2>{benefitsCopy(locale).title}</h2>
-            <p>{benefitsCopy(locale).intro}</p>
-          </header>
-          <div data-account-benefits>
-            <WorkspaceButton type="button" class="account-button" data-benefit-refresh>{benefitsCopy(locale).refresh}</WorkspaceButton>
-            <p data-benefit-status role="status"></p>
-            <div data-benefit-view></div>
-          </div>
-        </section>
+          <section class="account-section account-profile-panel" data-profile-tab-panel="basic">
+            <div data-profile-component></div>
+            <p class="account-inline-status" data-profile-status role="status"></p>
+          </section>
 
-        <section data-account-panel="profile" class="account-section account-surface" data-account-member data-account-cloudmail hidden>
-          <header class="account-panel-heading">
-            <span class="account-kicker">{cloudmailUi.kicker}</span>
-            <h2>{cloudmailUi.title}</h2>
-            <p>{cloudmailUi.intro}</p>
-          </header>
-          <ul class="account-cloudmail-list" data-account-cloudmail-list data-copy-label={cloudmailUi.copy} data-copied-label={cloudmailUi.copied} data-note-fallback={cloudmailUi.noteFallback}></ul>
-          <div class="account-actions">
-            <a class="account-overview-secondary account-inline-cta" data-account-cloudmail-portal href="#" target="_blank" rel="noopener noreferrer" hidden><span>{cloudmailUi.openPortal}</span><span aria-hidden="true"><Icon name="arrow-up-right" size={15} /></span></a>
-          </div>
-          <p data-account-cloudmail-status role="status"></p>
-        </section>
+          <section class="account-section account-surface" data-profile-tab-panel="benefits" hidden>
+            <header class="account-panel-heading">
+              <span class="account-kicker">SUPPORTER BENEFITS</span>
+              <h2>{benefitsCopy(locale).title}</h2>
+              <p>{benefitsCopy(locale).intro}</p>
+            </header>
+            <div data-account-benefits>
+              <WorkspaceButton type="button" class="account-button" data-benefit-refresh>{benefitsCopy(locale).refresh}</WorkspaceButton>
+              <p data-benefit-status role="status"></p>
+              <div data-benefit-view></div>
+            </div>
+          </section>
+
+          <section class="account-section account-surface" data-profile-tab-panel="cloudmail" data-account-cloudmail hidden>
+            <header class="account-panel-heading">
+              <span class="account-kicker">{cloudmailUi.kicker}</span>
+              <h2>{cloudmailUi.title}</h2>
+              <p>{cloudmailUi.intro}</p>
+            </header>
+            <ul class="account-cloudmail-list" data-account-cloudmail-list data-copy-label={cloudmailUi.copy} data-copied-label={cloudmailUi.copied} data-note-fallback={cloudmailUi.noteFallback}></ul>
+            <div class="account-actions">
+              <a class="account-overview-secondary account-inline-cta" data-account-cloudmail-portal href="#" target="_blank" rel="noopener noreferrer" hidden><span>{cloudmailUi.openPortal}</span><span aria-hidden="true"><Icon name="arrow-up-right" size={15} /></span></a>
+            </div>
+            <p data-account-cloudmail-status role="status"></p>
+          </section>
+        </div>
 
         <section data-account-panel="security" class="account-section account-security-panel" data-account-member hidden>
           <header class="account-panel-heading account-security-heading">
@@ -324,6 +419,10 @@ const cloudmailUi = locale === 'ja'
               <p>{c.deleteNote}</p>
               <form data-deletion-form>
                 <label>{c.deleteConfirm}<WorkspaceControl name="confirmation" required pattern="DELETE" autocomplete="off"/></label>
+                <label data-deletion-factor-field hidden>
+                  {locale==='en'?'Authenticator code or recovery code':locale==='ja'?'認証コードまたは復旧コード':'6 位验证器动态码或恢复码'}
+                  <WorkspaceControl name="factor" autocomplete="one-time-code" placeholder="000000 / XXXX-XXXX"/>
+                </label>
                 <WorkspaceButton class="account-button account-button--danger" type="submit">{c.requestDelete}</WorkspaceButton>
               </form>
             </details>
@@ -338,6 +437,7 @@ const cloudmailUi = locale === 'ja'
 </BaseLayout>
 <script>
 import '../../scripts/accountNavigation.js';
+import '../../scripts/accountNotificationsPanel.js';
 import '../../scripts/accountBenefits.js';
 import '../../scripts/accountContributionBadge.js';
 import '../../scripts/accountOverview.js';

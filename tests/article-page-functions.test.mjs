@@ -61,7 +61,8 @@ test('a malformed upstream article returns an uncached service error', async (t)
  });
  assert.equal(response.status, 503);
  assert.equal(response.headers.get('cache-control'), 'no-store');
- assert.equal(assets.mock.callCount(), 0);
+ // The reader shell is fetched in parallel with the article, but must never be served for a malformed one.
+ assert.doesNotMatch(await response.text(), /data-article-ssr/);
 });
 
 test('dynamic sitemap includes only public API rows and Chinese locale variants',async()=>{

@@ -74,6 +74,21 @@ const excludeLegacyMapSecret = {
     }
   },
 };
+// Swap the heavy full opencc-js (~1.15 MiB) module for a 2 KB browser-safe lazy loader
+// in client bundles while keeping full synchronous OpenCC during SSG/SSR & Node tests.
+const browserLightTraditionalChinese = () => ({
+  name: 'wiki-browser-light-traditional-chinese',
+  enforce: 'pre',
+  async resolveId(source, importer, options) {
+    if (options?.ssr || this.environment?.name === 'ssr') return null;
+    if (!source || !source.includes('traditionalChinese')) return null;
+    if (source.endsWith('traditionalChinese.client.mjs')) return null;
+    const resolved = await this.resolve(source, importer, { skipSelf: true, ...options });
+    if (!resolved?.id || !resolved.id.replace(/\\/g, '/').endsWith('/src/lib/traditionalChinese.mjs')) return null;
+    return resolved.id.replace(/traditionalChinese\.mjs$/, 'traditionalChinese.client.mjs');
+  },
+});
+
 // Use font-display: fallback (100ms short block period) so cached/fast fonts paint with zero FOUT jump,
 // while slow networks still fall back quickly without multi-second invisible text.
 const fallbackFontDisplay = () => ({
@@ -85,7 +100,12 @@ const fallbackFontDisplay = () => ({
   },
   generateBundle(_options, bundle) {
     for (const asset of Object.values(bundle)) {
-      if (asset.type === 'asset' && asset.fileName.endsWith('.css') && typeof asset.source === 'string' && asset.source.includes('Noto Sans SC Variable')) {
+      if (
+        asset.type === 'asset'
+        && asset.fileName.endsWith('.css')
+        && typeof asset.source === 'string'
+        && (asset.source.includes('Noto Serif') || asset.source.includes('Noto Sans') || asset.source.includes('Montserrat Variable'))
+      ) {
         asset.source = asset.source.replaceAll('font-display:swap', 'font-display:fallback');
       }
     }
@@ -108,7 +128,7 @@ export default defineConfig({
       watch: { ignored: unwatchedTrees },
       proxy: {...visualExplorerProxy(), ...nearbyDevProxy},
     },
-    plugins: [excludeLegacyMapSecret, workspaceBoundary(), localPagefind(), localObserverMap(), fallbackFontDisplay(), tailwindcss()],
+    plugins: [excludeLegacyMapSecret, workspaceBoundary(), browserLightTraditionalChinese(), localPagefind(), localObserverMap(), fallbackFontDisplay(), tailwindcss()],
   },
   markdown: {
     syntaxHighlight: false,

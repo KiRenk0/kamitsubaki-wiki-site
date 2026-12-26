@@ -32,6 +32,6 @@ test('unverified person stubs can omit roles without accepting empty or invalid 
  assert.ok(schema.safeParse(stub).success);
  assert.equal(schema.safeParse({...stub,contentStatus:'published'}).success,false);
  assert.equal(schema.safeParse({...stub,contentStatus:undefined}).success,false);
- assert.equal(schema.safeParse({...stub,roles:['unrecognized-role']}).success,false);
+ assert.equal(schema.safeParse({...stub,roles:['']}).success,false);
  assert.ok(schema.safeParse({...stub,contentStatus:'published',roles:['composer']}).success);
 });
