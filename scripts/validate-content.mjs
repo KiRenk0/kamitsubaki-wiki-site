@@ -18,6 +18,10 @@ for(const [id,group]of r.entities){check(group.has('zh'),`${id}: missing zh sour
  for(const category of e.data.classification?.additional||[])check(nodeIds.has(category),`${id}: missing classification node ${category}`);
  if(e.data.classification?.group)check(r.resolveEntity(e.data.classification.group)?.data.entityType==='unit',`${id}: primary group must resolve to a unit`);
  for(const match of e.body.matchAll(/\[\[([a-z0-9-]+)(?:\|[^\]]+)?\]\]/g))check(!!r.resolveEntity(match[1]),`${id}: broken WikiLink ${match[1]}`);
+ const privateMediaPattern=/\/_private\/(?:entry|article|community)-assets\/[a-f0-9]{64}|\/api\/(?:admin\/(?:v1\/)?)?(?:editor\/(?:media|assets|entry-media)|articles\/assets|community-activities\/assets|gallery\/(?:uploads|revisions))\//i;
+ const coverImage=e.data.presentation?.image||e.data.image||'';
+ check(!privateMediaPattern.test(e.body),`${id}/${locale}: contains unapproved private media reference (approve media in admin review before merging PR)`);
+ check(!privateMediaPattern.test(coverImage),`${id}/${locale}: cover image uses unapproved private media reference (approve media in admin review before merging PR)`);
  }
 }
 function validDate(date){if(!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(date||''))return false;const [year,month=1,day=1]=date.split('-').map(Number);const d=new Date(Date.UTC(year,month-1,day));return d.getUTCFullYear()===year&&d.getUTCMonth()===month-1&&d.getUTCDate()===day;}
@@ -28,4 +32,5 @@ for(const item of data.gallery){check(stableIdPattern.test(item.id)&&!ids.has(it
 // V3 migration body hash verification is a manual historical audit (`pnpm audit:v3-migration`)
 // so ongoing community edits are validated by schema, taxonomy, links, and review rather than frozen hashes.
 const totals={entities:r.entities.size,events:data.events.length,gallery:data.gallery.length};
-await mkdir('docs/v3/reports',{recursive:true});await writeFile('docs/v3/reports/validation.json',JSON.stringify({...totals,errors,warnings},null,2));console.log(JSON.stringify({...totals,errors:errors.length,warnings:warnings.length},null,2));for(const e of errors.slice(0,30))console.error(e);process.exitCode=errors.length?1:0;
+const reportDir=process.argv.includes('--write-report')?'docs/v3/reports':'.local';
+await mkdir(reportDir,{recursive:true});await writeFile(`${reportDir}/validation.json`,JSON.stringify({...totals,errors,warnings},null,2));console.log(JSON.stringify({...totals,errors:errors.length,warnings:warnings.length},null,2));for(const e of errors.slice(0,30))console.error(e);process.exitCode=errors.length?1:0;

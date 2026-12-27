@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
 import searchIndex from './scripts/search-index-integration.mjs';
 import pagefind from './scripts/pagefind-integration.mjs';
+import clientLoading, { siteShellChunks } from './scripts/client-loading-integration.mjs';
 import localPagefind from './scripts/local-pagefind-plugin.mjs';
 import localObserverMap from './scripts/local-observer-map-plugin.mjs';
 import {visualExplorerProxy} from './scripts/visual-explorer-proxy.mjs';
@@ -74,6 +75,21 @@ const excludeLegacyMapSecret = {
     }
   },
 };
+// Swap the heavy full opencc-js (~1.15 MiB) module for a 2 KB browser-safe lazy loader
+// in client bundles while keeping full synchronous OpenCC during SSG/SSR & Node tests.
+const browserLightTraditionalChinese = () => ({
+  name: 'wiki-browser-light-traditional-chinese',
+  enforce: 'pre',
+  async resolveId(source, importer, options) {
+    if (options?.ssr || this.environment?.name === 'ssr') return null;
+    if (!source || !source.includes('traditionalChinese')) return null;
+    if (source.endsWith('traditionalChinese.client.mjs')) return null;
+    const resolved = await this.resolve(source, importer, { skipSelf: true, ...options });
+    if (!resolved?.id || !resolved.id.replace(/\\/g, '/').endsWith('/src/lib/traditionalChinese.mjs')) return null;
+    return resolved.id.replace(/traditionalChinese\.mjs$/, 'traditionalChinese.client.mjs');
+  },
+});
+
 // Use font-display: fallback (100ms short block period) so cached/fast fonts paint with zero FOUT jump,
 // while slow networks still fall back quickly without multi-second invisible text.
 const fallbackFontDisplay = () => ({
@@ -85,7 +101,12 @@ const fallbackFontDisplay = () => ({
   },
   generateBundle(_options, bundle) {
     for (const asset of Object.values(bundle)) {
-      if (asset.type === 'asset' && asset.fileName.endsWith('.css') && typeof asset.source === 'string' && asset.source.includes('Noto Sans SC Variable')) {
+      if (
+        asset.type === 'asset'
+        && asset.fileName.endsWith('.css')
+        && typeof asset.source === 'string'
+        && (asset.source.includes('Noto Serif') || asset.source.includes('Noto Sans') || asset.source.includes('Montserrat Variable'))
+      ) {
         asset.source = asset.source.replaceAll('font-display:swap', 'font-display:fallback');
       }
     }
@@ -96,10 +117,23 @@ export default defineConfig({
   site: resolvedSiteOrigin,
   output: 'static',
   cacheDir: process.env.WIKI_ASTRO_CACHE_DIR,
-  integrations: [thumbnails(), searchIndex(), pagefind()],
+  integrations: [thumbnails(), clientLoading(), searchIndex(), pagefind()],
   vite: {
     // Separate caches when running an isolated preview beside the main dev server.
     cacheDir: process.env.VITE_CACHE_DIR,
+    environments: {
+      client: {
+        build: {
+          rollupOptions: {
+            output: {
+              manualChunks: siteShellChunks(),
+              // Astro turns this off for its server bundles and the browser bundle inherits it.
+              hoistTransitiveImports: true,
+            },
+          },
+        },
+      },
+    },
     server: {
       strictPort: process.env.ONLINE_INTEGRATION === 'true',
       allowedHosts: ['dev.kamitsubaki.wiki'],
@@ -108,7 +142,7 @@ export default defineConfig({
       watch: { ignored: unwatchedTrees },
       proxy: {...visualExplorerProxy(), ...nearbyDevProxy},
     },
-    plugins: [excludeLegacyMapSecret, workspaceBoundary(), localPagefind(), localObserverMap(), fallbackFontDisplay(), tailwindcss()],
+    plugins: [excludeLegacyMapSecret, workspaceBoundary(), browserLightTraditionalChinese(), localPagefind(), localObserverMap(), fallbackFontDisplay(), tailwindcss()],
   },
   markdown: {
     syntaxHighlight: false,

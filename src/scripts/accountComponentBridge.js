@@ -4,7 +4,7 @@ import {state,copy,locale,api,apiBase,loadAccount,refreshAuth,logout,securityUrl
 let reset=0,snapshot,listeners=new Set();
 const dirtyByHost=new WeakMap();
 const securityByHost=new WeakMap();
-function update(){snapshot={viewer:state.viewer,profile:state.account?.profile||null,reset};for(const listener of listeners)listener();}
+function update(){snapshot={viewer:state.viewer,profile:state.account?.profile||null,badges:state.account?.badges||null,identities:state.account?.identities||[],reset};for(const listener of listeners)listener();}
 window.addEventListener('kamitsubaki-account-state',update);update();
 const subscribe=listener=>{listeners.add(listener);return()=>listeners.delete(listener);};
 export function profileDirty(host){return dirtyByHost.get(host)||false;}
@@ -41,12 +41,22 @@ export function resetSecurity(host){
  const mounted=securityByHost.get(host);
  if(mounted){mounted.destroy();securityByHost.delete(host);}
 }
+export async function promptSecuritySudo(host){
+ const mounted=await mountSecurity(host);
+ if(!mounted||typeof mounted.requestSudo!=='function')return false;
+ return mounted.requestSudo();
+}
 const menus=new WeakMap();
 export async function openAccountComponentMenu(trigger){
+ if(trigger.closest('.home-chrome__links')){
+  window.location.assign(`/${locale}/account/`);
+  return;
+ }
  const existing=menus.get(trigger);if(existing){existing.open();return;}
  const owner=state.viewer?.userId,runtime=await loadSiteComponents();if(!owner||state.viewer?.userId!==owner||!trigger.isConnected)return;
+ const avatarOnly=Boolean(trigger.closest('.home-chrome__actions'));
  const host=document.createElement('span');host.dataset.siteAccountComponent='';host.className='account-menu-host';trigger.replaceWith(host);
- const mounted=await runtime.mountAccountMenu(host,port(host),{className:trigger.className,label:copy.title});menus.set(trigger,mounted);
+ const mounted=await runtime.mountAccountMenu(host,port(host),{className:trigger.className,label:copy.title,avatarOnly});menus.set(trigger,mounted);
  const changed=()=>{if(state.viewer?.userId!==owner){mounted.destroy();host.replaceWith(trigger);menus.delete(trigger);window.removeEventListener('kamitsubaki-account-state',changed);}};
  window.addEventListener('kamitsubaki-account-state',changed);window.addEventListener('pagehide',()=>{mounted.destroy();window.removeEventListener('kamitsubaki-account-state',changed);},{once:true});
 }
