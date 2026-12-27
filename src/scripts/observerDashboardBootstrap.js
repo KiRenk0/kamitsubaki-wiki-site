@@ -3,7 +3,7 @@
 // observerDashboard.css (1,690 lines) and observerDashboard.js until intent or idle.
 import activityCenterCssUrl from '../styles/activityCenter.css?url';
 import observerDashboardCssUrl from '../styles/observerDashboard.css?url';
-import { ensureStylesheet, prefetchStylesheet, scheduleIdle } from '../lib/lazyAsset.js';
+import { ensureStylesheet, prefetchStylesheet, scheduleAfterLoad } from '../lib/lazyAsset.js';
 
 let runtimePromise = null;
 let loaded = false;
@@ -49,7 +49,8 @@ function installBootstrap() {
       event.preventDefault();
       event.stopImmediatePropagation();
       void loadDashboardRuntime().then(() => {
-        if (openBtn instanceof HTMLElement) openBtn.click();
+        // On a first visit the runtime opens the panel by itself; a second click would close it again.
+        if (openBtn instanceof HTMLElement && openBtn.getAttribute('aria-expanded') !== 'true') openBtn.click();
       });
       return;
     }
@@ -99,7 +100,7 @@ function installBootstrap() {
   if (location.hash === '#social-contact') {
     void loadDashboardRuntime();
   } else {
-    scheduleIdle(() => {
+    scheduleAfterLoad(() => {
       if (!loaded) {
         prefetchStylesheet(activityCenterCssUrl);
         prefetchStylesheet(observerDashboardCssUrl);

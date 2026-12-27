@@ -64,3 +64,18 @@ test('Pages applies the complete map policy only on localized map paths', () => 
   assert.equal(assetHeaders.get('Access-Control-Allow-Origin'), 'https://admin.kamitsubaki.wiki');
   assert.equal(assetHeaders.get('Cache-Control'), 'public, max-age=31536000, immutable');
 });
+
+test('Pages and data always revalidate while hashed files are immutable', () => {
+  assert.ok(rules.length <= 100, 'Pages accepts at most 100 header rules');
+  const cache = path => responseHeaders(path).get('Cache-Control');
+  for (const locale of supportedLocales) {
+    // Cached HTML would outlive the hashed files it names, and the zone caches those 404s for a year.
+    for (const path of ['', 'database/', 'articles/submit/', 'contribute/editor/']) assert.equal(cache(`/${locale}/${path}`), null);
+    // The format of these files changes together with the scripts that read them.
+    for (const file of ['home-catalog.json', 'database-records.json', 'database-records.v2.json', 'search-index.json']) assert.equal(cache(`/${locale}/${file}`), null);
+  }
+  assert.equal(cache('/zh/editor-source/people/0.json'), 'public, max-age=300');
+  assert.equal(cache('/_astro/app.12345678.js'), 'public, max-age=31536000, immutable');
+  assert.equal(cache('/pagefind/zh/filter/zh_c46cbf1.pf_filter'), 'public, max-age=31536000, immutable');
+  assert.equal(cache('/pagefind/zh/pagefind-entry.json'), null);
+});

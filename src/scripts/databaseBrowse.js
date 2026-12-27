@@ -1,5 +1,6 @@
 import {setIconLabel} from '../lib/icons.mjs';
 import {filterDatabaseRecords,sortDatabaseRecords,readDatabaseQuery,writeDatabaseQuery} from '../lib/databaseBrowse.mjs';
+import {unpackDatabaseRecords} from '../lib/packedDatabaseRecords.mjs';
 import {updateLocaleQueries} from '../lib/localeQuery.mjs';
 import {DATABASE_PLACEHOLDER_IMAGE} from '../lib/databaseArtwork.mjs';
 
@@ -10,6 +11,18 @@ function textElement(tag,className,text) {
   element.className=className;
   setIconLabel(element,text);
   return element;
+}
+
+const readRecords=value=>Array.isArray(value)?value:value?.rows?unpackDatabaseRecords(value):[];
+
+function bindArtworkFallback(item) {
+  const image=item.querySelector('.database-record-image'),placeholder=item.querySelector('[data-database-placeholder-label]');
+  image.addEventListener('error',()=>{
+    if(item.dataset.recordVisual==='placeholder')return;
+    item.dataset.recordVisual='placeholder';placeholder.hidden=false;
+    image.removeAttribute('srcset');image.removeAttribute('sizes');image.dataset.gridSizes='';
+    for(const [name,value] of Object.entries(DATABASE_PLACEHOLDER_IMAGE))image.setAttribute(name,String(value));
+  },{once:true});
 }
 
 function renderRecord(record,view='grid',placeholderLabel='') {
@@ -32,12 +45,6 @@ function renderRecord(record,view='grid',placeholderLabel='') {
   image.alt='';image.loading='lazy';image.decoding='async';
   const media=textElement('div','database-record-media','');
   media.append(image);link.append(media);
-  image.addEventListener('error',()=>{
-    if(item.dataset.recordVisual==='placeholder')return;
-    item.dataset.recordVisual='placeholder';placeholder.hidden=false;
-    image.removeAttribute('srcset');image.removeAttribute('sizes');image.dataset.gridSizes='';
-    for(const [name,value] of Object.entries(DATABASE_PLACEHOLDER_IMAGE))image.setAttribute(name,String(value));
-  },{once:true});
   link.append(placeholder);
   const caption=textElement('div','database-record-caption','');
   const main=textElement('div','database-record-main','');
@@ -50,7 +57,17 @@ function renderRecord(record,view='grid',placeholderLabel='') {
   caption.append(main,textElement('span','database-record-type',record.typeLabel),textElement('span','database-record-artist',record.artistNames.join(' / ')||'—'),textElement('span','database-record-year',record.year||'—'),arrow);
   link.append(caption);
   item.append(link);
+  bindArtworkFallback(item);
   return item;
+}
+
+// Folding the search text takes tens of milliseconds, so spread it over idle time before the first keystroke.
+function warmSearch(records,index=0) {
+  if(typeof requestIdleCallback!=='function')return;
+  requestIdleCallback(deadline=>{
+    while(index<records.length&&deadline.timeRemaining()>1)void records[index++].searchText;
+    if(index<records.length)warmSearch(records,index);
+  });
 }
 
 export function initDatabaseBrowse(scope=document) {
@@ -60,7 +77,7 @@ export function initDatabaseBrowse(scope=document) {
     const data=root.querySelector('[data-database-record-data]');
     if(!form||!data)return;
     const parsed=JSON.parse(data.textContent);
-    let records=parsed.records||[];
+    let records=readRecords(parsed.records);
     const {facets,copy,recordsUrl}=parsed;
     const totalCount=Number(parsed.total||records.length);
     let fullLoaded=!recordsUrl||records.length>=totalCount;
@@ -70,7 +87,11 @@ export function initDatabaseBrowse(scope=document) {
       if(loadingFull)return loadingFull;
       loadingFull=fetch(recordsUrl,{headers:{Accept:'application/json'}})
         .then(res=>{if(!res.ok)throw new Error(`HTTP ${res.status}`);return res.json();})
-        .then(payload=>{if(Array.isArray(payload?.records)){records=payload.records;fullLoaded=true;}return records;})
+        .then(payload=>{
+          const full=readRecords(payload.records||payload);
+          if(full.length){records=full;fullLoaded=true;warmSearch(full);}
+          return records;
+        })
         .catch(()=>records)
         .finally(()=>{loadingFull=null;});
       return loadingFull;
@@ -78,6 +99,7 @@ export function initDatabaseBrowse(scope=document) {
     const list=root.querySelector('[data-database-records]');
     const count=root.querySelector('[data-database-count]');
     const more=root.querySelector('[data-database-more]');
+    const retry=root.querySelector('[data-database-retry]');
     const empty=root.querySelector('[data-database-empty]');
     const clear=root.querySelector('[data-database-clear]');
     const tree=root.querySelector('[data-database-classification]');
@@ -90,10 +112,12 @@ export function initDatabaseBrowse(scope=document) {
     let state=readDatabaseQuery(location.search,facets);
     let limit=PAGE_SIZE;
     let matched=[];
+    let serverRows=[...list.children];
     root.dataset.databaseReady='true';
 
     const normalizeType=()=>{
-      if(state.type&&state.collection&&!records.some(record=>record.collection===state.collection&&record.type===state.type))state.type='';
+      // The first page alone cannot tell which types a collection holds.
+      if(fullLoaded&&state.type&&state.collection&&!records.some(record=>record.collection===state.collection&&record.type===state.type))state.type='';
     };
 
     const syncControls=()=>{
@@ -113,7 +137,7 @@ export function initDatabaseBrowse(scope=document) {
       if(filterLabel)filterLabel.textContent=`${copy.filters}${activeFilters?` (${activeFilters})`:''}`;
       views.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.databaseView===state.view)));
       [...typeControl.options].forEach(option=>{
-        option.disabled=Boolean(option.value&&state.collection&&!records.some(record=>record.collection===state.collection&&record.type===option.value));
+        option.disabled=Boolean(fullLoaded&&option.value&&state.collection&&!records.some(record=>record.collection===state.collection&&record.type===option.value));
       });
       updateLocaleQueries(root.ownerDocument,writeDatabaseQuery(state,location.search).toString());
     };
@@ -151,14 +175,44 @@ export function initDatabaseBrowse(scope=document) {
     // Sorting needs every record too, so anything but the server order loads the full catalogue.
     const needsFullRecords=()=>hasActiveFilter()||Boolean(state.sort&&state.sort!=='catalog');
     const matchRecords=()=>sortDatabaseRecords(filterDatabaseRecords(records,state),state.sort,root.dataset.locale);
-    const apply=(save=false,mode='replace')=>{
-      if(!fullLoaded&&needsFullRecords()){
-        void ensureFullRecords().then(()=>{if(fullLoaded)apply();});
+    const renderRows=()=>{
+      const next=matched.slice(0,limit);
+      const current=[...list.children];
+      if(current.length!==next.length||next.some((record,index)=>record.id!==current[index].dataset.recordId)){
+        list.replaceChildren(...next.map(record=>renderRecord(record,state.view,copy.imagePending)));
+      }else if(serverRows.length){
+        // The server already drew these rows; only one whose image may have failed before now is redrawn.
+        serverRows.forEach((row,index)=>{
+          const image=row.querySelector('.database-record-image');
+          if(image.complete&&!image.naturalWidth)row.replaceWith(renderRecord(next[index],state.view,copy.imagePending));
+          else bindArtworkFallback(row);
+        });
       }
+      serverRows=[];
+    };
+    const showResults=()=>{
       matched=matchRecords();
-      list.replaceChildren(...matched.slice(0,limit).map(record=>renderRecord(record,state.view,copy.imagePending)));
-      syncControls();updateCount();renderActiveFilters();
+      list.removeAttribute('aria-busy');
+      renderRows();syncControls();updateCount();renderActiveFilters();
+      // Only a failed download leaves a query answered from the first page alone.
+      const failed=!fullLoaded&&needsFullRecords();
+      if(retry)retry.hidden=!failed;
+      if(failed){count.textContent=copy.loadFailed;empty.hidden=true;more.hidden=true;}
+    };
+    const apply=(save=false,mode='replace')=>{
       if(save)saveUrl(mode);
+      if(fullLoaded||!needsFullRecords()){showResults();return;}
+      // Keep the current rows until the whole catalogue can answer; a failed load falls back to the first page.
+      list.setAttribute('aria-busy','true');
+      syncControls();renderActiveFilters();
+      count.textContent=copy.loading;if(retry)retry.hidden=true;
+      clear.hidden=!hasActiveFilter();
+      void ensureFullRecords().then(()=>{
+        const {type}=state;
+        normalizeType();
+        if(type!==state.type)saveUrl();
+        showResults();
+      });
     };
     const clearFilters=()=>{
       const {view,sort}=state;
@@ -206,6 +260,7 @@ export function initDatabaseBrowse(scope=document) {
       state[button.dataset.databaseRemoveFilter]='';normalizeType();limit=PAGE_SIZE;apply(true,'push');
       (activeFiltersRoot.querySelector('button')||form.querySelector('input[name=q]')).focus({preventScroll:true});
     });
+    retry?.addEventListener('click',()=>{form.querySelector('input[name=q]').focus({preventScroll:true});apply();});
     more.addEventListener('click',async()=>{
       if(!fullLoaded){
         await ensureFullRecords();
